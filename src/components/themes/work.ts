@@ -1,6 +1,6 @@
 export type Shot = { k: string; alt: string; ratio?: string; pos?: string; before?: string; fit?: boolean; bg?: string; video?: string; spin?: string; ink?: string; clip?: string };
-/** face: the picture that stands for the category. whole: never crop it. pairs: always stack pictures two by two. */
-export type Work = { id: string; name?: string; face?: number; whole?: boolean; title: string; line: string; wall: string; ink: string; track?: string; links?: [label: string, url: string][]; pairs?: boolean; shots: Shot[] };
+/** face: the picture that stands for the category. whole: never crop it. pairs: always stack pictures two by two. set: every listing image made for one of the designs. */
+export type Work = { id: string; name?: string; face?: number; whole?: boolean; title: string; line: string; wall: string; ink: string; track?: string; links?: [label: string, url: string][]; pairs?: boolean; set?: Shot[]; shots: Shot[] };
 
 const white = { fit: true, bg: "#fff" };
 const sun = { fit: true, bg: "#ffc845" };
@@ -8,7 +8,17 @@ const night = { fit: true, bg: "#0c0b10" };
 
 /** Product categories. Each one has the same number of designs. */
 export const products: Work[] = [
-  { id: "tapestry", name: "Tapestries", title: "Tapestries", line: "Botanical, celestial, psychedelic and seasonal art that covers a whole wall.", wall: "#efe2c8", ink: "#3a2412", face: 2, shots: [
+  { id: "tapestry", name: "Tapestries", title: "Tapestries", line: "Botanical, celestial, psychedelic and seasonal art that covers a whole wall.", wall: "#efe2c8", ink: "#3a2412", face: 2, set: [
+    { k: "lake-1", alt: "Mountain lake tapestry on a white background", ratio: "1100/1100" },
+    { k: "lake-2", alt: "The lake tapestry above a bed in a bright bedroom", ratio: "1100/1100" },
+    { k: "lake-3", alt: "The lake tapestry shown in four rooms", ratio: "1100/1100" },
+    { k: "lake-4", alt: "The lake tapestry with string lights and a close-up of the print", ratio: "1100/1100" },
+    { k: "lake-5", alt: "The lake tapestry in a tall size above a bed", ratio: "1100/1100" },
+    { k: "lake-6", alt: "The lake tapestry on a brick wall, showing the stitched edges", ratio: "1100/1100" },
+    { k: "lake-7", alt: "The lake tapestry on a white wall with plants", ratio: "1100/1100" },
+    { k: "lake-8", alt: "The tall lake tapestry on a white background", ratio: "1100/1100" },
+    { k: "lake-9", alt: "The lake tapestry used as a picnic blanket on the grass", ratio: "1100/1100" },
+  ], shots: [
     { k: "tapestry-01", alt: "Green magnolia leaves tapestry above a sofa", ratio: "1100/1100" },
     { k: "tapestry-02", alt: "Dark butterfly tapestry above a sofa", ratio: "1100/1100" },
     { k: "tapestry-03", alt: "Psychedelic sun tapestry above a sofa", ratio: "1100/1100" },
@@ -23,7 +33,8 @@ export const products: Work[] = [
     { k: "tapestry-15", alt: "Glowing mushrooms tapestry above a sofa", ratio: "1100/1100" },
   ] },
   { id: "controllers", name: "PS5 controllers", title: "PS5 controllers", line: "Tell us the theme. We design the front and the back, ready to dip and ready to sell.", wall: "#e8b73a", ink: "#1d1503", shots: [
-    { k: "spin-tiger", alt: "Tiger controller with stripes down both grips", spin: "tiger", ratio: "5/4", bg: "#ff9b3d", ink: "#2a1204" },
+    { k: "spin-inkroses", alt: "Ink & Roses tattoo controller with red roses and a dagger on the back", spin: "inkroses", ratio: "5/4", bg: "#e8c4bd", ink: "#3d0a13" },
+    { k: "spin-wildink", alt: "Wild Ink tattoo controller with a roaring tiger and a claw on the back", spin: "wildink", ratio: "5/4", bg: "#e9b872", ink: "#2a1204" },
     { k: "spin-strike", alt: "Carbon fibre and brake disc controller", spin: "strike", ratio: "5/4", bg: "#f2b705", ink: "#1a1205" },
     { k: "spin-snake", alt: "Emerald snake controller", spin: "snake", ratio: "5/4", bg: "#c8ead2", ink: "#0c3a26" },
     { k: "spin-skullstorm", alt: "Neon skull and smoke controller", spin: "skullstorm", ratio: "5/4", bg: "#2a0f5e", ink: "#ffd36b" },
@@ -34,7 +45,6 @@ export const products: Work[] = [
     { k: "spin-bear", alt: "Grizzly bear and forest controller", spin: "bear", ratio: "5/4", bg: "#b9d3a0", ink: "#1d2e16" },
     { k: "spin-americana", alt: "Vintage truck and petrol pump controller", spin: "americana", ratio: "5/4", bg: "#2b6477", ink: "#fff6e2" },
     { k: "spin-bakery", alt: "Happy bakery controller", spin: "bakery", ratio: "5/4", bg: "#bfe6d2", ink: "#43121f" },
-    { k: "spin-royal", alt: "Royal gold dragon controller", spin: "royal", ratio: "5/4", bg: "#e6cf9b", ink: "#4a0f1d" },
   ] },
   { id: "rugs", name: "Rugs", title: "Rugs", line: "Florals, 3D illusions, Moroccan borders and play mats, laid out in a real room.", wall: "#0f4a4a", ink: "#e9fbf5", shots: [
     { k: "rug-00", alt: "Bright dahlias rug in a living room", ratio: "1100/1100" },

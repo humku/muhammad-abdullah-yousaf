@@ -35,7 +35,7 @@ function Turntable({ work: w, on, pick }: { work: Work; on: number; pick: (i: nu
 /** The whole category as a single picture, to send to a buyer. */
 const Save = ({ id }: { id: string }) => <a href={`/t/catalogue/${id}.jpg`} download={`yousaf-studio-${id}.jpg`} className="hidden min-h-[44px] items-center text-[17px] font-bold text-current underline decoration-2 underline-offset-[5px] md:inline-flex">Save catalogue</a>;
 
-type View = "sheet" | "design" | "print" | "screen";
+type View = "sheet" | "design" | "set" | "print" | "screen";
 
 /** A title, then a row of large pictures running off the edge of the page. */
 function Row({ work: w }: { work: Work }) {
@@ -48,8 +48,8 @@ function Row({ work: w }: { work: Work }) {
   const look = () => { const r = row.current; if (r) setMore([r.scrollLeft > 20, r.scrollLeft < r.scrollWidth - r.clientWidth - 20]); };
   useEffect(() => { const r = row.current; if (r && from) { const s = r.querySelector<HTMLElement>(`[data-shot="${from}"]`); if (s) r.scrollTo({ left: r.scrollLeft + s.getBoundingClientRect().left - r.getBoundingClientRect().left - r.clientWidth * 0.04, behavior: "instant" }); }; look(); addEventListener("resize", look); return () => removeEventListener("resize", look); }, [view, from, room]);
   const m = made[w.id], flat = prints[w.id], still = w.shots.filter((s) => !s.video);
-  const views: [View, string][] = [...(w.name ? [["sheet", `All ${w.shots.length}`] as [View, string]] : []), ["design", w.name ? "One by one" : "Design"], ...(flat ? [["print", "Print"] as [View, string]] : []), ...(m.screen.length ? [["screen", "Screen"] as [View, string]] : [])];
-  const shots = view === "design" ? w.shots : view === "print" && flat && flat !== "all" ? flat : still;
+  const views: [View, string][] = [...(w.name ? [["sheet", `All ${w.shots.length}`] as [View, string]] : []), ["design", w.name ? "One by one" : "Design"], ...(w.set ? [["set", "Listing set"] as [View, string]] : []), ...(flat ? [["print", "Print"] as [View, string]] : []), ...(m.screen.length ? [["screen", "Screen"] as [View, string]] : [])];
+  const shots = view === "design" ? w.shots : view === "set" && w.set ? w.set : view === "print" && flat && flat !== "all" ? flat : still;
   const shape = (s: Work["shots"][number]) => (view === "print" ? sheetRatio(s) : view === "screen" ? 760 / 700 : ratioOf(s));
   // Pictures are never cut. Where a wide one would leave the page half empty, as on a phone, the next one goes under it.
   const [W, H] = room, gap = 12, most = W * 0.88, tall = (c: number[], w: number) => c.reduce((s, i) => s + w / shape(shots[i]), gap * (c.length - 1));
@@ -63,7 +63,7 @@ function Row({ work: w }: { work: Work }) {
       <div className="flex flex-col gap-3 px-[4vw] md:flex-row md:items-end md:justify-between md:gap-10">
         <div><h2 className={`${title} md:max-w-[10em]`}>{w.title}</h2>{w.name && <Save id={w.id} />}</div>
         <div className="md:w-[min(42vw,540px)]">
-          <p className="m-0 max-w-[32em] text-[17px] leading-snug md:min-h-[2.8em] md:text-xl md:leading-snug">{view === "design" || view === "sheet" ? w.line : `${m[view].join(". ")}.`}</p>
+          <p className="m-0 max-w-[32em] text-[17px] leading-snug md:min-h-[2.8em] md:text-xl md:leading-snug">{view === "design" || view === "sheet" ? w.line : view === "set" ? `One design, ${w.set?.length} listing images: white background, room scenes and close-ups.` : `${m[view].join(". ")}.`}</p>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 md:mt-5">
             {w.track && <Music track={w.track} />}
             {views.length > 1 && <div role="group" aria-label="Ways to see it" className="flex gap-5">
