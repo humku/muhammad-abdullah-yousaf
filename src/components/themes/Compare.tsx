@@ -7,7 +7,7 @@ import { src, type Shot } from "./work";
 /** A picture, or a before and after slider when the shot has a "before". */
 export default function Picture({ shot, className = "" }: { shot: Shot; className?: string }) {
   const [x, setX] = useState(50);
-  const img = `absolute inset-0 h-full w-full max-w-none ${shot.fit ? "object-contain" : "object-cover"}`;
+  const img = `absolute inset-0 h-full w-full max-w-none ${"object-contain"}`;
   const box = `relative overflow-hidden ${className}`;
   if (shot.spin) return <div className={box} style={{ background: shot.bg }}><Spin key={shot.spin} id={shot.spin} alt={shot.alt} /></div>;
   if (shot.video) return (
@@ -15,7 +15,7 @@ export default function Picture({ shot, className = "" }: { shot: Shot; classNam
       <iframe className="aspect-video max-h-full w-full border-0" src={`https://www.youtube-nocookie.com/embed/${shot.video}?autoplay=1&rel=0`} title={shot.alt} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
     </div>
   );
-  if (!shot.before) return <div className={box} style={{ background: shot.bg }}><Img key={shot.k} className={`${img} ${shot.fit ? "p-[4%]" : ""} motion-safe:animate-[show_.4s_ease-out]`} style={{ objectPosition: shot.pos }} src={src(shot.k)} alt={shot.alt} /></div>;
+  if (!shot.before) return <div className={box} style={{ background: shot.bg }}><Img key={shot.k} className={`${img} ${shot.fit ? "p-[4%]" : ""} motion-safe:animate-[show_.4s_ease-out]`} src={src(shot.k)} alt={shot.alt} /></div>;
   const tag = "pointer-events-none absolute bottom-4 rounded-full bg-neutral-950 px-3 py-1 text-[15px] font-semibold text-white";
   return (
     <div className={`${box} focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-4`}>

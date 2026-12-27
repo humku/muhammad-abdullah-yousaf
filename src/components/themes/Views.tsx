@@ -19,11 +19,8 @@ export function PrintSheet({ shot }: { shot: Shot }) {
   );
 }
 
-/** The same work cut for a phone, a listing and a banner. */
+/** The same work on a phone, a listing and a banner. The picture stays whole, over a soft copy of itself. */
 export function ScreenSizes({ shot }: { shot: Shot }) {
-  const [px, py] = (shot.pos ?? "50% 50%").split(" ").map(parseFloat);
-  const near = (v: number) => (v < 34 ? "Min" : v > 66 ? "Max" : "Mid");
-  const fit = shot.fit ? "xMidYMid meet" : `x${near(px)}Y${near(py)} slice`;
   const tall = shot.fit && ratioOf(shot) < 0.9; // a tall picture gets one big card, a banner would leave it tiny
   const cuts = [[0, 0, 300, 700, 40], ...(tall ? [[330, 0, 430, 700, 0]] : [[330, 0, 430, 430, 0], [330, 460, 430, 240, 0]])];
   return (
@@ -34,7 +31,7 @@ export function ScreenSizes({ shot }: { shot: Shot }) {
           <g key={i}>
             {!i && <rect x={x} y={y} width={w} height={h} rx={round} fill="#0a0a0a" />}
             <clipPath id={id}><rect x={x + e} y={y + e} width={w - e * 2} height={h - e * 2} rx={round && round - 8} /></clipPath>
-            <g clipPath={`url(#${id})`}><rect x={x} y={y} width={w} height={h} fill={shot.bg ?? "#fff"} /><image href={src(shot.k)} x={x + pad} y={y + pad} width={w - pad * 2} height={h - pad * 2} preserveAspectRatio={fit} /></g>
+            <g clipPath={`url(#${id})`}><rect x={x} y={y} width={w} height={h} fill={shot.bg ?? "#0a0a0a"} />{!shot.fit && <image href={`/t/s/${shot.k}.webp`} x={x - 20} y={y - 20} width={w + 40} height={h + 40} preserveAspectRatio="xMidYMid slice" opacity=".6" style={{ filter: "blur(10px)" }} />}<image href={src(shot.k)} x={x + pad} y={y + pad} width={w - pad * 2} height={h - pad * 2} preserveAspectRatio="xMidYMid meet" /></g>
             {!i && <rect x={x + w / 2 - 38} y={y + 22} width="76" height="20" rx="10" fill="#0a0a0a" />}
           </g>
         );

@@ -1,6 +1,6 @@
 export type Shot = { k: string; alt: string; ratio?: string; pos?: string; before?: string; fit?: boolean; bg?: string; video?: string; spin?: string; ink?: string; clip?: string };
-/** face: the picture that stands for the category. whole: never crop it. give: how far a tile may stretch, for pictures with spare background. */
-export type Work = { id: string; name?: string; face?: number; whole?: boolean; give?: number; title: string; line: string; wall: string; ink: string; wide?: boolean; track?: string; shots: Shot[] };
+/** face: the picture that stands for the category. whole: never crop it. */
+export type Work = { id: string; name?: string; face?: number; whole?: boolean; title: string; line: string; wall: string; ink: string; track?: string; shots: Shot[] };
 
 const white = { fit: true, bg: "#fff" };
 const sun = { fit: true, bg: "#ffc845" };
@@ -8,7 +8,7 @@ const night = { fit: true, bg: "#0c0b10" };
 
 /** Product categories. Each one has the same number of designs. */
 export const products: Work[] = [
-  { id: "tapestry", give: 1.25, name: "Tapestries", title: "Tapestries", line: "Botanical, celestial, psychedelic and seasonal art that covers a whole wall.", wall: "#efe2c8", ink: "#3a2412", face: 2, shots: [
+  { id: "tapestry", name: "Tapestries", title: "Tapestries", line: "Botanical, celestial, psychedelic and seasonal art that covers a whole wall.", wall: "#efe2c8", ink: "#3a2412", face: 2, shots: [
     { k: "tapestry-01", alt: "Green magnolia leaves tapestry above a sofa", ratio: "1100/1100" },
     { k: "tapestry-02", alt: "Dark butterfly tapestry above a sofa", ratio: "1100/1100" },
     { k: "tapestry-03", alt: "Psychedelic sun tapestry above a sofa", ratio: "1100/1100" },
@@ -134,7 +134,7 @@ export const products: Work[] = [
     { k: "poster-15", alt: "Hook, Line and Chill metal poster on a wall", ratio: "962/787" },
     { k: "poster-16", alt: "Campsite Classic metal poster on a wall", ratio: "962/787" },
   ] },
-  { id: "garden", give: 1.25, name: "Garden flags", title: "Garden flags", line: "A greeting for every season, from spring calves to Halloween gnomes.", wall: "#23492a", ink: "#eef7dc", face: 6, shots: [
+  { id: "garden", name: "Garden flags", title: "Garden flags", line: "A greeting for every season, from spring calves to Halloween gnomes.", wall: "#23492a", ink: "#eef7dc", face: 6, shots: [
     { k: "garden-00", alt: "Welcome to our happy hearts garden flag", ratio: "1040/1001" },
     { k: "garden-02", alt: "Valentine gnomes garden flag", ratio: "1040/1001" },
     { k: "garden-03", alt: "Ranch life garden flag", ratio: "1040/1001" },
@@ -176,7 +176,7 @@ export const products: Work[] = [
     { k: "dish-13", alt: "Not My Turn dishwasher magnet", ratio: "1100/889" },
     { k: "dish-15", alt: "Fireworks and flag dishwasher magnet", ratio: "1100/889" },
   ] },
-  { id: "cornhole", give: 1.25, name: "Cornhole boards", title: "Cornhole boards", line: "Matching wraps for weddings, holidays and garden games.", wall: "#ffd766", ink: "#3a2600", face: 4, shots: [
+  { id: "cornhole", name: "Cornhole boards", title: "Cornhole boards", line: "Matching wraps for weddings, holidays and garden games.", wall: "#ffd766", ink: "#3a2600", face: 4, shots: [
     { k: "corn-00", alt: "Wild sunflowers cornhole boards", ratio: "1100/868" },
     { k: "corn-01", alt: "Stars and stripes cornhole boards", ratio: "1100/868" },
     { k: "corn-02", alt: "Retro stripes cornhole boards", ratio: "1100/868" },
@@ -190,7 +190,7 @@ export const products: Work[] = [
     { k: "corn-15", alt: "Confetti stars cornhole boards", ratio: "1100/868" },
     { k: "corn-16", alt: "Flames cornhole boards", ratio: "1100/868" },
   ] },
-  { id: "arrows", whole: true, give: 1.28, name: "Arrow signs", title: "Arrow signs", line: "Clear directions for shops, hotels, offices and gardens.", wall: "#5b2536", ink: "#ffe6da", face: 2, shots: [
+  { id: "arrows", whole: true, name: "Arrow signs", title: "Arrow signs", line: "Clear directions for shops, hotels, offices and gardens.", wall: "#5b2536", ink: "#ffe6da", face: 2, shots: [
     { k: "arrow-00", alt: "Cozy Corner arrow sign", ratio: "1100/808" },
     { k: "arrow-01", alt: "Boat Parking arrow sign", ratio: "1100/808" },
     { k: "arrow-02", alt: "Cafeteria arrow sign", ratio: "1100/808" },
@@ -204,7 +204,7 @@ export const products: Work[] = [
     { k: "arrow-11", alt: "Bathroom arrow sign", ratio: "1100/808" },
     { k: "arrow-13", alt: "Break Room arrow sign", ratio: "1100/808" },
   ] },
-  { id: "yard", give: 1.25, name: "Yard signs", title: "Yard signs", line: "One message, big enough to read from a passing car.", wall: "#cfe6a8", ink: "#1e3308", face: 8, shots: [
+  { id: "yard", name: "Yard signs", title: "Yard signs", line: "One message, big enough to read from a passing car.", wall: "#cfe6a8", ink: "#1e3308", face: 8, shots: [
     { k: "yard-00", alt: "24/7 Towing yard sign", ratio: "728/650" },
     { k: "yard-01", alt: "God is Good yard sign", ratio: "728/650" },
     { k: "yard-03", alt: "Elite Fitness yard sign", ratio: "728/650" },
@@ -218,7 +218,7 @@ export const products: Work[] = [
     { k: "yard-12", alt: "Stretch, Breathe, Repeat yard sign", ratio: "728/650" },
     { k: "yard-14", alt: "Garage Sale yard sign", ratio: "728/650" },
   ] },
-  { id: "plates", give: 1.25, name: "License plates", title: "License plates", line: "Jokes, attitude and artwork for the back of a car or bike.", wall: "#26303a", ink: "#e8f0f6", face: 2, shots: [
+  { id: "plates", name: "License plates", title: "License plates", line: "Jokes, attitude and artwork for the back of a car or bike.", wall: "#26303a", ink: "#e8f0f6", face: 2, shots: [
     { k: "plate-00", alt: "Sasquatch in the forest license plate", ratio: "1040/799" },
     { k: "plate-01", alt: "Hope Hustler license plate", ratio: "1040/799" },
     { k: "plate-03", alt: "Yeehaw Energy license plate", ratio: "1040/799" },
@@ -237,10 +237,10 @@ export const products: Work[] = [
 /** Client jobs and series, each with its own story. */
 export const jobs: Work[] = [
   { id: "liquid", title: "A mascot for a whole book", line: "Built with Blender and AI for The Liquid Accordion, with a face for every feeling in the book.", wall: "#ffc845", ink: "#0b2b45", shots: [
-    { k: "la-joy", alt: "Blue character jumping for joy", ...sun }, { k: "la-point", alt: "Blue character pointing with both hands", ...sun }, { k: "la-anger", alt: "Blue character with its head on fire", ...sun }, { k: "la-buzz", alt: "Blue character shaking with a tuning fork", ...sun }, { k: "la-sad", alt: "Blue character walking away sad", ...sun }, { k: "la-film", alt: "Play the book trailer", ratio: "16/9", bg: "#ffc845", video: "_oFeWefWoZY" },
+    { k: "la-joy", ratio: "1400/1400", alt: "Blue character jumping for joy", ...sun }, { k: "la-point", ratio: "1400/1400", alt: "Blue character pointing with both hands", ...sun }, { k: "la-anger", ratio: "1400/1400", alt: "Blue character with its head on fire", ...sun }, { k: "la-buzz", ratio: "1400/1400", alt: "Blue character shaking with a tuning fork", ...sun }, { k: "la-sad", ratio: "1400/1400", alt: "Blue character walking away sad", ...sun }, { k: "la-film", alt: "Play the book trailer", ratio: "16/9", bg: "#ffc845", video: "_oFeWefWoZY" },
   ] },
   { id: "people", title: "Every feeling, acted out", line: "Invented people for the same book, each showing one emotion with face and body.", wall: "#8fcbea", ink: "#08263b", shots: [
-    { k: "pp-cast", alt: "The full cast in white T-shirts", ratio: "16/9", pos: "50% 100%" }, { k: "pp-anger", alt: "Man shouting in anger", ...white }, { k: "pp-worry", alt: "Woman holding her hands together, worried", ...white }, { k: "pp-grief", alt: "Man crying out in grief", ...white }, { k: "pp-wonder", alt: "Woman with open hands, full of wonder", ...white }, { k: "pp-drive", alt: "Woman with hands on hips, determined", ...white },
+    { k: "pp-cast", alt: "The full cast in white T-shirts", ratio: "16/9", pos: "50% 100%" }, { k: "pp-anger", ratio: "1400/1400", alt: "Man shouting in anger", ...white }, { k: "pp-worry", ratio: "1400/1400", alt: "Woman holding her hands together, worried", ...white }, { k: "pp-grief", ratio: "1400/1400", alt: "Man crying out in grief", ...white }, { k: "pp-wonder", ratio: "1400/1400", alt: "Woman with open hands, full of wonder", ...white }, { k: "pp-drive", ratio: "1400/1400", alt: "Woman with hands on hips, determined", ...white },
   ] },
   { id: "kids", title: "A hero for every book", line: "A skater, a surfer, a runner, a dancer. Each child keeps the same face and clothes from the first page to the last.", wall: "#ffd23f", ink: "#1c2a6b", shots: [
     { k: "kid-surf", alt: "Red-haired surfer boy grinning by the waves", ratio: "1500/789", pos: "14% 50%" },
@@ -254,7 +254,7 @@ export const jobs: Work[] = [
     { k: "kid-yoga", alt: "Gymnast meditating on a beach", ratio: "1500/789", pos: "42% 50%" },
     { k: "kid-sunset", alt: "Girl watching the sunset over a lake", ratio: "1500/789", pos: "14% 50%" },
   ] },
-  { id: "arlo", title: "One boy, one whole book", line: "Characters, scenes and cover for Arlo the Adventurer by Andrew McCombe.", wide: true, wall: "#5b2c17", ink: "#fff0dc", shots: [
+  { id: "arlo", title: "One boy, one whole book", line: "Characters, scenes and cover for Arlo the Adventurer by Andrew McCombe.", wall: "#5b2c17", ink: "#fff0dc", shots: [
     { k: "arlo-summit", alt: "Arlo above the clouds at sunset", ratio: "19/10", pos: "28% 50%" }, { k: "arlo-fire", alt: "Arlo and friends around a campfire", ratio: "19/10" }, { k: "arlo-reach", alt: "Arlo reaching out a hand", ratio: "19/10" }, { k: "arlo-stars", alt: "Two boys under the stars", ratio: "19/10" }, { k: "arlo-arms", alt: "Arlo with arms wide open", ratio: "19/10" },
   ] },
   { id: "girl", title: "One girl, any scene", line: "We fix her look first, front and back. Then she can run, study and stay up late, and still be her.", wall: "#cfe3d4", ink: "#123527", shots: [
@@ -296,14 +296,14 @@ export const jobs: Work[] = [
     { k: "monkey-pool", alt: "Three monkeys in a pool with a beach ball", ratio: "1500/1193", fit: true, bg: "#f4b71e" },
   ] },
   { id: "cat", title: "One cat, big personality", line: "The same stare, stripes and gold chains, wherever he goes.", wall: "#6b0f28", ink: "#ffeeda", shots: [
-    { k: "cat-poker", alt: "Cat in gold chains at a poker table", pos: "50% 40%" }, { k: "cat-golf", alt: "The cat playing golf" }, { k: "cat-dinner", alt: "The cat at dinner" }, { k: "cat-drive", alt: "The cat driving" }, { k: "cat-party", alt: "The cat at a party" },
+    { k: "cat-poker", ratio: "2048/2048", alt: "Cat in gold chains at a poker table", pos: "50% 40%" }, { k: "cat-golf", ratio: "1100/1100", alt: "The cat playing golf" }, { k: "cat-dinner", ratio: "1100/1100", alt: "The cat at dinner" }, { k: "cat-drive", ratio: "1024/1024", alt: "The cat driving" }, { k: "cat-party", ratio: "1100/1100", alt: "The cat at a party" },
   ] },
   { id: "jackets", title: "Phone photo to product photo", line: "Customer pictures of a jacket, moved to the stadium and the pub. The jacket stays the same.", wall: "#9fd0f2", ink: "#08243a", shots: [
     { k: "jk1-after", before: "jk1-before", alt: "Kneeling in a blue quilted jacket", ratio: "65/54" },
     { k: "jk2-after", before: "jk2-before", alt: "Blue quilted jacket at a table with a pint", ratio: "65/54" },
   ] },
   { id: "pizza", title: "Pizza photos for a Domino’s branch", line: "The branch manager got in touch, and the images were ready in a day.", wall: "#c9321b", ink: "#fff5ea", shots: [
-    { k: "pizza-family", alt: "Domino’s Pizza image of a family sharing pizza, with only the pizza in colour", fit: true, bg: "#0b0b0b", ratio: "7/10" }, { k: "pizza-box", alt: "Domino’s Pizza image of three girls and an open pizza box", fit: true, bg: "#0b0b0b", ratio: "7/10" }, { k: "pizza", alt: "Domino’s Pizza image of friends lifting a cheesy slice, with only the pizza in colour", fit: true, bg: "#0b0b0b", ratio: "7/10" },
+    { k: "pizza-family", alt: "Domino’s Pizza image of a family sharing pizza, with only the pizza in colour", fit: true, bg: "#0b0b0b", ratio: "7/10" }, { k: "pizza-box", alt: "Domino’s Pizza image of three girls and an open pizza box", fit: true, bg: "#0b0b0b", ratio: "7/10" }, { k: "pizza", alt: "Domino’s Pizza image of friends lifting a cheesy slice, with only the pizza in colour", fit: true, bg: "#0b0b0b", ratio: "900/1280" },
   ] },
   { id: "motion", title: "Pictures that move", line: "Five-second clips for daily posts. Each one starts as a still and loops without a jump.", wall: "#14122b", ink: "#ffd9c7", track: "/t/motion/track.m4a", shots: [
     { k: "move-bird", alt: "A bird crossing a pink sunset", ratio: "9/16", clip: "bird" },
@@ -321,8 +321,8 @@ export const jobs: Work[] = [
     { k: "cast-mechanic", alt: "Mechanic with a wrench by a watermill", ratio: "4/5" },
     { k: "cast-spices", alt: "Spice seller in an old market", ratio: "4/5" },
   ] },
-  { id: "stories", title: "Story scenes", line: "Places that set the mood before a word is read.", wide: true, wall: "#33251c", ink: "#ffeedb", shots: [
-    { k: "sam-temple", alt: "Red temple on a lake", pos: "50% 45%" }, { k: "scene-29", alt: "Venice canal at dusk", ratio: "9/5" }, { k: "scene-22", alt: "Himalayan monastery", ratio: "9/5" }, { k: "sam-kimono", alt: "Three women in kimonos from behind", pos: "50% 60%" }, { k: "page-33", alt: "Highland cow in a study", ratio: "3/2" }, { k: "sam-hall", alt: "Red temple hallway" },
+  { id: "stories", title: "Story scenes", line: "Places that set the mood before a word is read.", wall: "#33251c", ink: "#ffeedb", shots: [
+    { k: "sam-temple", ratio: "1000/1000", alt: "Red temple on a lake", pos: "50% 45%" }, { k: "scene-29", alt: "Venice canal at dusk", ratio: "1200/673" }, { k: "scene-22", alt: "Himalayan monastery", ratio: "1200/673" }, { k: "sam-kimono", ratio: "1000/1000", alt: "Three women in kimonos from behind", pos: "50% 60%" }, { k: "page-33", alt: "Highland cow in a study", ratio: "1200/776" }, { k: "sam-hall", ratio: "1000/1000", alt: "Red temple hallway" },
   ] },
   { id: "dark", title: "Horror and fantasy", line: "Film-style close-ups and card art for darker worlds.", wall: "#101a1d", ink: "#d8eef0", shots: [
     { k: "dark-1", alt: "Grinning grey creature", ratio: "2/3", pos: "50% 45%" }, { k: "dark-2", alt: "Wrinkled face in blue light", ratio: "2/3", pos: "50% 30%" }, { k: "card-43", alt: "Blade of the Moon card", ratio: "2/3", ...night }, { k: "card-46", alt: "Infernoscale Drake card", ratio: "2/3", ...night }, { k: "card-38", alt: "Vorthak the Soul-Eater card", ratio: "2/3", ...night },
@@ -346,7 +346,7 @@ export const fans: Work[] = !showFans ? [] : [
     { k: "asign-10", alt: "Tokyo Ghoul metal sign on a workshop wall", ratio: "760/750" },
     { k: "asign-11", alt: "Ultra Instinct Goku metal sign on a workshop wall", ratio: "680/670" },
   ] },
-  { id: "hsign", face: 0, give: 1.28, name: "Superhero signs", title: "Superhero signs", line: "Comic heroes and villains with a worn metal finish.", wall: "#0f2f6b", ink: "#ffe45c", shots: [
+  { id: "hsign", face: 0, name: "Superhero signs", title: "Superhero signs", line: "Comic heroes and villains with a worn metal finish.", wall: "#0f2f6b", ink: "#ffe45c", shots: [
     { k: "hsign-00", alt: "Spider-Man metal sign on a workshop wall", ratio: "760/750" },
     { k: "hsign-01", alt: "Joker metal sign on a workshop wall", ratio: "760/750" },
     { k: "hsign-02", alt: "Superman metal sign on a workshop wall", ratio: "760/750" },
@@ -360,7 +360,7 @@ export const fans: Work[] = !showFans ? [] : [
     { k: "hsign-10", alt: "Hawkeye metal sign on a workshop wall", ratio: "760/750" },
     { k: "hsign-11", alt: "Suicide Squad metal sign on a workshop wall", ratio: "760/750" },
   ] },
-  { id: "hrug", face: 9, give: 1.2, name: "Hero and anime rugs", title: "Hero and anime rugs", line: "One bold character, big enough to own the room.", wall: "#e2412e", ink: "#fff3e6", shots: [
+  { id: "hrug", face: 9, name: "Hero and anime rugs", title: "Hero and anime rugs", line: "One bold character, big enough to own the room.", wall: "#e2412e", ink: "#fff3e6", shots: [
     { k: "hrug-00", alt: "Luffy rug in a living room", ratio: "1100/924" },
     { k: "hrug-01", alt: "Gojo rug in a living room", ratio: "1100/924" },
     { k: "hrug-02", alt: "Deku rug in a living room", ratio: "1100/924" },
@@ -374,7 +374,7 @@ export const fans: Work[] = !showFans ? [] : [
     { k: "hrug-10", alt: "Batman rug in a living room", ratio: "1100/924" },
     { k: "hrug-11", alt: "Green Lantern rug in a living room", ratio: "1100/924" },
   ] },
-  { id: "crug", face: 0, give: 1.2, name: "Cartoon rugs", title: "Cartoon rugs", line: "Bright characters for bedrooms and playrooms.", wall: "#8fd6ef", ink: "#0a2c44", shots: [
+  { id: "crug", face: 0, name: "Cartoon rugs", title: "Cartoon rugs", line: "Bright characters for bedrooms and playrooms.", wall: "#8fd6ef", ink: "#0a2c44", shots: [
     { k: "crug-00", alt: "Stitch rug in a living room", ratio: "1100/924" },
     { k: "crug-01", alt: "Minion rug in a living room", ratio: "1100/924" },
     { k: "crug-02", alt: "Pikachu rug in a living room", ratio: "1100/924" },
@@ -388,33 +388,33 @@ export const fans: Work[] = !showFans ? [] : [
     { k: "crug-10", alt: "Airbender rug in a living room", ratio: "1100/924" },
     { k: "crug-11", alt: "Invincible rug in a living room", ratio: "1100/924" },
   ] },
-  { id: "hblan", face: 0, give: 1.2, name: "Hero and game blankets", title: "Hero and game blankets", line: "Heroes, villains and game worlds across a full bed.", wall: "#1b1b22", ink: "#ff9f6b", shots: [
-    { k: "hblan-00", alt: "Spider-Man blanket on a bed", ratio: "1100/819" },
-    { k: "hblan-01", alt: "Wolverine blanket on a bed", ratio: "1100/819" },
-    { k: "hblan-02", alt: "Harley Quinn blanket on a bed", ratio: "1100/819" },
-    { k: "hblan-03", alt: "Venom blanket on a bed", ratio: "1100/819" },
-    { k: "hblan-04", alt: "Black Panther blanket on a bed", ratio: "1100/819" },
-    { k: "hblan-05", alt: "Thor blanket on a bed", ratio: "1100/819" },
-    { k: "hblan-06", alt: "Guardians blanket on a bed", ratio: "1100/819" },
-    { k: "hblan-07", alt: "Sonic blanket on a bed", ratio: "1100/819" },
-    { k: "hblan-08", alt: "Cyberpunk blanket on a bed", ratio: "1100/819" },
-    { k: "hblan-09", alt: "Apex Legends blanket on a bed", ratio: "1100/819" },
-    { k: "hblan-10", alt: "Call of Duty blanket on a bed", ratio: "1100/819" },
-    { k: "hblan-11", alt: "Invincible blanket on a bed", ratio: "1100/819" },
+  { id: "hblan", face: 0, name: "Hero and game blankets", title: "Hero and game blankets", line: "Heroes, villains and game worlds across a full bed.", wall: "#1b1b22", ink: "#ff9f6b", shots: [
+    { k: "hblan-00", alt: "Spider-Man blanket on a bed", ratio: "1100/803" },
+    { k: "hblan-01", alt: "Wolverine blanket on a bed", ratio: "1100/803" },
+    { k: "hblan-02", alt: "Harley Quinn blanket on a bed", ratio: "1100/803" },
+    { k: "hblan-03", alt: "Venom blanket on a bed", ratio: "1100/803" },
+    { k: "hblan-04", alt: "Black Panther blanket on a bed", ratio: "1100/803" },
+    { k: "hblan-05", alt: "Thor blanket on a bed", ratio: "1100/803" },
+    { k: "hblan-06", alt: "Guardians blanket on a bed", ratio: "1100/803" },
+    { k: "hblan-07", alt: "Sonic blanket on a bed", ratio: "1100/803" },
+    { k: "hblan-08", alt: "Cyberpunk blanket on a bed", ratio: "1100/803" },
+    { k: "hblan-09", alt: "Apex Legends blanket on a bed", ratio: "1100/803" },
+    { k: "hblan-10", alt: "Call of Duty blanket on a bed", ratio: "1100/803" },
+    { k: "hblan-11", alt: "Invincible blanket on a bed", ratio: "1100/803" },
   ] },
-  { id: "cblan", face: 0, give: 1.2, name: "Cartoon blankets", title: "Cartoon blankets", line: "Family favorites, as one big picture or a repeating pattern.", wall: "#ffd95a", ink: "#4a2100", shots: [
-    { k: "cblan-00", alt: "Stitch blanket on a bed", ratio: "1100/819" },
-    { k: "cblan-01", alt: "Pikachu blanket on a bed", ratio: "1100/819" },
-    { k: "cblan-02", alt: "Kung Fu Panda blanket on a bed", ratio: "1100/819" },
-    { k: "cblan-03", alt: "Super Mario blanket on a bed", ratio: "1100/819" },
-    { k: "cblan-04", alt: "Toy Story blanket on a bed", ratio: "1100/819" },
-    { k: "cblan-05", alt: "Zootopia blanket on a bed", ratio: "1100/819" },
-    { k: "cblan-06", alt: "Bluey blanket on a bed", ratio: "1100/819" },
-    { k: "cblan-07", alt: "Simpsons blanket on a bed", ratio: "1100/819" },
-    { k: "cblan-08", alt: "Family Guy blanket on a bed", ratio: "1100/819" },
-    { k: "cblan-09", alt: "American Dad blanket on a bed", ratio: "1100/819" },
-    { k: "cblan-10", alt: "Angry Birds blanket on a bed", ratio: "1100/819" },
-    { k: "cblan-11", alt: "SpongeBob blanket on a bed", ratio: "1100/819" },
+  { id: "cblan", face: 0, name: "Cartoon blankets", title: "Cartoon blankets", line: "Family favorites, as one big picture or a repeating pattern.", wall: "#ffd95a", ink: "#4a2100", shots: [
+    { k: "cblan-00", alt: "Stitch blanket on a bed", ratio: "1100/803" },
+    { k: "cblan-01", alt: "Pikachu blanket on a bed", ratio: "1100/803" },
+    { k: "cblan-02", alt: "Kung Fu Panda blanket on a bed", ratio: "1100/803" },
+    { k: "cblan-03", alt: "Super Mario blanket on a bed", ratio: "1100/803" },
+    { k: "cblan-04", alt: "Toy Story blanket on a bed", ratio: "1100/803" },
+    { k: "cblan-05", alt: "Zootopia blanket on a bed", ratio: "1100/803" },
+    { k: "cblan-06", alt: "Bluey blanket on a bed", ratio: "1100/803" },
+    { k: "cblan-07", alt: "Simpsons blanket on a bed", ratio: "1100/803" },
+    { k: "cblan-08", alt: "Family Guy blanket on a bed", ratio: "1100/803" },
+    { k: "cblan-09", alt: "American Dad blanket on a bed", ratio: "1100/803" },
+    { k: "cblan-10", alt: "Angry Birds blanket on a bed", ratio: "1100/803" },
+    { k: "cblan-11", alt: "SpongeBob blanket on a bed", ratio: "1100/803" },
   ] },
 ];
 

@@ -16,13 +16,6 @@ const pill = "inline-flex min-h-[48px] shrink-0 items-center whitespace-nowrap r
 function Scene({ work: w }: { work: Work }) {
   const [on, setOn] = useState(0);
   if (w.shots[0].spin) return <Turntable work={w} on={on} pick={setOn} />;
-  if (w.wide) return (
-    <div className="relative h-full">
-      <Picture shot={w.shots[on]} className="h-full" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-      <div className="absolute inset-x-[4vw] bottom-[5vh] flex flex-wrap items-end justify-between gap-x-10 gap-y-5"><div><h2 className={title}>{w.title}</h2><p className="mb-6 mt-4 max-w-[30em] text-lg md:text-xl">{w.line}</p><a href="/#brief" className={`${pill} bg-white text-black`}>{made[w.id].cta}</a></div><Thumbs shots={w.shots} on={on} pick={setOn} className="w-full max-w-[400px]" /></div>
-    </div>
-  );
   return <Row work={w} />;
 }
 
@@ -49,13 +42,20 @@ function Row({ work: w }: { work: Work }) {
   const [view, setView] = useState<View>(w.name ? "sheet" : "design");
   const [from, setFrom] = useState(0);
   const row = useRef<HTMLDivElement>(null);
+  const [room, setRoom] = useState([0, 0]);
+  useEffect(() => { const r = row.current; if (!r) return; const o = new ResizeObserver(() => setRoom([r.clientWidth, r.clientHeight - parseFloat(getComputedStyle(r).paddingBottom)])); o.observe(r); return () => o.disconnect(); }, [view]);
   const [more, setMore] = useState([false, true]);
   const look = () => { const r = row.current; if (r) setMore([r.scrollLeft > 20, r.scrollLeft < r.scrollWidth - r.clientWidth - 20]); };
-  useEffect(() => { const r = row.current; if (r && from) r.scrollTo({ left: (r.children[from] as HTMLElement).offsetLeft - r.clientWidth * 0.04, behavior: "instant" }); look(); addEventListener("resize", look); return () => removeEventListener("resize", look); }, [view, from]);
+  useEffect(() => { const r = row.current; if (r && from) { const s = r.querySelector<HTMLElement>(`[data-shot="${from}"]`); if (s) r.scrollTo({ left: r.scrollLeft + s.getBoundingClientRect().left - r.getBoundingClientRect().left - r.clientWidth * 0.04, behavior: "instant" }); }; look(); addEventListener("resize", look); return () => removeEventListener("resize", look); }, [view, from, room]);
   const m = made[w.id], flat = prints[w.id], still = w.shots.filter((s) => !s.video);
   const views: [View, string][] = [...(w.name ? [["sheet", `All ${w.shots.length}`] as [View, string]] : []), ["design", w.name ? "One by one" : "Design"], ...(flat ? [["print", "Print"] as [View, string]] : []), ...(m.screen.length ? [["screen", "Screen"] as [View, string]] : [])];
   const shots = view === "design" ? w.shots : view === "print" && flat && flat !== "all" ? flat : still;
   const shape = (s: Work["shots"][number]) => (view === "print" ? sheetRatio(s) : view === "screen" ? 760 / 700 : ratioOf(s));
+  // Pictures are never cut. Where a wide one would leave the page half empty, as on a phone, the next one goes under it.
+  const [W, H] = room, gap = 12, most = W * 0.88, tall = (c: number[], w: number) => c.reduce((s, i) => s + w / shape(shots[i]), gap * (c.length - 1));
+  const columns: number[][] = [];
+  shots.forEach((_, i) => { const c = columns[columns.length - 1]; if (W && c && tall([...c, i], most) <= H * 1.15) c.push(i); else columns.push([i]); });
+  const wide = (c: number[]) => Math.floor(Math.min(most, (H - gap * (c.length - 1)) / c.reduce((s, i) => s + 1 / shape(shots[i]), 0)));
   const go = (d: number) => row.current?.scrollBy({ left: d * row.current.clientWidth * 0.6, behavior: "smooth" });
   const show = (v: View, i = 0) => { setFrom(i); setView(v); row.current?.scrollTo({ left: 0 }); };
   return (
@@ -75,7 +75,9 @@ function Row({ work: w }: { work: Work }) {
       </div>
       {view === "sheet" ? <div className="min-h-0 flex-1"><Sheet work={w} open={(i) => show("design", i)} /></div> : <div className="relative min-h-0 flex-1">
         <div ref={row} key={view} onScroll={look} tabIndex={0} aria-label={`${w.title}, pictures`} role="region" className="flex h-full snap-x gap-3 overflow-x-auto overflow-y-hidden scroll-smooth px-[4vw] pb-[4vh] [scroll-padding-inline:4vw] [scrollbar-width:none] motion-safe:animate-[show_.4s_ease-out]">
-          {shots.map((s) => <div key={s.k} className="h-full max-w-[86vw] shrink-0 snap-start md:max-w-none" style={{ aspectRatio: String(shape(s)) }}>{view === "print" ? <PrintSheet shot={s} /> : view === "screen" ? <ScreenSizes shot={s} /> : s.video ? <Film shot={s} /> : s.clip ? <Clip shot={s} /> : <Picture shot={s} className="h-full" />}</div>)}
+          {columns.map((c) => <div key={shots[c[0]].k} className="flex h-full shrink-0 snap-start flex-col justify-center gap-3" style={W ? { width: wide(c) } : undefined}>
+            {c.map((i) => { const s = shots[i]; return <div key={s.k} data-shot={i} className={W ? "w-full" : "h-full max-w-[88vw]"} style={{ aspectRatio: String(shape(s)) }}>{view === "print" ? <PrintSheet shot={s} /> : view === "screen" ? <ScreenSizes shot={s} /> : s.video ? <Film shot={s} /> : s.clip ? <Clip shot={s} /> : <Picture shot={s} className="h-full" />}</div>; })}
+          </div>)}
         </div>
         {[-1, 1].filter((d) => more[d < 0 ? 0 : 1]).map((d) => <button key={d} type="button" onClick={() => go(d)} aria-label={d < 0 ? "Earlier pictures" : "More pictures"} className={`absolute top-1/2 hidden h-14 w-14 -translate-y-1/2 place-items-center rounded-full border-0 bg-neutral-950 text-white hover:bg-neutral-700 md:grid ${d < 0 ? "left-3" : "right-3"}`}><svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d={d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} /></svg></button>)}
       </div>}
