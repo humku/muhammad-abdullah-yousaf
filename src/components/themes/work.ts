@@ -6,6 +6,9 @@ const white = { fit: true, bg: "#fff" };
 const sun = { fit: true, bg: "#ffc845" };
 const night = { fit: true, bg: "#0c0b10" };
 
+/** Every listing image made for one design, in order. Square unless a shape is given for that picture. */
+const listing = (id: string, what: string, count: number, shapes: Record<number, string> = {}): Shot[] => Array.from({ length: count }, (_, i) => ({ k: `set-${id}-${i + 1}`, alt: `${what}, listing image ${i + 1} of ${count}`, ratio: shapes[i + 1] ?? "1" }));
+
 /** Product categories. Each one has the same number of designs. */
 export const products: Work[] = [
   { id: "tapestry", name: "Tapestries", title: "Tapestries", line: "Botanical, celestial, psychedelic and seasonal art that covers a whole wall.", wall: "#efe2c8", ink: "#3a2412", face: 2, set: [
@@ -32,7 +35,7 @@ export const products: Work[] = [
     { k: "tapestry-14", alt: "Little ghosts tapestry above a sofa", ratio: "1100/1100" },
     { k: "tapestry-15", alt: "Glowing mushrooms tapestry above a sofa", ratio: "1100/1100" },
   ] },
-  { id: "controllers", name: "PS5 controllers", title: "PS5 controllers", line: "Tell us the theme. We design the front and the back, ready to dip and ready to sell.", wall: "#e8b73a", ink: "#1d1503", shots: [
+  { id: "controllers", name: "PS5 controllers", title: "PS5 controllers", line: "Tell us the theme. We design the front and the back, ready to dip and ready to sell.", wall: "#e8b73a", ink: "#1d1503", set: listing("controllers", "Ink & Roses controller", 7), shots: [
     { k: "spin-inkroses", alt: "Ink & Roses tattoo controller with red roses and a dagger on the back", spin: "inkroses", ratio: "5/4", bg: "#e8c4bd", ink: "#3d0a13" },
     { k: "spin-wildink", alt: "Wild Ink tattoo controller with a roaring tiger and a claw on the back", spin: "wildink", ratio: "5/4", bg: "#e9b872", ink: "#2a1204" },
     { k: "spin-strike", alt: "Carbon fibre and brake disc controller", spin: "strike", ratio: "5/4", bg: "#f2b705", ink: "#1a1205" },
@@ -46,7 +49,7 @@ export const products: Work[] = [
     { k: "spin-americana", alt: "Vintage truck and petrol pump controller", spin: "americana", ratio: "5/4", bg: "#2b6477", ink: "#fff6e2" },
     { k: "spin-bakery", alt: "Happy bakery controller", spin: "bakery", ratio: "5/4", bg: "#bfe6d2", ink: "#43121f" },
   ] },
-  { id: "rugs", name: "Rugs", title: "Rugs", line: "Florals, 3D illusions, Moroccan borders and play mats, laid out in a real room.", wall: "#0f4a4a", ink: "#e9fbf5", shots: [
+  { id: "rugs", name: "Rugs", title: "Rugs", line: "Florals, 3D illusions, Moroccan borders and play mats, laid out in a real room.", wall: "#0f4a4a", ink: "#e9fbf5", set: listing("rugs", "Bright dahlias rug", 7), shots: [
     { k: "rug-00", alt: "Bright dahlias rug in a living room", ratio: "1100/1100" },
     { k: "rug-01", alt: "Neon portal rug in a living room", ratio: "1100/1100" },
     { k: "rug-02", alt: "Four seasons rug in a living room", ratio: "1100/1100" },
@@ -60,7 +63,7 @@ export const products: Work[] = [
     { k: "rug-13", alt: "UFO landing rug in a living room", ratio: "1100/1100" },
     { k: "rug-14", alt: "City road map rug in a living room", ratio: "1100/1100" },
   ] },
-  { id: "blankets", name: "Blankets", title: "Blankets", line: "Pets, holidays, cowboys, sea life and more, each designed for the person who buys it.", wall: "#dfe8cf", ink: "#1f2f18", shots: [
+  { id: "blankets", name: "Blankets", title: "Blankets", line: "Pets, holidays, cowboys, sea life and more, each designed for the person who buys it.", wall: "#dfe8cf", ink: "#1f2f18", set: listing("blankets", "Vintage octopus blanket", 10), shots: [
     { k: "room-octopus", alt: "Vintage octopus blanket on a bed", ratio: "20/17" },
     { k: "room-cowboy", alt: "Space cowboy blanket over a sofa", ratio: "20/17" },
     { k: "room-bulldog", alt: "French bulldog and cherries blanket on a bed", ratio: "20/17" },
@@ -74,7 +77,7 @@ export const products: Work[] = [
     { k: "room-talavera", alt: "Talavera tile blanket on a bed", ratio: "20/17" },
     { k: "room-whale", alt: "Blue whale blanket over a sofa", ratio: "20/17" },
   ] },
-  { id: "xbox", whole: true, name: "Xbox controllers", title: "Xbox controllers", line: "Camo, candy, lava and graffiti wrapped around the full shell.", wall: "#1c1a2e", ink: "#e4dcff", face: 9, shots: [
+  { id: "xbox", whole: true, name: "Xbox controllers", title: "Xbox controllers", line: "Camo, candy, lava and graffiti wrapped around the full shell.", wall: "#1c1a2e", ink: "#e4dcff", face: 9, set: listing("xbox", "Blue koi wave Xbox controller", 8), shots: [
     { k: "xbox-00", alt: "Candy sprinkle Xbox controller", ratio: "1000/700" },
     { k: "xbox-01", alt: "Violet galaxy Xbox controller", ratio: "1000/700" },
     { k: "xbox-03", alt: "Woodland camo Xbox controller", ratio: "1000/700" },
@@ -88,7 +91,7 @@ export const products: Work[] = [
     { k: "xbox-12", alt: "Little space robot Xbox controller", ratio: "1000/700" },
     { k: "xbox-15", alt: "Kraken Xbox controller", ratio: "1000/700" },
   ] },
-  { id: "canvas", name: "Wall canvas", title: "Wall canvas", line: "Wildlife, cities, space and travel posters, ready to hang.", wall: "#bcd3e6", ink: "#10263a", face: 2, shots: [
+  { id: "canvas", name: "Wall canvas", title: "Wall canvas", line: "Wildlife, cities, space and travel posters, ready to hang.", wall: "#bcd3e6", ink: "#10263a", face: 2, set: listing("canvas", "Lion canvas", 5), shots: [
     { k: "canvas-00", alt: "Blue and purple flow canvas on a wall", ratio: "858/747" },
     { k: "canvas-02", alt: "Morocco bazaar canvas on a wall", ratio: "858/747" },
     { k: "canvas-03", alt: "Lion canvas on a wall", ratio: "858/747" },
@@ -102,7 +105,7 @@ export const products: Work[] = [
     { k: "canvas-15", alt: "Christ the Redeemer canvas on a wall", ratio: "858/747" },
     { k: "canvas-16", alt: "Space rocket canvas on a wall", ratio: "858/747" },
   ] },
-  { id: "backdrops", name: "Party backdrops", title: "Party backdrops", line: "Arch covers for birthdays, weddings, baby showers and holidays.", wall: "#f6d9c4", ink: "#4a1d12", shots: [
+  { id: "backdrops", name: "Party backdrops", title: "Party backdrops", line: "Arch covers for birthdays, weddings, baby showers and holidays.", wall: "#f6d9c4", ink: "#4a1d12", set: listing("backdrops", "Ice cream party arch backdrop", 7), shots: [
     { k: "arch-00", alt: "Ice cream party arch backdrop", ratio: "806/1299" },
     { k: "arch-01", alt: "25th birthday arch backdrop", ratio: "806/1299" },
     { k: "arch-02", alt: "Moon and stars baby shower arch backdrop", ratio: "806/1299" },
@@ -116,7 +119,7 @@ export const products: Work[] = [
     { k: "arch-13", alt: "Boy or girl arch backdrop", ratio: "806/1299" },
     { k: "arch-14", alt: "Apple picking arch backdrop", ratio: "806/1299" },
   ] },
-  { id: "love", name: "Valentine’s gifts", title: "Valentine’s gifts", line: "Gift blankets for couples, pet lovers and anyone who says it with hearts.", wall: "#ffc2cf", ink: "#6b0f2a", shots: [
+  { id: "love", name: "Valentine’s gifts", title: "Valentine’s gifts", line: "Gift blankets for couples, pet lovers and anyone who says it with hearts.", wall: "#ffc2cf", ink: "#6b0f2a", set: listing("love", "Lovebirds blanket", 10), shots: [
     { k: "room-lovebirds", alt: "Lovebirds blanket on a bed", ratio: "20/17" },
     { k: "room-otters", alt: "Otters holding hands blanket over a sofa", ratio: "20/17" },
     { k: "room-puppy", alt: "Valentine puppy blanket on a bed", ratio: "20/17" },
@@ -130,7 +133,7 @@ export const products: Work[] = [
     { k: "room-swans", alt: "Mr and Mrs swans blanket on a bed", ratio: "20/17" },
     { k: "room-gnomes", alt: "Valentine gnomes blanket over a sofa", ratio: "20/17" },
   ] },
-  { id: "posters", name: "Metal posters", title: "Metal posters", line: "Vintage signs for garages, kitchens, cabins and people who need a nap.", wall: "#f0b63c", ink: "#2e1a04", shots: [
+  { id: "posters", name: "Metal posters", title: "Metal posters", line: "Vintage signs for garages, kitchens, cabins and people who need a nap.", wall: "#f0b63c", ink: "#2e1a04", set: listing("posters", "Cabin Lake Club metal poster", 7), shots: [
     { k: "poster-00", alt: "Cabin Lake Club metal poster on a wall", ratio: "962/787" },
     { k: "poster-01", alt: "American Garage metal poster on a wall", ratio: "962/787" },
     { k: "poster-02", alt: "Do Not Disturb metal poster on a wall", ratio: "962/787" },
@@ -144,7 +147,7 @@ export const products: Work[] = [
     { k: "poster-15", alt: "Hook, Line and Chill metal poster on a wall", ratio: "962/787" },
     { k: "poster-16", alt: "Campsite Classic metal poster on a wall", ratio: "962/787" },
   ] },
-  { id: "garden", name: "Garden flags", title: "Garden flags", line: "A greeting for every season, from spring calves to Halloween gnomes.", wall: "#23492a", ink: "#eef7dc", face: 6, shots: [
+  { id: "garden", name: "Garden flags", title: "Garden flags", line: "A greeting for every season, from spring calves to Halloween gnomes.", wall: "#23492a", ink: "#eef7dc", face: 6, set: listing("garden", "Rustic barn garden flag", 5), shots: [
     { k: "garden-00", alt: "Welcome to our happy hearts garden flag", ratio: "1040/1001" },
     { k: "garden-02", alt: "Valentine gnomes garden flag", ratio: "1040/1001" },
     { k: "garden-03", alt: "Ranch life garden flag", ratio: "1040/1001" },
@@ -158,7 +161,7 @@ export const products: Work[] = [
     { k: "garden-17", alt: "Sow Much Fun farm garden flag", ratio: "1040/1001" },
     { k: "garden-16", alt: "Autumn blessings garden flag", ratio: "1040/1001" },
   ] },
-  { id: "banners", whole: true, name: "Large banners", title: "Large banners", line: "Openings, sales, school days and birthdays, readable from the road.", wall: "#d94f2b", ink: "#fff3e6", face: 5, shots: [
+  { id: "banners", whole: true, name: "Large banners", title: "Large banners", line: "Openings, sales, school days and birthdays, readable from the road.", wall: "#d94f2b", ink: "#fff3e6", face: 5, set: listing("banners", "Plant Sale banner", 7), shots: [
     { k: "banner-00", alt: "Welcome to Our Class banner", ratio: "806/760" },
     { k: "banner-01", alt: "Quality Under Construction banner", ratio: "806/760" },
     { k: "banner-04", alt: "Graduation Ceremony banner", ratio: "806/760" },
@@ -172,7 +175,7 @@ export const products: Work[] = [
     { k: "banner-15", alt: "Emergency Vet Service banner", ratio: "806/760" },
     { k: "banner-16", alt: "Garden Maintenance banner", ratio: "806/760" },
   ] },
-  { id: "magnets", name: "Dishwasher magnets", title: "Dishwasher magnets", line: "Flowers, farmhouses and a polite way to say it is not your turn.", wall: "#d6e7e3", ink: "#12362f", face: 2, shots: [
+  { id: "magnets", name: "Dishwasher magnets", title: "Dishwasher magnets", line: "Flowers, farmhouses and a polite way to say it is not your turn.", wall: "#d6e7e3", ink: "#12362f", face: 2, set: listing("magnets", "Cherries dishwasher magnet", 7), shots: [
     { k: "dish-00", alt: "Wildflowers dishwasher magnet", ratio: "1100/889" },
     { k: "dish-01", alt: "Fox and deer dishwasher magnet", ratio: "1100/889" },
     { k: "dish-02", alt: "Cherries dishwasher magnet", ratio: "1100/889" },
@@ -186,7 +189,7 @@ export const products: Work[] = [
     { k: "dish-13", alt: "Not My Turn dishwasher magnet", ratio: "1100/889" },
     { k: "dish-15", alt: "Fireworks and flag dishwasher magnet", ratio: "1100/889" },
   ] },
-  { id: "cornhole", name: "Cornhole boards", title: "Cornhole boards", line: "Matching wraps for weddings, holidays and garden games.", wall: "#ffd766", ink: "#3a2600", face: 4, shots: [
+  { id: "cornhole", name: "Cornhole boards", title: "Cornhole boards", line: "Matching wraps for weddings, holidays and garden games.", wall: "#ffd766", ink: "#3a2600", face: 4, set: listing("cornhole", "Palm sunset cornhole boards", 7), shots: [
     { k: "corn-00", alt: "Wild sunflowers cornhole boards", ratio: "1100/868" },
     { k: "corn-01", alt: "Stars and stripes cornhole boards", ratio: "1100/868" },
     { k: "corn-02", alt: "Retro stripes cornhole boards", ratio: "1100/868" },
@@ -200,7 +203,7 @@ export const products: Work[] = [
     { k: "corn-15", alt: "Confetti stars cornhole boards", ratio: "1100/868" },
     { k: "corn-16", alt: "Flames cornhole boards", ratio: "1100/868" },
   ] },
-  { id: "arrows", whole: true, name: "Arrow signs", title: "Arrow signs", line: "Clear directions for shops, hotels, offices and gardens.", wall: "#5b2536", ink: "#ffe6da", face: 2, shots: [
+  { id: "arrows", whole: true, name: "Arrow signs", title: "Arrow signs", line: "Clear directions for shops, hotels, offices and gardens.", wall: "#5b2536", ink: "#ffe6da", face: 2, set: listing("arrows", "Cafeteria arrow sign", 8), shots: [
     { k: "arrow-00", alt: "Cozy Corner arrow sign", ratio: "1100/808" },
     { k: "arrow-01", alt: "Boat Parking arrow sign", ratio: "1100/808" },
     { k: "arrow-02", alt: "Cafeteria arrow sign", ratio: "1100/808" },
@@ -214,7 +217,7 @@ export const products: Work[] = [
     { k: "arrow-11", alt: "Bathroom arrow sign", ratio: "1100/808" },
     { k: "arrow-13", alt: "Break Room arrow sign", ratio: "1100/808" },
   ] },
-  { id: "yard", name: "Yard signs", title: "Yard signs", line: "One message, big enough to read from a passing car.", wall: "#cfe6a8", ink: "#1e3308", face: 8, shots: [
+  { id: "yard", name: "Yard signs", title: "Yard signs", line: "One message, big enough to read from a passing car.", wall: "#cfe6a8", ink: "#1e3308", face: 8, set: listing("yard", "Abierto yard sign", 6), shots: [
     { k: "yard-00", alt: "24/7 Towing yard sign", ratio: "728/650" },
     { k: "yard-01", alt: "God is Good yard sign", ratio: "728/650" },
     { k: "yard-03", alt: "Elite Fitness yard sign", ratio: "728/650" },
@@ -228,7 +231,7 @@ export const products: Work[] = [
     { k: "yard-12", alt: "Stretch, Breathe, Repeat yard sign", ratio: "728/650" },
     { k: "yard-14", alt: "Garage Sale yard sign", ratio: "728/650" },
   ] },
-  { id: "plates", name: "License plates", title: "License plates", line: "Jokes, attitude and artwork for the back of a car or bike.", wall: "#26303a", ink: "#e8f0f6", face: 2, shots: [
+  { id: "plates", name: "License plates", title: "License plates", line: "Jokes, attitude and artwork for the back of a car or bike.", wall: "#26303a", ink: "#e8f0f6", face: 2, set: listing("plates", "Sasquatch license plate", 8), shots: [
     { k: "plate-00", alt: "Sasquatch in the forest license plate", ratio: "1040/799" },
     { k: "plate-01", alt: "Hope Hustler license plate", ratio: "1040/799" },
     { k: "plate-03", alt: "Yeehaw Energy license plate", ratio: "1040/799" },
@@ -360,7 +363,7 @@ export const jobs: Work[] = [
 /** Fan designs: characters owned by other companies. Kept apart so the whole group can be switched off in one place. */
 export const showFans = true;
 export const fans: Work[] = !showFans ? [] : [
-  { id: "asign", face: 1, name: "Anime signs", title: "Anime signs", line: "Metal signs for fans, from swordsmen to Sailor Moon.", wall: "#2b1055", ink: "#ffd6f2", shots: [
+  { id: "asign", face: 1, name: "Anime signs", title: "Anime signs", line: "Metal signs for fans, from swordsmen to Sailor Moon.", wall: "#2b1055", ink: "#ffd6f2", set: listing("asign", "Sailor Moon sign", 6), shots: [
     { k: "asign-00", alt: "Saiyan prince metal sign on a workshop wall", ratio: "760/750" },
     { k: "asign-01", alt: "Sailor Moon metal sign on a workshop wall", ratio: "1100/1086" },
     { k: "asign-02", alt: "Flame swordsman metal sign on a workshop wall", ratio: "760/750" },
@@ -374,7 +377,7 @@ export const fans: Work[] = !showFans ? [] : [
     { k: "asign-10", alt: "Tokyo Ghoul metal sign on a workshop wall", ratio: "760/750" },
     { k: "asign-11", alt: "Ultra Instinct Goku metal sign on a workshop wall", ratio: "680/670" },
   ] },
-  { id: "hsign", face: 0, name: "Superhero signs", title: "Superhero signs", line: "Comic heroes and villains with a worn metal finish.", wall: "#0f2f6b", ink: "#ffe45c", shots: [
+  { id: "hsign", face: 0, name: "Superhero signs", title: "Superhero signs", line: "Comic heroes and villains with a worn metal finish.", wall: "#0f2f6b", ink: "#ffe45c", set: listing("hsign", "Spider-Man sign", 6), shots: [
     { k: "hsign-00", alt: "Spider-Man metal sign on a workshop wall", ratio: "760/750" },
     { k: "hsign-01", alt: "Joker metal sign on a workshop wall", ratio: "760/750" },
     { k: "hsign-02", alt: "Superman metal sign on a workshop wall", ratio: "760/750" },
@@ -388,7 +391,7 @@ export const fans: Work[] = !showFans ? [] : [
     { k: "hsign-10", alt: "Hawkeye metal sign on a workshop wall", ratio: "760/750" },
     { k: "hsign-11", alt: "Suicide Squad metal sign on a workshop wall", ratio: "760/750" },
   ] },
-  { id: "hrug", face: 9, name: "Hero and anime rugs", title: "Hero and anime rugs", line: "One bold character, big enough to own the room.", wall: "#e2412e", ink: "#fff3e6", shots: [
+  { id: "hrug", face: 9, name: "Hero and anime rugs", title: "Hero and anime rugs", line: "One bold character, big enough to own the room.", wall: "#e2412e", ink: "#fff3e6", set: listing("hrug", "Luffy rug", 14, { 2: "661/1100", 3: "733/1100", 4: "786/1100" }), shots: [
     { k: "hrug-00", alt: "Luffy rug in a living room", ratio: "1100/924" },
     { k: "hrug-01", alt: "Gojo rug in a living room", ratio: "1100/924" },
     { k: "hrug-02", alt: "Deku rug in a living room", ratio: "1100/924" },
@@ -402,7 +405,7 @@ export const fans: Work[] = !showFans ? [] : [
     { k: "hrug-10", alt: "Batman rug in a living room", ratio: "1100/924" },
     { k: "hrug-11", alt: "Green Lantern rug in a living room", ratio: "1100/924" },
   ] },
-  { id: "crug", face: 0, name: "Cartoon rugs", title: "Cartoon rugs", line: "Bright characters for bedrooms and playrooms.", wall: "#8fd6ef", ink: "#0a2c44", shots: [
+  { id: "crug", face: 0, name: "Cartoon rugs", title: "Cartoon rugs", line: "Bright characters for bedrooms and playrooms.", wall: "#8fd6ef", ink: "#0a2c44", set: listing("crug", "Stitch rug", 14, { 2: "661/1100", 3: "733/1100", 4: "786/1100" }), shots: [
     { k: "crug-00", alt: "Stitch rug in a living room", ratio: "1100/924" },
     { k: "crug-01", alt: "Minion rug in a living room", ratio: "1100/924" },
     { k: "crug-02", alt: "Pikachu rug in a living room", ratio: "1100/924" },
@@ -416,7 +419,7 @@ export const fans: Work[] = !showFans ? [] : [
     { k: "crug-10", alt: "Airbender rug in a living room", ratio: "1100/924" },
     { k: "crug-11", alt: "Invincible rug in a living room", ratio: "1100/924" },
   ] },
-  { id: "hblan", face: 0, name: "Hero and game blankets", title: "Hero and game blankets", line: "Heroes, villains and game worlds across a full bed.", wall: "#1b1b22", ink: "#ff9f6b", shots: [
+  { id: "hblan", face: 0, name: "Hero and game blankets", title: "Hero and game blankets", line: "Heroes, villains and game worlds across a full bed.", wall: "#1b1b22", ink: "#ff9f6b", set: listing("hblan", "Spider-Man blanket", 10), shots: [
     { k: "hblan-00", alt: "Spider-Man blanket on a bed", ratio: "1100/803" },
     { k: "hblan-01", alt: "Wolverine blanket on a bed", ratio: "1100/803" },
     { k: "hblan-02", alt: "Harley Quinn blanket on a bed", ratio: "1100/803" },
@@ -430,7 +433,7 @@ export const fans: Work[] = !showFans ? [] : [
     { k: "hblan-10", alt: "Call of Duty blanket on a bed", ratio: "1100/803" },
     { k: "hblan-11", alt: "Invincible blanket on a bed", ratio: "1100/803" },
   ] },
-  { id: "cblan", face: 0, name: "Cartoon blankets", title: "Cartoon blankets", line: "Family favorites, as one big picture or a repeating pattern.", wall: "#ffd95a", ink: "#4a2100", shots: [
+  { id: "cblan", face: 0, name: "Cartoon blankets", title: "Cartoon blankets", line: "Family favorites, as one big picture or a repeating pattern.", wall: "#ffd95a", ink: "#4a2100", set: listing("cblan", "Stitch blanket", 10), shots: [
     { k: "cblan-00", alt: "Stitch blanket on a bed", ratio: "1100/803" },
     { k: "cblan-01", alt: "Pikachu blanket on a bed", ratio: "1100/803" },
     { k: "cblan-02", alt: "Kung Fu Panda blanket on a bed", ratio: "1100/803" },
@@ -462,8 +465,8 @@ export const services = [
 export const src = (id: string) => `/t/${id}.webp`;
 export const pitch = { title: "We design what Amazon brands sell next", line: "From market research to finished artwork and every image on the listing." };
 
-/** How each kind of work is prepared for ink (CMYK) and for screens (RGB). */
-const cmyk = "Colours converted to CMYK for ink", rgb = "Colours kept in RGB for screens", pdf = "Print PDF at 300 DPI, with bleed";
+/** How each kind of work is prepared for print, and what its button says. */
+const cmyk = "Colours converted to CMYK for ink", pdf = "Print PDF at 300 DPI, with bleed";
 /** The flat artwork behind the print view. Work without flat artwork has no print view. */
 const flat = (k: string, alt: string): Shot => ({ k, alt, ratio: "4/5" });
 export const prints: Record<string, Shot[] | "all"> = {
@@ -471,45 +474,45 @@ export const prints: Record<string, Shot[] | "all"> = {
   blankets: [flat("art-octopus", "Vintage octopus artwork"), flat("art-cowboy", "Space cowboy artwork"), flat("art-bulldog", "French bulldog and cherries artwork"), flat("art-luna", "Luna moth artwork"), flat("art-thunderbird", "Thunderbird artwork"), flat("art-synth", "Synthwave sunset artwork"), flat("art-skeletons", "Dancing skeletons artwork"), flat("art-koi", "Koi pond artwork"), flat("art-truck", "Christmas tree truck artwork"), flat("art-mushroom", "Retro mushroom artwork"), flat("art-talavera", "Talavera tile artwork"), flat("art-whale", "Blue whale artwork")],
   love: [flat("art-lovebirds", "Lovebirds artwork"), flat("art-otters", "Otters holding hands artwork"), flat("art-puppy", "Valentine puppy artwork"), flat("art-roses", "Heart of roses artwork"), flat("art-always", "You and Me Always artwork"), flat("art-pinkhearts", "Pink retro hearts artwork"), flat("art-xoxo", "XOXO artwork"), flat("art-moon", "I Love You to the Moon and Back artwork"), flat("art-story", "Our Love Story book artwork"), flat("art-letters", "Vintage love letter and roses artwork"), flat("art-swans", "Mr and Mrs swans artwork"), flat("art-gnomes", "Valentine gnomes artwork")],
 };
-export const made: Record<string, { cta: string; print: string[]; screen: string[] }> = {
-  controllers: { cta: "Order controller designs", print: [], screen: [] },
-  tapestry: { cta: "Get tapestry designs", print: [], screen: ["Artwork placed on the wall of a real room", rgb, "Sized for the listing and the phone"] },
-  rugs: { cta: "Get rug designs", print: [], screen: ["Rug laid on the floor at the right angle", rgb, "Sized for the listing and the phone"] },
-  xbox: { cta: "Order Xbox designs", print: [], screen: ["Artwork wrapped around the controller", rgb, "Sized for the listing and the phone"] },
-  canvas: { cta: "Get wall art", print: [], screen: ["Artwork shown on the wall", rgb, "Sized for the listing and the phone"] },
-  backdrops: { cta: "Get backdrop designs", print: [], screen: ["Backdrop shown at the party", rgb, "Sized for the listing and the phone"] },
-  posters: { cta: "Get poster designs", print: [], screen: ["Poster shown on the wall", rgb, "Sized for the listing and the phone"] },
-  garden: { cta: "Get flag designs", print: [], screen: ["Flag shown in a garden", rgb, "Sized for the listing and the phone"] },
-  banners: { cta: "Get banner designs", print: [], screen: ["Banner shown on a building", rgb, "Sized for the listing and the phone"] },
-  magnets: { cta: "Get magnet designs", print: [], screen: ["Magnet shown in a kitchen", rgb, "Sized for the listing and the phone"] },
-  cornhole: { cta: "Get board designs", print: [], screen: ["Boards shown on the lawn", rgb, "Sized for the listing and the phone"] },
-  arrows: { cta: "Get sign designs", print: [], screen: ["Sign shown on the wall", rgb, "Sized for the listing and the phone"] },
-  yard: { cta: "Get yard signs", print: [], screen: ["Sign shown on a lawn", rgb, "Sized for the listing and the phone"] },
-  plates: { cta: "Get plate designs", print: [], screen: ["Plate shown on a bike", rgb, "Sized for the listing and the phone"] },
-  jackets: { cta: "Send us your photos", print: ["Photo enlarged to the printed size", cmyk, pdf], screen: ["Jacket kept, background rebuilt around it", rgb, "Sized for the listing or the ad"] },
-  liquid: { cta: "Get a mascot", print: ["Pose placed at its size on the page", cmyk, pdf], screen: ["Modelled and lit in Blender", rgb, "Stills for the web, video for the trailer"] },
-  people: { cta: "Get people for your book", print: ["Picture enlarged to its size on the page", cmyk, pdf], screen: ["Face and pose matched to the feeling", rgb, "Cut out on white, ready to place"] },
-  pizza: { cta: "Get food images", print: ["Laid out at poster size, logo in place", cmyk, pdf], screen: ["Pizza in colour, the rest in black and white", rgb, "Sized for posts and menu screens"] },
-  blankets: { cta: "Get blanket designs", print: ["Artwork sized to the full fabric", "Sharpness checked before it goes to print", "CMYK print PDF, with bleed"], screen: ["Artwork placed in a real room setting", rgb, "Square images, ready to upload"] },
-  love: { cta: "Get Valentine’s designs", print: ["Artwork sized to the full fabric", "Sharpness checked before it goes to print", "CMYK print PDF, with bleed"], screen: ["Artwork placed in a real room setting", rgb, "Square images, ready to upload"] },
-  cat: { cta: "Create a character", print: ["Picture enlarged to the printed size", cmyk, pdf], screen: ["Same cat carried into each new scene", rgb, "Sized for posts and pages"] },
-  dark: { cta: "Start your world", print: ["Card art set to the card’s size", cmyk, pdf], screen: ["Dark tones kept readable on a phone", rgb, "Sized for posts, pages and games"] },
-  published: { cta: "Start your book", print: [], screen: [] },
-  rabia: { cta: "Get website photos", print: [], screen: [] },
-  kids: { cta: "Start your book", print: [], screen: [] },
-  girl: { cta: "Create your character", print: [], screen: [] },
-  consult: { cta: "Book a consultation", print: [], screen: [] },
-  formatting: { cta: "Format your book", print: [], screen: [] },
-  coloring: { cta: "Get coloring pages", print: [], screen: [] },
-  monkey: { cta: "Get a mascot", print: [], screen: [] },
-  asign: { cta: "Get anime signs", print: [], screen: [] },
-  hsign: { cta: "Get hero signs", print: [], screen: [] },
-  hrug: { cta: "Get hero rugs", print: [], screen: [] },
-  crug: { cta: "Get cartoon rugs", print: [], screen: [] },
-  hblan: { cta: "Get hero blankets", print: [], screen: [] },
-  cblan: { cta: "Get cartoon blankets", print: [], screen: [] },
-  motion: { cta: "Get moving posts", print: [], screen: [] },
-  cast: { cta: "Create your characters", print: [], screen: [] },
-  arlo: { cta: "Start your book", print: [], screen: [] },
-  stories: { cta: "Get story scenes", print: [], screen: [] },
+export const made: Record<string, { cta: string; print: string[] }> = {
+  controllers: { cta: "Order controller designs", print: [] },
+  tapestry: { cta: "Get tapestry designs", print: [] },
+  rugs: { cta: "Get rug designs", print: [] },
+  xbox: { cta: "Order Xbox designs", print: [] },
+  canvas: { cta: "Get wall art", print: [] },
+  backdrops: { cta: "Get backdrop designs", print: [] },
+  posters: { cta: "Get poster designs", print: [] },
+  garden: { cta: "Get flag designs", print: [] },
+  banners: { cta: "Get banner designs", print: [] },
+  magnets: { cta: "Get magnet designs", print: [] },
+  cornhole: { cta: "Get board designs", print: [] },
+  arrows: { cta: "Get sign designs", print: [] },
+  yard: { cta: "Get yard signs", print: [] },
+  plates: { cta: "Get plate designs", print: [] },
+  jackets: { cta: "Send us your photos", print: ["Photo enlarged to the printed size", cmyk, pdf] },
+  liquid: { cta: "Get a mascot", print: ["Pose placed at its size on the page", cmyk, pdf] },
+  people: { cta: "Get people for your book", print: ["Picture enlarged to its size on the page", cmyk, pdf] },
+  pizza: { cta: "Get food images", print: ["Laid out at poster size, logo in place", cmyk, pdf] },
+  blankets: { cta: "Get blanket designs", print: ["Artwork sized to the full fabric", "Sharpness checked before it goes to print", "CMYK print PDF, with bleed"] },
+  love: { cta: "Get Valentine’s designs", print: ["Artwork sized to the full fabric", "Sharpness checked before it goes to print", "CMYK print PDF, with bleed"] },
+  cat: { cta: "Create a character", print: ["Picture enlarged to the printed size", cmyk, pdf] },
+  dark: { cta: "Start your world", print: ["Card art set to the card’s size", cmyk, pdf] },
+  published: { cta: "Start your book", print: [] },
+  rabia: { cta: "Get website photos", print: [] },
+  kids: { cta: "Start your book", print: [] },
+  girl: { cta: "Create your character", print: [] },
+  consult: { cta: "Book a consultation", print: [] },
+  formatting: { cta: "Format your book", print: [] },
+  coloring: { cta: "Get coloring pages", print: [] },
+  monkey: { cta: "Get a mascot", print: [] },
+  asign: { cta: "Get anime signs", print: [] },
+  hsign: { cta: "Get hero signs", print: [] },
+  hrug: { cta: "Get hero rugs", print: [] },
+  crug: { cta: "Get cartoon rugs", print: [] },
+  hblan: { cta: "Get hero blankets", print: [] },
+  cblan: { cta: "Get cartoon blankets", print: [] },
+  motion: { cta: "Get moving posts", print: [] },
+  cast: { cta: "Create your characters", print: [] },
+  arlo: { cta: "Start your book", print: [] },
+  stories: { cta: "Get story scenes", print: [] },
 };

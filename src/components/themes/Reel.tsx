@@ -3,7 +3,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import Picture, { Thumbs } from "./Compare";
 import Img, { Near } from "./Img";
 import { Clip, Music } from "./Motion";
-import { PrintSheet, ratioOf, ScreenSizes, sheetRatio } from "./Views";
+import { PrintSheet, ratioOf, sheetRatio } from "./Views";
 import Range, { openScene, Sheet } from "./Range";
 import { services as pages } from "../site/studio";
 import { fans, made, pitch, prints, products, review, services, src, works, type Work } from "./work";
@@ -15,18 +15,19 @@ const pill = "inline-flex min-h-[48px] shrink-0 items-center whitespace-nowrap r
 
 function Scene({ work: w }: { work: Work }) {
   const [on, setOn] = useState(0);
-  if (w.shots[0].spin) return <Turntable work={w} on={on} pick={setOn} />;
+  const [listing, setListing] = useState(false);
+  if (w.shots[0].spin) return listing ? <Row work={w} turn={() => setListing(false)} /> : <Turntable work={w} on={on} pick={setOn} list={() => setListing(true)} />;
   return <Row work={w} />;
 }
 
 /** One controller on a full page of its own colour. */
-function Turntable({ work: w, on, pick }: { work: Work; on: number; pick: (i: number) => void }) {
+function Turntable({ work: w, on, pick, list }: { work: Work; on: number; pick: (i: number) => void; list: () => void }) {
   const shot = w.shots[on];
   return (
     <div className="relative h-full transition-colors duration-500" style={{ background: shot.bg, color: shot.ink }}>
       <div className="absolute inset-x-0 bottom-[190px] top-[150px] md:max-lg:bottom-[250px] md:max-lg:top-[230px] lg:bottom-[2vh] lg:left-[22%] lg:top-[2vh]"><Picture shot={{ ...shot, bg: "transparent" }} className="h-full" /></div>
       <div className="pointer-events-none absolute left-[4vw] right-[4vw] top-[4vh] lg:right-auto lg:top-[7vh]"><h2 className={`${title} md:max-lg:!text-[64px] lg:max-w-[5.4em] lg:!text-[clamp(46px,7vw,118px)]`}>{w.title}</h2><p className="mt-3 max-w-[34em] text-[17px] leading-snug md:mt-5 md:text-xl lg:max-w-[20em]">{w.line}</p></div>
-      <div className="absolute bottom-[3vh] left-[4vw] grid gap-4 md:bottom-[6vh] md:gap-6"><Thumbs shots={w.shots} on={on} pick={pick} className="md:max-lg:w-[352px] lg:w-[min(34vw,420px)]" /><a href="/#brief" className={`${pill} justify-self-start`} style={{ background: shot.ink, color: shot.bg }}>{made[w.id].cta}</a></div>
+      <div className="absolute bottom-[3vh] left-[4vw] grid gap-4 md:bottom-[6vh] md:gap-6"><Thumbs shots={w.shots} on={on} pick={pick} className="md:max-lg:w-[352px] lg:w-[min(34vw,420px)]" /><div className="flex items-center gap-5"><a href="/#brief" className={pill} style={{ background: shot.ink, color: shot.bg }}>{made[w.id].cta}</a>{w.set && <button type="button" onClick={list} className="min-h-[44px] whitespace-nowrap border-0 bg-transparent p-0 text-[17px] font-bold text-current underline decoration-2 underline-offset-[5px]">Listing set</button>}</div></div>
       <div className="absolute right-[4vw] top-[4vh]"><Save id={w.id} /></div>
     </div>
   );
@@ -35,11 +36,11 @@ function Turntable({ work: w, on, pick }: { work: Work; on: number; pick: (i: nu
 /** The whole category as a single picture, to send to a buyer. */
 const Save = ({ id }: { id: string }) => <a href={`/t/catalogue/${id}.jpg`} download={`yousaf-studio-${id}.jpg`} className="hidden min-h-[44px] items-center text-[17px] font-bold text-current underline decoration-2 underline-offset-[5px] md:inline-flex">Save catalogue</a>;
 
-type View = "sheet" | "design" | "set" | "print" | "screen";
+type View = "sheet" | "design" | "set" | "print";
 
-/** A title, then a row of large pictures running off the edge of the page. */
-function Row({ work: w }: { work: Work }) {
-  const [view, setView] = useState<View>(w.name ? "sheet" : "design");
+/** A title, then a row of large pictures running off the edge of the page. turn: goes back to the 3D view, for work that has one. */
+function Row({ work: w, turn }: { work: Work; turn?: () => void }) {
+  const [view, setView] = useState<View>(turn ? "set" : w.name ? "sheet" : "design");
   const [from, setFrom] = useState(0);
   const row = useRef<HTMLDivElement>(null);
   const [room, setRoom] = useState([0, 0]);
@@ -48,9 +49,9 @@ function Row({ work: w }: { work: Work }) {
   const look = () => { const r = row.current; if (r) setMore([r.scrollLeft > 20, r.scrollLeft < r.scrollWidth - r.clientWidth - 20]); };
   useEffect(() => { const r = row.current; if (r && from) { const s = r.querySelector<HTMLElement>(`[data-shot="${from}"]`); if (s) r.scrollTo({ left: r.scrollLeft + s.getBoundingClientRect().left - r.getBoundingClientRect().left - r.clientWidth * 0.04, behavior: "instant" }); }; look(); addEventListener("resize", look); return () => removeEventListener("resize", look); }, [view, from, room]);
   const m = made[w.id], flat = prints[w.id], still = w.shots.filter((s) => !s.video);
-  const views: [View, string][] = [...(w.name ? [["sheet", `All ${w.shots.length}`] as [View, string]] : []), ["design", w.name ? "One by one" : "Design"], ...(w.set ? [["set", "Listing set"] as [View, string]] : []), ...(flat ? [["print", "Print"] as [View, string]] : []), ...(m.screen.length ? [["screen", "Screen"] as [View, string]] : [])];
+  const views: [View, string][] = turn ? [["sheet", "Turn in 3D"], ["set", "Listing set"]] : [...(w.name ? [["sheet", `All ${w.shots.length}`] as [View, string]] : []), ["design", w.name ? "One by one" : "Design"], ...(w.set ? [["set", "Listing set"] as [View, string]] : []), ...(flat ? [["print", "Print"] as [View, string]] : [])];
   const shots = view === "design" ? w.shots : view === "set" && w.set ? w.set : view === "print" && flat && flat !== "all" ? flat : still;
-  const shape = (s: Work["shots"][number]) => (view === "print" ? sheetRatio(s) : view === "screen" ? 760 / 700 : ratioOf(s));
+  const shape = (s: Work["shots"][number]) => (view === "print" ? sheetRatio(s) : ratioOf(s));
   // Pictures are never cut. Where a wide one would leave the page half empty, as on a phone, the next one goes under it.
   const [W, H] = room, gap = 12, most = W * 0.88, tall = (c: number[], w: number) => c.reduce((s, i) => s + w / shape(shots[i]), gap * (c.length - 1));
   const columns: number[][] = [];
@@ -63,11 +64,11 @@ function Row({ work: w }: { work: Work }) {
       <div className="flex flex-col gap-3 px-[4vw] md:flex-row md:items-end md:justify-between md:gap-10">
         <div><h2 className={`${title} md:max-w-[10em]`}>{w.title}</h2>{w.name && <Save id={w.id} />}</div>
         <div className="md:w-[min(42vw,540px)]">
-          <p className="m-0 max-w-[32em] text-[17px] leading-snug md:min-h-[2.8em] md:text-xl md:leading-snug">{view === "design" || view === "sheet" ? w.line : view === "set" ? `One design, ${w.set?.length} listing images: white background, room scenes and close-ups.` : `${m[view].join(". ")}.`}</p>
+          <p className="m-0 max-w-[32em] text-[17px] leading-snug md:min-h-[2.8em] md:text-xl md:leading-snug">{view === "design" || view === "sheet" ? w.line : view === "set" ? `One design, ${w.set?.length} images: the full set for its Amazon listing.` : `${m.print.join(". ")}.`}</p>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 md:mt-5">
             {w.track && <Music track={w.track} />}
             {views.length > 1 && <div role="group" aria-label="Ways to see it" className="flex gap-5">
-              {views.map(([v, label]) => <button key={v} type="button" aria-pressed={view === v} onClick={() => show(v)} className={`min-h-[44px] whitespace-nowrap border-0 border-b-[3px] border-solid bg-transparent p-0 text-[17px] font-bold text-current ${view === v ? "border-current" : "border-transparent hover:border-current"}`}>{label}</button>)}
+              {views.map(([v, label]) => <button key={v} type="button" aria-pressed={view === v} onClick={() => (turn && v === "sheet" ? turn() : show(v))} className={`min-h-[44px] whitespace-nowrap border-0 border-b-[3px] border-solid bg-transparent p-0 text-[17px] font-bold text-current ${view === v ? "border-current" : "border-transparent hover:border-current"}`}>{label}</button>)}
             </div>}
             <a href="/#brief" className={pill} style={{ background: w.ink, color: w.wall }}>{m.cta}</a>
             {w.links?.map(([label, url]) => <a key={url} href={url} target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center text-[17px] font-bold text-current underline decoration-2 underline-offset-[5px]">{label}</a>)}
@@ -77,7 +78,7 @@ function Row({ work: w }: { work: Work }) {
       {view === "sheet" ? <div className="min-h-0 flex-1"><Sheet work={w} open={(i) => show("design", i)} /></div> : <div className="relative min-h-0 flex-1">
         <div ref={row} key={view} onScroll={look} tabIndex={0} aria-label={`${w.title}, pictures`} role="region" className="flex h-full snap-x gap-3 overflow-x-auto overflow-y-hidden scroll-smooth px-[4vw] pb-[4vh] [scroll-padding-inline:4vw] [scrollbar-width:none] motion-safe:animate-[show_.4s_ease-out]">
           {columns.map((c) => <div key={shots[c[0]].k} className="flex h-full shrink-0 snap-start flex-col justify-center gap-3" style={W ? { width: wide(c) } : undefined}>
-            {c.map((i) => { const s = shots[i]; return <div key={s.k} data-shot={i} className={W ? "w-full" : "h-full max-w-[88vw]"} style={{ aspectRatio: String(shape(s)) }}>{view === "print" ? <PrintSheet shot={s} /> : view === "screen" ? <ScreenSizes shot={s} /> : s.video ? <Film shot={s} /> : s.clip ? <Clip shot={s} /> : <Picture shot={s} className="h-full" />}</div>; })}
+            {c.map((i) => { const s = shots[i]; return <div key={s.k} data-shot={i} className={W ? "w-full" : "h-full max-w-[88vw]"} style={{ aspectRatio: String(shape(s)) }}>{view === "print" ? <PrintSheet shot={s} /> : s.video ? <Film shot={s} /> : s.clip ? <Clip shot={s} /> : <Picture shot={s} className="h-full" />}</div>; })}
           </div>)}
         </div>
         {[-1, 1].filter((d) => more[d < 0 ? 0 : 1]).map((d) => <button key={d} type="button" onClick={() => go(d)} aria-label={d < 0 ? "Earlier pictures" : "More pictures"} className={`absolute top-1/2 hidden h-14 w-14 -translate-y-1/2 place-items-center rounded-full border-0 bg-neutral-950 text-white hover:bg-neutral-700 md:grid ${d < 0 ? "left-3" : "right-3"}`}><svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d={d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} /></svg></button>)}
