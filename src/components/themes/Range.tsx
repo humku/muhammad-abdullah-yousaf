@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Img from "./Img";
 import { ratioOf } from "./Views";
 import { type Shot, type Work } from "./work";
 
@@ -10,7 +11,7 @@ export const openScene = (id: string) => {
   if (n > 0) scrollTo({ top: n * scenes[n].offsetHeight, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 };
 /** Lighter copies for the grids. The full picture loads when one is opened. */
-const flat = (s: Shot) => `/t/m/${s.k}.webp`;
+const flat = (s: Shot) => ({ src: `/t/g/${s.k}.webp`, srcSet: `/t/g/${s.k}.webp ${Math.round(Math.min(340, 900 * ratioOf(s)))}w, /t/m/${s.k}.webp ${Math.round(Math.min(620, 900 * ratioOf(s)))}w` });
 
 /** Every design in a category at once. The columns are chosen so each picture is as large as it can be without cropping. */
 export function Sheet({ work: w, open }: { work: Work; open: (i: number) => void }) {
@@ -41,7 +42,7 @@ export function Sheet({ work: w, open }: { work: Work; open: (i: number) => void
       <div ref={box} className="grid h-full content-start justify-between gap-y-[10px]" style={{ gridTemplateColumns: `repeat(${fit.cols}, ${fit.wide}px)` }}>
         {w.shots.map((s, i) => (
           <button key={s.k} type="button" onClick={() => open(i)} aria-label={`${s.alt}, see it larger`} className="group overflow-hidden border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-current" style={{ aspectRatio: String(fit.shape) }}>
-            <img src={flat(s)} alt="" loading="lazy" className="block h-full w-full max-w-none object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.04]" style={{ objectPosition: s.pos }} />
+            <Img {...flat(s)} sizes={fit.wide > 1 ? `${fit.wide}px` : "200px"} alt="" className="block h-full w-full max-w-none object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.04]" style={{ objectPosition: s.pos }} />
           </button>
         ))}
       </div>
@@ -60,7 +61,7 @@ export default function Range({ list, title, line, dark }: { list: Work[]; title
       <nav aria-label={title} className={`grid min-h-0 flex-1 gap-1.5 [grid-auto-rows:minmax(0,1fr)] md:gap-3 ${list.length > 9 ? "grid-cols-4 lg:grid-cols-8" : "grid-cols-2 md:grid-cols-3"}`}>
         {list.map((w) => (
           <button key={w.id} type="button" onClick={() => openScene(w.id)} className="group flex min-h-0 flex-col gap-1.5 border-0 bg-transparent p-0 text-left text-current">
-            <span className="relative block min-h-0 w-full flex-1 overflow-hidden" style={{ background: w.wall }}><img src={flat(w.shots[w.face ?? 0])} alt="" className={`absolute inset-0 h-full w-full max-w-none transition-transform duration-300 motion-safe:group-hover:scale-[1.04] ${w.whole || w.shots[0].spin ? "object-contain p-[6%]" : "object-cover"}`} /></span>
+            <span className="relative block min-h-0 w-full flex-1 overflow-hidden" style={{ background: w.wall }}><Img {...flat(w.shots[w.face ?? 0])} sizes={list.length > 9 ? "(min-width: 1024px) 13vw, 25vw" : "(min-width: 768px) 32vw, 48vw"} alt="" className={`absolute inset-0 h-full w-full max-w-none transition-transform duration-300 motion-safe:group-hover:scale-[1.04] ${w.whole || w.shots[0].spin ? "object-contain p-[6%]" : "object-cover"}`} /></span>
             <span className="text-[13px] font-bold leading-tight group-hover:underline md:text-[17px]">{w.name}</span>
           </button>
         ))}

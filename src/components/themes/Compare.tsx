@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Img from "./Img";
 import Spin from "./Spin";
 import { src, type Shot } from "./work";
 
@@ -14,12 +15,12 @@ export default function Picture({ shot, className = "" }: { shot: Shot; classNam
       <iframe className="aspect-video max-h-full w-full border-0" src={`https://www.youtube-nocookie.com/embed/${shot.video}?autoplay=1&rel=0`} title={shot.alt} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
     </div>
   );
-  if (!shot.before) return <div className={box} style={{ background: shot.bg }}><img key={shot.k} className={`${img} ${shot.fit ? "p-[4%]" : ""} motion-safe:animate-[show_.4s_ease-out]`} style={{ objectPosition: shot.pos }} src={src(shot.k)} alt={shot.alt} loading="lazy" /></div>;
+  if (!shot.before) return <div className={box} style={{ background: shot.bg }}><Img key={shot.k} className={`${img} ${shot.fit ? "p-[4%]" : ""} motion-safe:animate-[show_.4s_ease-out]`} style={{ objectPosition: shot.pos }} src={src(shot.k)} alt={shot.alt} /></div>;
   const tag = "pointer-events-none absolute bottom-4 rounded-full bg-neutral-950 px-3 py-1 text-[15px] font-semibold text-white";
   return (
     <div className={`${box} focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-4`}>
-      <img className={img} src={src(shot.k)} alt={`${shot.alt}, after`} />
-      <img className={img} style={{ clipPath: `inset(0 ${100 - x}% 0 0)` }} src={src(shot.before)} alt={`${shot.alt}, before`} />
+      <Img className={img} src={src(shot.k)} alt={`${shot.alt}, after`} />
+      <Img className={img} style={{ clipPath: `inset(0 ${100 - x}% 0 0)` }} src={src(shot.before)} alt={`${shot.alt}, before`} />
       <span className="pointer-events-none absolute inset-y-0 w-[3px] -translate-x-1/2 bg-white" style={{ left: `${x}%` }}>
         <svg viewBox="0 0 48 48" aria-hidden="true" className="absolute left-1/2 top-1/2 h-12 w-12 max-w-none -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-lg" fill="none" stroke="#121212" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M19 17l-7 7 7 7M29 17l7 7-7 7" /></svg>
       </span>
@@ -37,7 +38,7 @@ export function Thumbs({ shots, on, pick, className = "" }: { shots: Shot[]; on:
       {shots.map((s, i) => (
         <button key={s.k} type="button" onClick={() => pick(i)} aria-label={s.alt} aria-pressed={on === i}
           className={`relative aspect-square ${shots.length > 8 ? "w-[44px] md:w-[50px]" : shots.length > 6 ? "w-[52px] md:w-full" : "w-full"} max-w-[60px] overflow-hidden border-2 border-solid bg-transparent p-0 transition-opacity ${on === i ? "border-current opacity-100" : "border-transparent opacity-60 hover:opacity-100"}`}>
-          <img src={`/t/s/${s.k}.webp`} alt="" loading="lazy" className="h-full w-full object-cover" />
+          <Img src={`/t/s/${s.k}.webp`} alt="" className="h-full w-full object-cover" />
           {s.video && <svg viewBox="0 0 24 24" aria-hidden="true" className="absolute left-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-950 text-white" fill="currentColor"><path d="M9.5 7.5v9l7-4.5z" /></svg>}
         </button>
       ))}

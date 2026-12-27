@@ -1,6 +1,7 @@
 "use client";
 import { Fragment, useEffect, useRef, useState } from "react";
 import Picture, { Thumbs } from "./Compare";
+import Img, { Near } from "./Img";
 import { Clip, Music } from "./Motion";
 import { PrintSheet, ratioOf, ScreenSizes, sheetRatio } from "./Views";
 import Range, { openScene, Sheet } from "./Range";
@@ -99,7 +100,7 @@ function Praise() {
         <figcaption className="text-lg font-bold md:text-xl">{review.who}</figcaption>
         <button type="button" onClick={() => openScene("liquid")} className={`${pill} border-0 bg-[#0b2b45] text-[#ffc845]`}>See the book work</button>
       </div>
-      <img src={src("la-joy")} alt="" loading="lazy" className="h-[26svh] w-full object-contain md:h-[70vh]" />
+      <Img src={src("la-joy")} alt="" className="h-[26svh] w-full object-contain md:h-[70vh]" />
     </figure>
   );
 }
@@ -107,6 +108,26 @@ function Praise() {
 /** Full-screen scenes. Each one slides over the last as you scroll. */
 export default function Reel() {
   const root = useRef<HTMLDivElement>(null);
+  // The scene on screen loads first, then the ones either side of it. Nothing is held back until the page is running.
+  const [at, setAt] = useState<number | null>(null);
+  const [beside, setBeside] = useState(true);
+  useEffect(() => {
+    const first = root.current!.querySelector<HTMLElement>("[data-scene]")!;
+    let last = -1, wait = 0, later = 0;
+    const look = () => {
+      wait = 0;
+      const n = Math.round(scrollY / first.offsetHeight);
+      if (n === last) return;
+      last = n; setAt(n); setBeside(false);
+      clearTimeout(later); later = window.setTimeout(() => setBeside(true), 500);
+    };
+    const ask = () => { wait ||= window.setTimeout(look, 150); };
+    look();
+    addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
+    return () => { removeEventListener("scroll", ask); removeEventListener("resize", ask); clearTimeout(wait); clearTimeout(later); };
+  }, []);
+  const near = (i: number) => at === null || i === at || (beside && Math.abs(i - at) === 1);
+  const split = products.length, place = (w: Work) => { const i = works.indexOf(w); return i + 3 + (fans.length && i >= split ? 1 : 0); };
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const scenes = Array.from(root.current!.querySelectorAll<HTMLElement>("[data-scene]"));
@@ -140,12 +161,12 @@ export default function Reel() {
           </div>
         </div>
       </section>
-      <section data-scene="range" className={scene}><Range list={products} title={`${products.length} kinds of product`} line="Twelve designs in each. Pick one to open its catalogue." /></section>
-      <section data-scene="review" className={scene}><Praise /></section>
+      <section data-scene="range" className={scene}><Near.Provider value={near(1)}><Range list={products} title={`${products.length} kinds of product`} line="Twelve designs in each. Pick one to open its catalogue." /></Near.Provider></section>
+      <section data-scene="review" className={scene}><Near.Provider value={near(2)}><Praise /></Near.Provider></section>
       {works.map((w) => (
         <Fragment key={w.id}>
-          {w === fans[0] && <section data-scene="fan-range" className={scene}><Range dark list={fans} title="Fan favorites" line="Anime, superheroes, cartoons and games. Twelve designs on every product." /></section>}
-          <section data-scene={w.id} className={scene}><Scene work={w} /></section>
+          {w === fans[0] && <section data-scene="fan-range" className={scene}><Near.Provider value={near(split + 3)}><Range dark list={fans} title="Fan favorites" line="Anime, superheroes, cartoons and games. Twelve designs on every product." /></Near.Provider></section>}
+          <section data-scene={w.id} className={scene}><Near.Provider value={near(place(w))}><Scene work={w} /></Near.Provider></section>
         </Fragment>
       ))}
       <section className="relative bg-white px-[5vw] py-[14vh] text-black">

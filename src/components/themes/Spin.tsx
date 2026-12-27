@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Img from "./Img";
 import type { Viewer } from "./controller3d";
 
 const ease = (t: number) => t - 0.42 * Math.sin(2 * t); // lingers on the front and the back
@@ -58,7 +59,7 @@ export default function Spin({ id, alt }: { id: string; alt: string }) {
       onPointerMove={(e) => { const v = s.current; if (!v.drag) return; const d = (e.clientX - v.x) * 0.45; v.x = e.clientX; v.speed = d; v.angle += d; }}
       onPointerUp={release} onPointerCancel={release}>
       <span aria-hidden="true" className="absolute inset-x-[24%] bottom-[15%] h-[6%] rounded-[50%] bg-black/25 blur-xl" />
-      {state !== "3d" && <img src={`/t/spin/${id}-${back ? "b" : "f"}.webp`} alt={`${alt}, ${back ? "back" : "front"}`} draggable={false} className="pointer-events-none absolute inset-0 h-full w-full max-w-none object-contain p-[9%]" />}
+      {state !== "3d" && <Img src={`/t/spin/${id}-${back ? "b" : "f"}.webp`} alt={`${alt}, ${back ? "back" : "front"}`} draggable={false} className="pointer-events-none absolute inset-0 h-full w-full max-w-none object-contain p-[9%]" />}
       <button type="button" onPointerDown={(e) => e.stopPropagation()} onClick={turn}
         className="absolute bottom-4 left-1/2 z-10 inline-flex min-h-[44px] -translate-x-1/2 items-center gap-2.5 whitespace-nowrap rounded-full border-0 bg-neutral-950 px-5 text-[15px] font-semibold text-white hover:bg-neutral-800">
         <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 11a8 8 0 0 0-14.5-3.6M4 4v4.5h4.5M4 13a8 8 0 0 0 14.5 3.6M20 20v-4.5h-4.5" /></svg>

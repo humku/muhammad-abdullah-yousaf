@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
+import { Near } from "./Img";
 import { src, type Shot } from "./work";
 
 /** A page is covered once the next one has slid most of the way over it. */
@@ -13,7 +14,7 @@ const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** A still that moves. It loads and plays only while its page is on screen. */
 export function Clip({ shot }: { shot: Shot }) {
-  const ref = useRef<HTMLVideoElement>(null);
+  const ref = useRef<HTMLVideoElement>(null), near = useContext(Near);
   useEffect(() => {
     const v = ref.current;
     if (!v || calm()) return;
@@ -25,7 +26,7 @@ export function Clip({ shot }: { shot: Shot }) {
     addEventListener("scroll", check, { passive: true });
     return () => removeEventListener("scroll", check);
   }, [shot.clip]);
-  return <video ref={ref} poster={src(shot.k)} muted loop playsInline preload="none" aria-label={shot.alt} className="block h-full w-full object-cover" />;
+  return <video ref={ref} poster={near ? src(shot.k) : undefined} muted loop playsInline preload="none" aria-label={shot.alt} className="block h-full w-full object-cover" />;
 }
 
 /** The music for a page. It starts only when asked, and fades out when the page is left. */
