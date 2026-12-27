@@ -2,7 +2,7 @@
 const nextConfig = {
   // The old Maya Forge pages are not part of abdullahgraphics.pro.
   async redirects() {
-    return ['/amazon', '/portfolio'].map((source) => ({ source, destination: '/#range', permanent: false }));
+    return ['/amazon', '/portfolio'].map((source) => ({ source, destination: '/', permanent: false }));
   },
   images: {
     remotePatterns: [

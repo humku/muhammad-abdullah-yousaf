@@ -1,0 +1,158 @@
+"use client";
+import { Fragment, useEffect, useRef, useState } from "react";
+import Picture, { Thumbs } from "./Compare";
+import { Clip, Music } from "./Motion";
+import { PrintSheet, ratioOf, ScreenSizes, sheetRatio } from "./Views";
+import Range, { openScene, Sheet } from "./Range";
+import { services as pages } from "../site/studio";
+import { fans, made, pitch, prints, products, review, services, src, works, type Work } from "./work";
+
+const big = "text-balance text-[clamp(38px,5.2vw,84px)] font-extrabold leading-[.98] tracking-[-.04em]";
+
+const title = "m-0 text-balance text-[clamp(34px,5vw,88px)] font-extrabold leading-[.95] tracking-[-.045em] md:[@media(max-height:700px)]:text-[46px]";
+const pill = "inline-flex min-h-[48px] shrink-0 items-center whitespace-nowrap rounded-full px-6 text-[17px] font-bold no-underline transition-transform hover:scale-[1.03]";
+
+function Scene({ work: w }: { work: Work }) {
+  const [on, setOn] = useState(0);
+  if (w.shots[0].spin) return <Turntable work={w} on={on} pick={setOn} />;
+  if (w.wide) return (
+    <div className="relative h-full">
+      <Picture shot={w.shots[on]} className="h-full" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+      <div className="absolute inset-x-[4vw] bottom-[5vh] flex flex-wrap items-end justify-between gap-x-10 gap-y-5"><div><h2 className={title}>{w.title}</h2><p className="mb-6 mt-4 max-w-[30em] text-lg md:text-xl">{w.line}</p><a href="/#brief" className={`${pill} bg-white text-black`}>{made[w.id].cta}</a></div><Thumbs shots={w.shots} on={on} pick={setOn} className="w-full max-w-[400px]" /></div>
+    </div>
+  );
+  return <Row work={w} />;
+}
+
+/** One controller on a full page of its own colour. */
+function Turntable({ work: w, on, pick }: { work: Work; on: number; pick: (i: number) => void }) {
+  const shot = w.shots[on];
+  return (
+    <div className="relative h-full transition-colors duration-500" style={{ background: shot.bg, color: shot.ink }}>
+      <div className="absolute inset-x-0 bottom-[190px] top-[150px] md:max-lg:bottom-[250px] md:max-lg:top-[230px] lg:bottom-[2vh] lg:left-[22%] lg:top-[2vh]"><Picture shot={{ ...shot, bg: "transparent" }} className="h-full" /></div>
+      <div className="pointer-events-none absolute left-[4vw] right-[4vw] top-[4vh] lg:right-auto lg:top-[7vh]"><h2 className={`${title} md:max-lg:!text-[64px] lg:max-w-[5.4em] lg:!text-[clamp(46px,7vw,118px)]`}>{w.title}</h2><p className="mt-3 max-w-[34em] text-[17px] leading-snug md:mt-5 md:text-xl lg:max-w-[20em]">{w.line}</p></div>
+      <div className="absolute bottom-[3vh] left-[4vw] grid gap-4 md:bottom-[6vh] md:gap-6"><Thumbs shots={w.shots} on={on} pick={pick} className="md:max-lg:w-[352px] lg:w-[min(34vw,420px)]" /><a href="/#brief" className={`${pill} justify-self-start`} style={{ background: shot.ink, color: shot.bg }}>{made[w.id].cta}</a></div>
+      <div className="absolute right-[4vw] top-[4vh]"><Save id={w.id} /></div>
+    </div>
+  );
+}
+
+/** The whole category as a single picture, to send to a buyer. */
+const Save = ({ id }: { id: string }) => <a href={`/t/catalogue/${id}.jpg`} download={`yousaf-studio-${id}.jpg`} className="hidden min-h-[44px] items-center text-[17px] font-bold text-current underline decoration-2 underline-offset-[5px] md:inline-flex">Save catalogue</a>;
+
+type View = "sheet" | "design" | "print" | "screen";
+
+/** A title, then a row of large pictures running off the edge of the page. */
+function Row({ work: w }: { work: Work }) {
+  const [view, setView] = useState<View>(w.name ? "sheet" : "design");
+  const [from, setFrom] = useState(0);
+  const row = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState([false, true]);
+  const look = () => { const r = row.current; if (r) setMore([r.scrollLeft > 20, r.scrollLeft < r.scrollWidth - r.clientWidth - 20]); };
+  useEffect(() => { const r = row.current; if (r && from) r.scrollTo({ left: (r.children[from] as HTMLElement).offsetLeft - r.clientWidth * 0.04, behavior: "instant" }); look(); addEventListener("resize", look); return () => removeEventListener("resize", look); }, [view, from]);
+  const m = made[w.id], flat = prints[w.id], still = w.shots.filter((s) => !s.video);
+  const views: [View, string][] = [...(w.name ? [["sheet", `All ${w.shots.length}`] as [View, string]] : []), ["design", w.name ? "One by one" : "Design"], ...(flat ? [["print", "Print"] as [View, string]] : []), ...(m.screen.length ? [["screen", "Screen"] as [View, string]] : [])];
+  const shots = view === "design" ? w.shots : view === "print" && flat && flat !== "all" ? flat : still;
+  const shape = (s: Work["shots"][number]) => (view === "print" ? sheetRatio(s) : view === "screen" ? 760 / 700 : ratioOf(s));
+  const go = (d: number) => row.current?.scrollBy({ left: d * row.current.clientWidth * 0.6, behavior: "smooth" });
+  const show = (v: View, i = 0) => { setFrom(i); setView(v); row.current?.scrollTo({ left: 0 }); };
+  return (
+    <div className="flex h-full flex-col gap-5 pt-[3.5vh] md:gap-[3.5vh] md:pt-[5vh]" style={{ background: w.wall, color: w.ink }}>
+      <div className="flex flex-col gap-3 px-[4vw] md:flex-row md:items-end md:justify-between md:gap-10">
+        <div><h2 className={`${title} md:max-w-[10em]`}>{w.title}</h2>{w.name && <Save id={w.id} />}</div>
+        <div className="md:w-[min(42vw,540px)]">
+          <p className="m-0 max-w-[32em] text-[17px] leading-snug md:min-h-[2.8em] md:text-xl md:leading-snug">{view === "design" || view === "sheet" ? w.line : `${m[view].join(". ")}.`}</p>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 md:mt-5">
+            {w.track && <Music track={w.track} />}
+            {views.length > 1 && <div role="group" aria-label="Ways to see it" className="flex gap-5">
+              {views.map(([v, label]) => <button key={v} type="button" aria-pressed={view === v} onClick={() => show(v)} className={`min-h-[44px] whitespace-nowrap border-0 border-b-[3px] border-solid bg-transparent p-0 text-[17px] font-bold text-current ${view === v ? "border-current" : "border-transparent hover:border-current"}`}>{label}</button>)}
+            </div>}
+            <a href="/#brief" className={pill} style={{ background: w.ink, color: w.wall }}>{m.cta}</a>
+          </div>
+        </div>
+      </div>
+      {view === "sheet" ? <div className="min-h-0 flex-1"><Sheet work={w} open={(i) => show("design", i)} /></div> : <div className="relative min-h-0 flex-1">
+        <div ref={row} key={view} onScroll={look} tabIndex={0} aria-label={`${w.title}, pictures`} role="region" className="flex h-full snap-x gap-3 overflow-x-auto overflow-y-hidden scroll-smooth px-[4vw] pb-[4vh] [scroll-padding-inline:4vw] [scrollbar-width:none] motion-safe:animate-[show_.4s_ease-out]">
+          {shots.map((s) => <div key={s.k} className="h-full max-w-[86vw] shrink-0 snap-start md:max-w-none" style={{ aspectRatio: String(shape(s)) }}>{view === "print" ? <PrintSheet shot={s} /> : view === "screen" ? <ScreenSizes shot={s} /> : s.video ? <Film shot={s} /> : s.clip ? <Clip shot={s} /> : <Picture shot={s} className="h-full" />}</div>)}
+        </div>
+        {[-1, 1].filter((d) => more[d < 0 ? 0 : 1]).map((d) => <button key={d} type="button" onClick={() => go(d)} aria-label={d < 0 ? "Earlier pictures" : "More pictures"} className={`absolute top-1/2 hidden h-14 w-14 -translate-y-1/2 place-items-center rounded-full border-0 bg-neutral-950 text-white hover:bg-neutral-700 md:grid ${d < 0 ? "left-3" : "right-3"}`}><svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d={d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} /></svg></button>)}
+      </div>}
+    </div>
+  );
+}
+
+/** The trailer loads only when someone asks to watch it. */
+function Film({ shot }: { shot: Work["shots"][number] }) {
+  const [play, setPlay] = useState(false);
+  if (play) return <Picture shot={shot} className="h-full" />;
+  return <button type="button" onClick={() => setPlay(true)} className="grid h-full w-full place-content-center justify-items-center gap-4 border-0 bg-[#0b2b45] text-2xl font-extrabold text-white"><svg viewBox="0 0 24 24" aria-hidden="true" className="h-20 w-20 rounded-full bg-white text-[#0b2b45]" fill="currentColor"><path d="M9.5 7.5v9l7-4.5z" /></svg>Watch the trailer</button>;
+}
+
+/** The client's own words, next to the character they paid for. */
+function Praise() {
+  return (
+    <figure className="relative m-0 grid h-full content-center gap-7 overflow-hidden bg-[#ffc845] px-[5vw] text-[#0b2b45] md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:items-center md:gap-[4vw]">
+      <div className="grid justify-items-start gap-6 md:gap-8">
+        <p className="m-0 flex items-center gap-3 text-lg font-bold md:text-xl"><span aria-hidden="true" className="flex gap-1">{[0, 1, 2, 3, 4].map((i) => <svg key={i} viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z" /></svg>)}</span>{review.score}</p>
+        <blockquote className="m-0 max-w-[18em] text-balance text-[clamp(28px,3.9vw,64px)] font-extrabold leading-[1.08] tracking-[-.035em]">“{review.text}”</blockquote>
+        <figcaption className="text-lg font-bold md:text-xl">{review.who}</figcaption>
+        <button type="button" onClick={() => openScene("liquid")} className={`${pill} border-0 bg-[#0b2b45] text-[#ffc845]`}>See the book work</button>
+      </div>
+      <img src={src("la-joy")} alt="" loading="lazy" className="h-[26svh] w-full object-contain md:h-[70vh]" />
+    </figure>
+  );
+}
+
+/** Full-screen scenes. Each one slides over the last as you scroll. */
+export default function Reel() {
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const scenes = Array.from(root.current!.querySelectorAll<HTMLElement>("[data-scene]"));
+    let frame = 0;
+    const draw = () => {
+      frame = 0;
+      scenes.forEach((s, i) => {
+        const next = scenes[i + 1]?.getBoundingClientRect();
+        const p = next ? Math.min(1, Math.max(0, 1 - next.top / next.height)) : 0;
+        const el = s.firstElementChild as HTMLElement;
+        el.style.transform = p ? `scale(${1 - p * 0.07})` : "";
+        el.style.opacity = p ? `${1 - p * 0.55}` : "";
+      });
+    };
+    const ask = () => { frame ||= requestAnimationFrame(draw); };
+    addEventListener("scroll", ask, { passive: true });
+    return () => { removeEventListener("scroll", ask); cancelAnimationFrame(frame); };
+  }, []);
+  const scene = "sticky top-0 h-[calc(100svh-var(--bar,0px))] min-h-[560px] overflow-hidden bg-black";
+  const btn = "inline-flex min-h-[54px] items-center rounded-full bg-white px-7 font-bold text-black no-underline hover:bg-neutral-200";
+  return (
+    <div ref={root} className="bg-black text-white">
+      <section data-scene className={scene}>
+        <div className="relative h-full">
+          <img src={src("sam-gate")} alt="Samurai lined up inside a temple gate" className="absolute inset-0 h-full w-full max-w-none object-cover object-[50%_72%]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-black/20" />
+          <span className="absolute left-[5vw] top-7 text-2xl font-extrabold tracking-tight">Yousaf Studio</span>
+          <div className="absolute inset-x-[5vw] bottom-[7vh] grid justify-items-start gap-6">
+            <h1 className={`${big} max-w-[12em]`}>{pitch.title}</h1>
+            <a href="/#brief" className={btn}>Start a project</a>
+          </div>
+        </div>
+      </section>
+      <section data-scene="range" className={scene}><Range list={products} title={`${products.length} kinds of product`} line="Twelve designs in each. Pick one to open its catalogue." /></section>
+      <section data-scene="review" className={scene}><Praise /></section>
+      {works.map((w) => (
+        <Fragment key={w.id}>
+          {w === fans[0] && <section data-scene="fan-range" className={scene}><Range dark list={fans} title="Fan favorites" line="Anime, superheroes, cartoons and games. Twelve designs on every product." /></section>}
+          <section data-scene={w.id} className={scene}><Scene work={w} /></section>
+        </Fragment>
+      ))}
+      <section className="relative bg-white px-[5vw] py-[14vh] text-black">
+        <h2 className={big}>What are you launching next?</h2>
+        <div className="mb-14 mt-14 grid gap-10 md:grid-cols-3">{services.map(([h, p]) => { const page = pages.find((s) => s.name === h); return <div key={h}><h3 className="text-2xl font-extrabold tracking-tight">{page ? <a href={`/services/${page.slug}`} className="underline decoration-2 underline-offset-4">{h}</a> : h}</h3><p className="mt-2 max-w-[24em] text-lg text-neutral-600">{p}</p></div>; })}</div>
+        <a href="/#brief" className={`${btn} !bg-black !text-white`}>Start a project</a>
+      </section>
+    </div>
+  );
+}

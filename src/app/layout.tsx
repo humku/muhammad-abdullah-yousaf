@@ -1,23 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { Rethink_Sans } from "next/font/google";
+import { site } from "@/components/site/studio";
 import "./site.css";
 
-const font = Schibsted_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font" });
+const font = Rethink_Sans({ subsets: ["latin"], display: "swap", variable: "--text" });
 
-const title = "Abdullah Graphics | Amazon product design and listing images";
+const title = `${site.name} | Product designs and listing images for Amazon brands`;
 const description =
-  "Market research, ideation, product designs and full listing image sets for Amazon brands, produced in batches.";
+  "Market research, product designs and full listing image sets for Amazon and e-commerce brands, made in batches and delivered ready to print and upload.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://abdullahgraphics.pro"),
-  title,
+  metadataBase: new URL(site.url),
+  title: { default: title, template: `%s | ${site.name}` },
   description,
   alternates: { canonical: "/" },
-  openGraph: { title, description, url: "/", type: "website", images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
+  openGraph: { title, description, url: "/", type: "website", siteName: site.name, images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#d3321e" };
+export const viewport: Viewport = { themeColor: "#000000" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

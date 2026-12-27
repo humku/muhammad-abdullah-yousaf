@@ -1,8 +1,12 @@
 "use client";
 import { useState, type FormEvent } from "react";
-import { ranges, whatsapp } from "./work";
+import { products as kinds } from "../themes/work";
+import { whatsapp } from "./work";
 
-const products = [...ranges.map((r) => r.name), "Something else"];
+const jobs = ["Characters and book art", "Book formatting", "Midjourney consulting", "Something else"];
+const products = [...kinds.map((k) => k.name!), "Other product", ...jobs];
+const label = "grid content-start gap-2 text-[17px] font-bold";
+const box = "min-h-[54px] w-full rounded-lg border-2 border-solid border-[#0b2b45] bg-white px-4 py-2 font-normal text-[#0b2b45] [color-scheme:light]";
 const clamp = (v: string, max: number) => Math.min(max, Math.max(1, Math.floor(Number(v)) || 1));
 
 export default function BriefForm() {
@@ -13,7 +17,8 @@ export default function BriefForm() {
 
   const d = clamp(designs, 5000);
   const n = clamp(images, 9);
-  const batch = `${product}: ${d} ${d === 1 ? "design" : "designs"} × ${n} ${n === 1 ? "image" : "images"} = ${d * n} files`;
+  const counted = !jobs.includes(product);
+  const batch = !counted ? product : `${product}: ${d} ${d === 1 ? "design" : "designs"} × ${n} ${n === 1 ? "image" : "images"} = ${d * n} files`;
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,41 +43,39 @@ export default function BriefForm() {
 
   if (status === "sent") {
     return (
-      <div className="form sent" role="status">
-        <h3>Your brief is in</h3>
-        <p>{batch}. We will reply by email. If it is urgent, <a href={whatsapp}>message us on WhatsApp</a>.</p>
+      <div role="status" className="self-start text-xl">
+        <h3 className="text-3xl font-extrabold tracking-tight">Your brief is in</h3>
+        <p className="mt-3">{batch}. We will reply by email. If it is urgent, <a href={whatsapp} className="font-bold underline">message us on WhatsApp</a>.</p>
       </div>
     );
   }
 
   return (
-    <form className="form" onSubmit={submit}>
-      <div className="batch">
-        <label htmlFor="product">Product
-          <select id="product" value={product} onChange={(e) => setProduct(e.target.value)}>
-            {products.map((p) => <option key={p}>{p}</option>)}
-          </select>
-        </label>
-        <label htmlFor="designs">Designs
-          <input id="designs" type="number" inputMode="numeric" min={1} max={5000} value={designs}
+    <form onSubmit={submit} className="grid gap-5 sm:grid-cols-2">
+      <label htmlFor="product" className={`${label} sm:col-span-2`}>What do you need?
+        <select id="product" value={product} onChange={(e) => setProduct(e.target.value)} className={box}>
+          {products.map((p) => <option key={p}>{p}</option>)}
+        </select>
+      </label>
+      {counted && <>
+        <label htmlFor="designs" className={label}>Designs
+          <input id="designs" type="number" inputMode="numeric" min={1} max={5000} value={designs} className={box}
             onChange={(e) => setDesigns(e.target.value)} onBlur={() => setDesigns(String(d))} />
         </label>
-        <label htmlFor="images">Images per design
-          <input id="images" type="number" inputMode="numeric" min={1} max={9} value={images}
+        <label htmlFor="images" className={label}>Images per design
+          <input id="images" type="number" inputMode="numeric" min={1} max={9} value={images} className={box}
             onChange={(e) => setImages(e.target.value)} onBlur={() => setImages(String(n))} />
         </label>
-        <output htmlFor="designs images"><b>{(d * n).toLocaleString("en-US")}</b> finished {d * n === 1 ? "image" : "images"}</output>
-      </div>
-      <label htmlFor="name">Name<input id="name" name="name" autoComplete="name" required maxLength={120} /></label>
-      <label htmlFor="email">Work email<input id="email" name="email" type="email" autoComplete="email" required maxLength={200} /></label>
-      <label htmlFor="message" className="wide">Your brand and what you need
-        <textarea id="message" name="message" rows={4} required maxLength={4000} placeholder="Store link, niche, deadline, anything we should match" />
+        <output htmlFor="designs images" className="text-lg sm:col-span-2"><b>{(d * n).toLocaleString("en-US")}</b> finished {d * n === 1 ? "image" : "images"}</output>
+      </>}
+      <label htmlFor="name" className={label}>Name<input id="name" name="name" autoComplete="name" required maxLength={120} className={box} /></label>
+      <label htmlFor="email" className={label}>Email<input id="email" name="email" type="email" autoComplete="email" required maxLength={200} className={box} /></label>
+      <label htmlFor="message" className={`${label} sm:col-span-2`}>About the project
+        <textarea id="message" name="message" rows={5} required maxLength={4000} className={box} />
       </label>
-      <div className="wide send">
-        <button className="btn" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send brief"}</button>
-        {status === "error" && (
-          <p role="alert">That didn&apos;t send. Try again, or <a href={whatsapp}>send it on WhatsApp</a>.</p>
-        )}
+      <div className="grid justify-items-start gap-3 sm:col-span-2">
+        <button disabled={status === "sending"} className="min-h-[54px] rounded-full border-0 bg-[#0b2b45] px-8 font-bold text-[#ffc845] hover:bg-black disabled:opacity-60">{status === "sending" ? "Sending…" : "Send brief"}</button>
+        {status === "error" && <p role="alert" className="font-bold">That didn&apos;t send. Try again, or <a href={whatsapp} className="underline">send it on WhatsApp</a>.</p>}
       </div>
     </form>
   );

@@ -951,12 +951,6 @@ export const ranges: { name: string; shots: Shot[] }[] = [
   ]},
 ];
 
-export const wall: string[][] = [
-  ["xbox-0", "blanket-1", "sign-8", "arch-0", "ps5-1", "flag-8"],
-  ["blanket-6", "xbox-4", "magnet-22", "rug-1", "arch-5", "set-3"],
-  ["ps5-4", "canvas-27", "xbox-2", "blanket-8", "garden-9", "poster-4"],
-];
-
 /** Live stores that sell products using these designs. */
 export const stores: { name: string; place: string; text: string; href: string; images: string[] }[] = [
   {
@@ -973,13 +967,6 @@ export const stores: { name: string; place: string; text: string; href: string; 
     href: "https://dreamcontroller.com/pages/customize",
     images: ["xbox-0", "xbox-24", "rug-2", "xbox-4"],
   },
-];
-
-export const cv = "/Muhammad-Abdullah-Yousaf-CV.pdf";
-
-export const cvSamples = [
-  { name: "Black and gold", text: "My main CV. Four pages, with product designs, characters, books and client reviews.", href: cv, pages: ["/cv-samples/gold-1.webp", "/cv-samples/gold-2.webp"] },
-  { name: "Notebook", text: "A two-page creative version, with a banner shown as a design and then printed on fabric.", href: "/Muhammad-Abdullah-Yousaf-CV-Notebook.pdf", pages: ["/cv-samples/notebook-1.webp", "/cv-samples/notebook-2.webp"] },
 ];
 
 /** YouTube thumbnail work. Files live in public/thumbnails, with a small "-s" copy of each. */
