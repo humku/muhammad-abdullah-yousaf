@@ -54,7 +54,7 @@ function Row({ work: w }: { work: Work }) {
   // Pictures are never cut. Where a wide one would leave the page half empty, as on a phone, the next one goes under it.
   const [W, H] = room, gap = 12, most = W * 0.88, tall = (c: number[], w: number) => c.reduce((s, i) => s + w / shape(shots[i]), gap * (c.length - 1));
   const columns: number[][] = [];
-  shots.forEach((_, i) => { const c = columns[columns.length - 1]; if (W && c && tall([...c, i], most) <= H * 1.15) c.push(i); else columns.push([i]); });
+  shots.forEach((_, i) => { const c = columns[columns.length - 1]; if (W && c && ((w.pairs && c.length < 2) || tall([...c, i], most) <= H * 1.15)) c.push(i); else columns.push([i]); });
   const wide = (c: number[]) => Math.floor(Math.min(most, (H - gap * (c.length - 1)) / c.reduce((s, i) => s + 1 / shape(shots[i]), 0)));
   const go = (d: number) => row.current?.scrollBy({ left: d * row.current.clientWidth * 0.6, behavior: "smooth" });
   const show = (v: View, i = 0) => { setFrom(i); setView(v); row.current?.scrollTo({ left: 0 }); };
@@ -70,6 +70,7 @@ function Row({ work: w }: { work: Work }) {
               {views.map(([v, label]) => <button key={v} type="button" aria-pressed={view === v} onClick={() => show(v)} className={`min-h-[44px] whitespace-nowrap border-0 border-b-[3px] border-solid bg-transparent p-0 text-[17px] font-bold text-current ${view === v ? "border-current" : "border-transparent hover:border-current"}`}>{label}</button>)}
             </div>}
             <a href="/#brief" className={pill} style={{ background: w.ink, color: w.wall }}>{m.cta}</a>
+            {w.links?.map(([label, url]) => <a key={url} href={url} target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center text-[17px] font-bold text-current underline decoration-2 underline-offset-[5px]">{label}</a>)}
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 export type Shot = { k: string; alt: string; ratio?: string; pos?: string; before?: string; fit?: boolean; bg?: string; video?: string; spin?: string; ink?: string; clip?: string };
-/** face: the picture that stands for the category. whole: never crop it. */
-export type Work = { id: string; name?: string; face?: number; whole?: boolean; title: string; line: string; wall: string; ink: string; track?: string; shots: Shot[] };
+/** face: the picture that stands for the category. whole: never crop it. pairs: always stack pictures two by two. */
+export type Work = { id: string; name?: string; face?: number; whole?: boolean; title: string; line: string; wall: string; ink: string; track?: string; links?: [label: string, url: string][]; pairs?: boolean; shots: Shot[] };
 
 const white = { fit: true, bg: "#fff" };
 const sun = { fit: true, bg: "#ffc845" };
@@ -236,11 +236,37 @@ export const products: Work[] = [
 
 /** Client jobs and series, each with its own story. */
 export const jobs: Work[] = [
-  { id: "liquid", title: "A mascot for a whole book", line: "Built with Blender and AI for The Liquid Accordion, with a face for every feeling in the book.", wall: "#ffc845", ink: "#0b2b45", shots: [
+  { id: "girl", title: "Consistent characters", line: "One girl, any scene. We set her look first, front and back, then keep the same face, hair and clothes in every picture.", wall: "#cfe3d4", ink: "#123527", pairs: true, shots: [
+    { k: "girl-base", alt: "Base character, front and back", ratio: "1500/1043", pos: "18% 50%" },
+    { k: "girl-street", alt: "The girl running down a sunny street", ratio: "1500/750" },
+    { k: "girl-desk", alt: "The girl worried over her homework", ratio: "1500/823", pos: "52% 50%" },
+    { k: "girl-lamp", alt: "The girl at her desk under a warm lamp", ratio: "1500/823", pos: "44% 50%" },
+    { k: "girl-night", alt: "The girl working late at night", ratio: "1500/823", pos: "66% 50%" },
+  ] },
+  { id: "liquid", title: "A mascot for a whole book", line: "Built with Blender and AI for The Liquid Accordion, with a face for every feeling in the book.", wall: "#ffc845", ink: "#0b2b45", links: [["See the book on Amazon", "https://www.amazon.com/Liquid-Accordion-Somatic-Embodiment-Coaching/dp/1968127151"]], shots: [
     { k: "la-joy", ratio: "1400/1400", alt: "Blue character jumping for joy", ...sun }, { k: "la-point", ratio: "1400/1400", alt: "Blue character pointing with both hands", ...sun }, { k: "la-anger", ratio: "1400/1400", alt: "Blue character with its head on fire", ...sun }, { k: "la-buzz", ratio: "1400/1400", alt: "Blue character shaking with a tuning fork", ...sun }, { k: "la-sad", ratio: "1400/1400", alt: "Blue character walking away sad", ...sun }, { k: "la-film", alt: "Play the book trailer", ratio: "16/9", bg: "#ffc845", video: "_oFeWefWoZY" },
   ] },
   { id: "people", title: "Every feeling, acted out", line: "Invented people for the same book, each showing one emotion with face and body.", wall: "#8fcbea", ink: "#08263b", shots: [
     { k: "pp-cast", alt: "The full cast in white T-shirts", ratio: "16/9", pos: "50% 100%" }, { k: "pp-anger", ratio: "1400/1400", alt: "Man shouting in anger", ...white }, { k: "pp-worry", ratio: "1400/1400", alt: "Woman holding her hands together, worried", ...white }, { k: "pp-grief", ratio: "1400/1400", alt: "Man crying out in grief", ...white }, { k: "pp-wonder", ratio: "1400/1400", alt: "Woman with open hands, full of wonder", ...white }, { k: "pp-drive", ratio: "1400/1400", alt: "Woman with hands on hips, determined", ...white },
+  ] },
+  { id: "published", title: "On sale on Amazon", line: "Cover, inside art and page layout for two books by Andrew McCombe.", wall: "#123a5a", ink: "#fff1da", links: [
+    ["The Outlier Agreements", "https://www.amazon.com/Outlier-Agreements-Andrew-McCombe/dp/1763592049"],
+    ["The Perfect Swing", "https://www.amazon.com/Perfect-Swing-Andrew-McCombe/dp/0646896997"],
+  ], shots: [
+    { k: "pub-agreements", alt: "Cover of The Outlier Agreements by Andrew McCombe", ratio: "993/1500" },
+    { k: "pub-agreements-in", alt: "Chapter opener and first page of The Outlier Agreements", ratio: "1854/1400" },
+    { k: "pub-swing", alt: "Cover of The Perfect Swing by Andrew McCombe", ratio: "1000/1500" },
+    { k: "pub-swing-in", alt: "Chapter opener and first page of The Perfect Swing", ratio: "1868/1400" },
+  ] },
+  { id: "rabia", title: "Photos for a school website", line: "AI photography for Rabia Institute, made to look like one photo shoot and colour graded to match its brand.", wall: "#f6dfe6", ink: "#5a0f3a", pairs: true, links: [["Visit the live website", "https://www.rabiainstitute.org/"]], shots: [
+    { k: "rabia-live-about", alt: "Students around a table, on the About page of the Rabia Institute website", ratio: "1600/542" },
+    { k: "rabia-group-after", before: "rabia-group-before", alt: "Students around a table", ratio: "3/1" },
+    { k: "rabia-live-courses", alt: "Two students walking down a corridor, on the Courses page of the Rabia Institute website", ratio: "1600/542" },
+    { k: "rabia-corridor-after", before: "rabia-corridor-before", alt: "Two students walking down a corridor", ratio: "3/1" },
+    { k: "rabia-live-faqs", alt: "Two students by a classroom window, on the FAQs page of the Rabia Institute website", ratio: "1600/542" },
+    { k: "rabia-window-after", before: "rabia-window-before", alt: "Two students by a classroom window", ratio: "3/1" },
+    { k: "rabia-live-events", alt: "Hall set for an event, on the Events page of the Rabia Institute website", ratio: "1600/542" },
+    { k: "rabia-hall-after", before: "rabia-hall-before", alt: "Hall set for an event", ratio: "3/1" },
   ] },
   { id: "kids", title: "A hero for every book", line: "A skater, a surfer, a runner, a dancer. Each child keeps the same face and clothes from the first page to the last.", wall: "#ffd23f", ink: "#1c2a6b", shots: [
     { k: "kid-surf", alt: "Red-haired surfer boy grinning by the waves", ratio: "1500/789", pos: "14% 50%" },
@@ -257,13 +283,6 @@ export const jobs: Work[] = [
   { id: "arlo", title: "One boy, one whole book", line: "Characters, scenes and cover for Arlo the Adventurer by Andrew McCombe.", wall: "#5b2c17", ink: "#fff0dc", shots: [
     { k: "arlo-summit", alt: "Arlo above the clouds at sunset", ratio: "19/10", pos: "28% 50%" }, { k: "arlo-fire", alt: "Arlo and friends around a campfire", ratio: "19/10" }, { k: "arlo-reach", alt: "Arlo reaching out a hand", ratio: "19/10" }, { k: "arlo-stars", alt: "Two boys under the stars", ratio: "19/10" }, { k: "arlo-arms", alt: "Arlo with arms wide open", ratio: "19/10" },
   ] },
-  { id: "girl", title: "One girl, any scene", line: "We fix her look first, front and back. Then she can run, study and stay up late, and still be her.", wall: "#cfe3d4", ink: "#123527", shots: [
-    { k: "girl-base", alt: "Base character, front and back", ratio: "1500/1043", pos: "18% 50%" },
-    { k: "girl-street", alt: "The girl running down a sunny street", ratio: "1500/750" },
-    { k: "girl-desk", alt: "The girl worried over her homework", ratio: "1500/823", pos: "52% 50%" },
-    { k: "girl-lamp", alt: "The girl at her desk under a warm lamp", ratio: "1500/823", pos: "44% 50%" },
-    { k: "girl-night", alt: "The girl working late at night", ratio: "1500/823", pos: "66% 50%" },
-  ] },
   { id: "consult", title: "Midjourney consulting", line: "Bring your base character. We show you how to keep it the same in every new picture, with a step-by-step guide to keep.", wall: "#f3a6b8", ink: "#3d0f22", shots: [
     { k: "lily-base", alt: "Base character with lilies in her hair and green glasses", ratio: "1000/1500" },
     { k: "lily-garden", alt: "The same character in a tulip garden", ratio: "1024/1024" },
@@ -275,7 +294,6 @@ export const jobs: Work[] = [
   { id: "formatting", title: "Books, formatted cover to cover", line: "Cover, chapter openers, page layout and running footers, set up as clean pages ready for print.", wall: "#1f1a17", ink: "#f6e7d2", shots: [
     { k: "book-scroll", alt: "Cover of The Lost Scroll of Integrity by Andrew McCombe", ratio: "1000/1500" },
     { k: "book-spread", alt: "Open pages with a black and white chapter opener and formatted text", ratio: "1900/1425" },
-    { k: "book-outlier", alt: "Cover of The Outlier Agreements", ratio: "993/1500" },
   ] },
   { id: "coloring", title: "Coloring books", line: "Clean black lines and big friendly shapes, one page at a time.", wall: "#2f6df0", ink: "#ffffff", shots: [
     { k: "color-panda", alt: "Panda coloring page", ratio: "1159/1500" },
@@ -427,7 +445,7 @@ export const services = [
   ["Research and ideas", "What buyers are looking for, turned into design concepts you can approve."],
   ["Product designs", "Original artwork in batches, sized to the product and ready to print."],
   ["Listing images", "The full image set for each product, in one style across your catalog."],
-  ["Characters and book art", "One character, kept the same on every page, with scenes, cover and coloring pages."],
+  ["Consistent characters", "The same face, hair and clothes in every scene, for books, brands and games. Covers and coloring pages too."],
   ["Book formatting", "Page layout, chapter openers, covers and files set up for print and ebook."],
   ["Midjourney consulting", "Keep your own character the same in every picture, with a guide you can follow."],
 ] as const;
@@ -466,6 +484,8 @@ export const made: Record<string, { cta: string; print: string[]; screen: string
   love: { cta: "Get Valentine’s designs", print: ["Artwork sized to the full fabric", "Sharpness checked before it goes to print", "CMYK print PDF, with bleed"], screen: ["Artwork placed in a real room setting", rgb, "Square images, ready to upload"] },
   cat: { cta: "Create a character", print: ["Picture enlarged to the printed size", cmyk, pdf], screen: ["Same cat carried into each new scene", rgb, "Sized for posts and pages"] },
   dark: { cta: "Start your world", print: ["Card art set to the card’s size", cmyk, pdf], screen: ["Dark tones kept readable on a phone", rgb, "Sized for posts, pages and games"] },
+  published: { cta: "Start your book", print: [], screen: [] },
+  rabia: { cta: "Get website photos", print: [], screen: [] },
   kids: { cta: "Start your book", print: [], screen: [] },
   girl: { cta: "Create your character", print: [], screen: [] },
   consult: { cta: "Book a consultation", print: [], screen: [] },

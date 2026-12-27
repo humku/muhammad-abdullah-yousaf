@@ -10,7 +10,7 @@ const data = [
     "@type": "ProfessionalService", "@id": `${site.url}/#studio`, name: site.name, alternateName: site.formerly, url: site.url,
     description: site.summary, image: `${site.url}/og.jpg`, logo: `${site.url}/icon.svg`, areaServed: "Worldwide",
     founder: { "@id": `${site.url}/#founder` }, sameAs: upwork,
-    knowsAbout: ["Amazon listing images", "Product design", "Print on demand design", "Product mockups", "AI image generation", "Children's book illustration", "Book formatting", "Midjourney"],
+    knowsAbout: ["Amazon listing images", "Product design", "Print on demand design", "Product mockups", "AI image generation", "Consistent character design", "Children's book illustration", "Book formatting", "Midjourney"],
     hasOfferCatalog: {
       "@type": "OfferCatalog", name: "Services",
       itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", "@id": `${site.url}/services/${s.slug}#service`, name: s.name, url: `${site.url}/services/${s.slug}` } })),

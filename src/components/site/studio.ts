@@ -15,6 +15,7 @@ export const faqs: Faq[] = [
   { q: "How fast is delivery?", a: "The first draft usually arrives within 24 to 48 hours. For larger batches we agree a delivery schedule before starting." },
   { q: "What files do we receive?", a: "Print-ready PNG at 300 DPI and PDF with bleed, plus source files where the product needs them. Listing images come as square files, ready to upload." },
   { q: "Do you use AI?", a: "Yes. AI image generation is part of how we produce at volume. A designer directs, edits and checks every file before you see it." },
+  { q: "Can you keep one character the same in every picture?", a: "Yes. We set the character's look first, front and back, then keep the same face, hair and clothes in every new scene. It works for children's books, brand mascots and games." },
   { q: "Can you match our existing brand?", a: "Yes. Send your guidelines or your best listings and we will build the batch around them." },
   { q: "What about revisions?", a: "Revisions are included. We keep refining until you approve the design." },
   { q: "How is a batch priced?", a: "By product type, number of designs and images per design. Bulk orders get a lower rate per design. Send a brief and we will quote it." },

@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { products as kinds } from "../themes/work";
 import { whatsapp } from "./work";
 
-const jobs = ["Characters and book art", "Book formatting", "Midjourney consulting", "Something else"];
+const jobs = ["Consistent characters", "Book art", "Book formatting", "Midjourney consulting", "Something else"];
 const products = [...kinds.map((k) => k.name!), "Other product", ...jobs];
 const label = "grid content-start gap-2 text-[17px] font-bold";
 const box = "min-h-[54px] w-full rounded-lg border-2 border-solid border-[#0b2b45] bg-white px-4 py-2 font-normal text-[#0b2b45] [color-scheme:light]";
