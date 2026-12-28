@@ -7,6 +7,7 @@ import Before from "./Before";
 import Books from "./Books";
 import Brief from "./Brief";
 import Cards from "./Cards";
+import FourK from "./FourK";
 import Girl from "./Girl";
 import Hero from "./Hero";
 import Listing from "./Listing";
@@ -21,7 +22,7 @@ import Wall from "./Wall";
 import Viewer from "./Viewer";
 
 const pick = (...ids: string[]) => ids.map((id) => works.find((w) => w.id === id)!);
-const people = pick("kids", "cat", "arlo", "cast");
+const people = pick("kids", "cat", "jackson", "cast");
 const jobs = pick("people", "pizza", "stories", "coloring", "formatting");
 /** Sections of the page. Any other address after the # opens that piece of work. */
 const places = new Set(["girl", "jackets", "motion"]);
@@ -68,7 +69,7 @@ export default function Show() {
         <section id="range" data-bar="#ffffff #101114" className="bg-white px-[4vw] pb-[10vh] pt-[calc(60px+7vh)] text-[#101114]">
           <div className="mb-[7vh] flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
             <h2 className="big xl">{products.length} products, <br />{products.reduce((n, w) => n + w.shots.length, 0)} designs</h2>
-            <p className="lead md:max-w-[17em]">At least twelve designs in each, and a full listing set for one of them. Open any product to see them all.</p>
+            <p className="lead md:max-w-[17em]">Thirty-two designs in each, and a full listing set for one of them. Open any product to see them all.</p>
           </div>
           <Wall works={products} at={[[0, 2], [768, 3], [1280, 4]]}>{(w) => <Tile work={w} open={open} />}</Wall>
         </section>
@@ -83,6 +84,7 @@ export default function Show() {
         </section>
         <Books open={open} />
         <Moving />
+        <FourK />
         <Thumbs open={open} />
         <Before open={open} />
         <Cards open={open} />

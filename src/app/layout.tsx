@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: { default: title, template: `%s | ${site.name}` },
   description,
   alternates: { canonical: "/" },
-  openGraph: { title, description, url: "/", type: "website", siteName: site.name, images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
+  openGraph: { title, description, url: "/", type: "website", siteName: site.name, images: [{ url: "/share/cover.jpg", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image" },
 };
 
@@ -23,6 +23,8 @@ export const viewport: Viewport = { themeColor: "#000000" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={font.variable}>
+      {/* Discord builds its own card, with ten pictures and buttons, from this file. Other apps use the cover picture. */}
+      <head><link rel="discord:component-embed" type="application/json" href={`${site.url}/share/discord.json`} /></head>
       <body>{children}</body>
     </html>
   );

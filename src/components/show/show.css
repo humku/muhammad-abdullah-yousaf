@@ -133,3 +133,20 @@ html:has(.open-view[open]) { overflow: hidden; }
 .fold > span:nth-of-type(even) { transform-origin: 100% 50%; }
 .fold[data-done] > span { transform: scaleX(0); transition: transform .75s cubic-bezier(.6, 0, .2, 1) calc(var(--i) * 70ms); }
 @media (prefers-reduced-motion: reduce) { .fold > span, .fold[data-done] > span { transition: none; } }
+
+/* A 4K picture: whole, then in to its own pixels, then as two prints drawn to scale. */
+.fourk { container-type: size; position: relative; overflow: hidden; width: 100%; height: min(112vw, 62svh); }
+@media (min-width: 768px) { .fourk { height: min(74svh, 860px); } }
+.fourk > .whole { position: absolute; inset: 0; margin: auto; transition: transform 1.5s cubic-bezier(.7, 0, .2, 1), opacity .35s linear; }
+.fourk > .whole > img { position: absolute; display: block; max-width: none; }
+.fourk > .whole > img:first-child { inset: 0; width: 100%; height: 100%; }
+.fourk[data-view="2"] > .whole { opacity: 0; }
+.fourk > .prints { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; gap: 5cqw; opacity: 0; transition: opacity .35s linear; }
+.fourk[data-view="2"] > .prints { opacity: 1; }
+.fourk > .prints > figure { margin: 0; width: calc(min(84cqh - 34px, 58cqw / var(--ar)) * var(--ar) * var(--by)); }
+.fourk > .prints img { display: block; width: 100%; max-width: none; box-shadow: 0 12px 24px rgba(60, 25, 0, .35); }
+.fourk > .prints figcaption { display: grid; align-content: start; padding-top: 12px; height: 84px; font-size: clamp(14px, 1.2vw, 18px); line-height: 1.25; }
+.fourk[data-view="2"] > .prints > figure { animation: laid .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+.fourk[data-view="2"] > .prints > figure:last-child { animation-delay: .14s; }
+@keyframes laid { from { transform: translateY(12%) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .fourk > .whole, .fourk > .prints { transition: none; } .fourk[data-view="2"] > .prints > figure { animation: none; } }

@@ -9,7 +9,7 @@ import "@/components/themes/themes.css";
 const data = [
   {
     "@type": "ProfessionalService", "@id": `${site.url}/#studio`, name: site.name, url: site.url,
-    description: site.summary, image: `${site.url}/og.jpg`, logo: `${site.url}/icon.svg`, areaServed: "Worldwide",
+    description: site.summary, image: `${site.url}/share/cover.jpg`, logo: `${site.url}/icon.svg`, areaServed: "Worldwide",
     founder: { "@id": `${site.url}/#founder` }, sameAs: upwork,
     knowsAbout: ["Amazon listing images", "Product design", "Print on demand design", "Product mockups", "AI image generation", "Consistent character design", "Children's book illustration", "Book formatting", "Midjourney"],
     hasOfferCatalog: {

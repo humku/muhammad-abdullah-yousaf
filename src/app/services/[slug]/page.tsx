@@ -20,7 +20,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const url = `/services/${s.slug}`;
   return {
     title: s.title, description: s.description, alternates: { canonical: url },
-    openGraph: { title: s.title, description: s.description, url, type: "website", siteName: site.name, images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
+    openGraph: { title: s.title, description: s.description, url, type: "website", siteName: site.name, images: [{ url: "/share/cover.jpg", width: 1200, height: 630 }] },
   };
 }
 
