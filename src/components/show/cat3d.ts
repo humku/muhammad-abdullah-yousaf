@@ -79,7 +79,7 @@ const eyeFragment = /* glsl */ `
 
 export type Cat3d = { look: (x: number, y: number) => void; dye: (hex: string | null) => void; dispose: () => void };
 
-export function createCat(host: HTMLElement, still: boolean): Cat3d {
+export function createCat(host: HTMLElement, still: boolean, live: (on: boolean) => void): Cat3d {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, premultipliedAlpha: true });
   // Drawn larger than shown, so single hairs stay smooth at this small size.
   renderer.setPixelRatio(Math.min(4, Math.max(1, devicePixelRatio) * 2)); renderer.setSize(host.clientWidth, host.clientHeight, false);
@@ -131,6 +131,9 @@ export function createCat(host: HTMLElement, still: boolean): Cat3d {
   const wake = () => { frame ||= requestAnimationFrame(draw); };
   const next = () => { wait = window.setTimeout(() => { if (!document.hidden) { blink = performance.now(); wake(); } next(); }, 2600 + Math.random() * 4200); };
   if (!still) next();
+  // The graphics card can drop a drawing, for example after sleep. The picture stands in until it is back.
+  canvas.addEventListener("webglcontextlost", () => live(false));
+  canvas.addEventListener("webglcontextrestored", () => { live(true); wake(); });
   host.append(canvas); draw();
   return {
     look: (x, y) => { to.x = x; to.y = y; wake(); },
