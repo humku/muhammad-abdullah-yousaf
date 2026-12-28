@@ -7,7 +7,7 @@ import { whatsapp } from "../site/work";
 /** How every page ends: start a project, or carry on to the next page. Each page has its own stickers. */
 export default function Close({ title = "Tell us what you sell", to = "/start", next, stickers = ["04", "45"] }: { title?: string; to?: string; next?: [label: string, href: string]; stickers?: [string, string] | string[] }) {
   return (
-    <section data-bar="#ff9fd0 #3a0d3f" className="close">
+    <section className="close">
       <div className="grid justify-items-start gap-6">
         <h2 className="big lg">{title}</h2>
         <p className="lead">Send the product and how many designs you have in mind. You get a plan and a quote back.</p>

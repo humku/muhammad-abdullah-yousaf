@@ -63,7 +63,7 @@ export default function Listing() {
           {set.map((s, i) => <div key={s.k} className={`soft relative aspect-square bg-white opacity-0 ${i > 2 && i < 7 ? "max-md:col-span-3" : "max-md:col-span-4"}`}><Img src={`/t/m/${s.k}.webp`} alt={s.alt} className="absolute inset-0 h-full w-full object-contain" /></div>)}
         </div>
         <div ref={art} className="absolute left-1/2 top-1/2 z-30 h-[1127px] w-[900px] max-w-none [transform:translate(-50%,-50%)_scale(1.7)]"><img src={web("art-octopus")} alt="Vintage octopus artwork" loading="lazy" className="h-full w-full max-w-none" /></div>
-        <div ref={one} className="pointer-events-none absolute bottom-[5vh] left-[4vw] z-40"><p className="big lg w-fit bg-[#a9d8ff] px-[.18em] pb-[.12em] pt-[.08em]">One artwork</p></div>
+        <div ref={one} className="pointer-events-none absolute bottom-[5vh] left-[4vw] z-40"><p className="big lg w-fit bg-[var(--tint,#a9d8ff)] px-[.18em] pb-[.12em] pt-[.08em]">One artwork</p></div>
       </div>
     </section>
   );

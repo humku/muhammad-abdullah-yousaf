@@ -22,7 +22,7 @@ const data = [
 
 export default function Home() {
   return (
-    <Frame data={data} home>
+    <Frame data={data}>
       {/* Discord builds its own card, with ten pictures and buttons, from this file. Other apps use the cover picture. */}
       <link rel="discord:component-embed" type="application/json" href={`${site.url}/share/discord.json`} />
       <Landing />

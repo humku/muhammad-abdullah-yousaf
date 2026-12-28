@@ -7,9 +7,7 @@
 .kit .act { border-radius: 99px; font-weight: 800; }
 .kit .act.soft { background: #fff; color: #3a0d3f; }
 .home main > section { padding: clamp(84px, 11vh, 130px) 4vw clamp(90px, 12vh, 140px); overflow: hidden; }
-/* Every section slides over the one before it. The empty border leaves room for that. */
-.inner main > section { overflow: clip; border: 0 solid transparent; border-bottom-width: 44px; }
-.kit main > section + section { margin-top: -44px; border-radius: 44px 44px 0 0; }
+.home main > section + section { margin-top: -44px; border-radius: 44px 44px 0 0; }
 .kit footer { position: relative; margin-top: -44px; border-radius: 44px 44px 0 0; }
 .fat { margin: 0; font-family: var(--fat), system-ui, sans-serif; font-weight: 400; line-height: 1; letter-spacing: -.01em; text-wrap: balance; }
 .huge { font-size: clamp(48px, min(7vw, 14svh), 118px); line-height: .95; }
@@ -61,7 +59,7 @@
 
 /* Café */
 .home .cafe { padding-top: 0; padding-bottom: 44px; background: #bdf0d6; color: #0c4434; --b: #0c4434; --c: #fff; }
-.awning { height: 118px; margin: 0 -4vw; background: repeating-linear-gradient(90deg, #ff7e9d 0 60px, #fff 60px 120px); -webkit-mask: radial-gradient(30px at 30px 88px, #000 98%, #0000) 0 0/60px 100%, linear-gradient(#000 0 0) 0 0/100% 88px no-repeat; mask: radial-gradient(30px at 30px 88px, #000 98%, #0000) 0 0/60px 100%, linear-gradient(#000 0 0) 0 0/100% 88px no-repeat; }
+.awning { height: 118px; margin: 0 -4vw; background: repeating-linear-gradient(90deg, var(--stripe, #ff7e9d) 0 60px, #fff 60px 120px); -webkit-mask: radial-gradient(30px at 30px 88px, #000 98%, #0000) 0 0/60px 100%, linear-gradient(#000 0 0) 0 0/100% 88px no-repeat; mask: radial-gradient(30px at 30px 88px, #000 98%, #0000) 0 0/60px 100%, linear-gradient(#000 0 0) 0 0/100% 88px no-repeat; }
 .cafe-in { display: grid; gap: 4vw; padding-top: 50px; }
 .menu { list-style: none; margin: 22px 0 0; padding: 0; columns: 2; column-gap: 44px; }
 .menu li { break-inside: avoid; }
@@ -146,3 +144,28 @@
 .gang .stk { width: clamp(110px, 38%, 200px) !important; left: 2%; top: 4%; } .gang .stk:nth-child(2) { left: auto; right: 2%; top: 14%; }
 .ask-list { display: grid; } .ask-list > div { display: grid; gap: 12px; } .ask-list details { border: 0 !important; border-radius: 26px; background: #f3edff; padding: 0 22px; }
 .kit main button[class*="border-2"] { border-radius: 99px; }
+
+/* The catalogue. Every page but the landing page is white sheets lying on one colour, with a café menu on top. */
+.inner { --tint: color-mix(in srgb, var(--page) 38%, #fff); --b: var(--ink); --c: #fff; }
+.inner main { background: var(--page); color: var(--ink); }
+.inner main > section { overflow: clip; scroll-margin-top: 72px; }
+.inner main > section:not(.cover, .close) { width: min(95vw, 1760px); margin: 0 auto 26px; border-radius: 40px; }
+.inner main > section:not(.cover, .close, #listing) { padding: clamp(30px, 6vh, 64px) clamp(16px, 3vw, 56px) !important; }
+.inner main > section:not(.cover, .close, #liquid, #sketch, #cards) { background: #fff !important; color: var(--ink) !important; }
+.inner main > section:is(#listing, #sets) { background: var(--tint) !important; }
+.inner main > section[class*="100svh"], .inner #sets { min-height: 0; } .inner #sets { height: calc(100svh - 90px); min-height: 560px; } .inner #sets > *, .inner #motion > * { padding-inline: 0 !important; } .inner #motion .strips { border-radius: 26px; overflow: hidden; }
+.cover { padding: 0 4vw clamp(34px, 6vh, 64px); }
+.cover-in { display: grid; gap: 34px 5vw; align-items: end; padding-top: clamp(26px, 5vh, 56px); }
+@media (min-width: 900px) { .cover-in { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
+.board-menu { display: grid; padding: 22px 28px 26px; border-radius: 30px; background: #fff; } .board-menu > b { margin-bottom: 8px; font-size: 28px; }
+.board-menu a, .price { display: flex; align-items: baseline; gap: 10px; } .board-menu a { min-height: 44px; align-items: center; font-size: 19px; font-weight: 800; text-decoration: none; } .board-menu a:hover span { text-decoration: underline; text-underline-offset: 5px; }
+.board-menu i, .price i { flex: 1; min-width: 12px; border-bottom: 3px dotted currentColor; opacity: .4; } .price { margin-top: 10px; font-size: clamp(16px, 1.35vw, 20px); font-weight: 800; line-height: 1.2; } .price small, .board-menu small { font-size: .85em; }
+.sheet-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 40px; margin-bottom: 4vh; } .sheet-top > span { max-width: 26em; font-size: 18px; font-weight: 700; }
+.turns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: min(95vw, 1760px); margin: 0 auto; }
+.turn-to { display: flex; align-items: center; gap: clamp(12px, 2vw, 30px); padding: clamp(12px, 1.6vw, 24px); border-radius: 34px; background: #fff; text-decoration: none; } .turn-to.next { flex-direction: row-reverse; text-align: right; }
+.turn-to img { width: clamp(64px, 12vw, 190px); max-height: 190px; object-fit: contain; border-radius: 18px; transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); } .turn-to.prev:hover img { transform: rotate(-6deg); } .turn-to.next:hover img { transform: rotate(6deg); }
+.turn-to span { display: grid; gap: 4px; } .turn-to small { font-size: 17px; font-weight: 700; } .turn-to b { font-size: clamp(20px, 2.6vw, 44px); }
+@media (max-width: 599px) { .turn-to, .turn-to.next { flex-direction: column; align-items: flex-start; text-align: left; } .turn-to img { width: 100%; max-height: 130px; } }
+.inner .close { background: var(--page); color: var(--ink); --b: var(--ink); --c: #fff; }
+.inner .paper { background: var(--tint); } .inner .ask-list details { background: var(--tint); }
+.inner main > .awning { margin: 0 0 clamp(18px, 4vh, 40px); }

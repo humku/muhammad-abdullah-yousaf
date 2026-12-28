@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ratioOf } from "../themes/Views";
 import { web, works } from "../themes/work";
-import { Hello } from "../cat/Kitty";
 import { calm, useWhileSeen } from "./motion";
 
 const work = works.find((w) => w.id === "girl")!, cast = work.cast!;
@@ -48,7 +47,7 @@ export default function Girl({ open }: { open: (id: string) => void }) {
   return (
     <section ref={root} id="girl" data-bar={`${c.wall} ${c.ink}`} className="grid min-h-[100svh] content-center gap-x-[4vw] gap-y-6 overflow-hidden px-[4vw] pb-[6vh] pt-[calc(60px+4vh)] transition-colors duration-500 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:items-center" style={{ background: c.wall, color: c.ink, ["--b" as string]: c.ink, ["--c" as string]: c.wall }}>
       <div className="grid gap-[3vh]">
-        <Hello say="Yes, I pose too." /><h1 className="big text-[clamp(36px,min(4vw,7.4svh),76px)]">Consistent characters and consulting</h1>
+        <h2 className="big text-[clamp(36px,min(4vw,7.4svh),76px)]">Consistent characters and consulting</h2>
         <div className="grid gap-4 max-lg:hidden"><Offer /></div>
         <div className="flex flex-wrap items-center gap-x-7 gap-y-2 max-lg:hidden"><Actions open={open} /></div>
       </div>

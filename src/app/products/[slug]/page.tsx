@@ -16,5 +16,5 @@ export function generateMetadata({ params }: Props): Metadata {
 export default function Page({ params }: Props) {
   const w = find(params.slug);
   if (!w) notFound();
-  return <Frame data={[trail(["Products", "/products"], [w.name!, pageOf(w)])]}><Product id={w.id} /></Frame>;
+  return <Frame paper="products" data={[trail(["Products", "/products"], [w.name!, pageOf(w)])]}><Product id={w.id} /></Frame>;
 }

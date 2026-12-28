@@ -30,13 +30,13 @@ export default function ServicePage({ params }: Props) {
   if (!s) notFound();
   const url = `${site.url}/services/${s.slug}`;
   return (
-    <Frame data={[
+    <Frame paper="start" data={[
         { "@type": "Service", "@id": `${url}#service`, name: s.name, serviceType: s.title, description: s.answer, url, provider: { "@id": `${site.url}/#studio` }, audience: { "@type": "BusinessAudience", audienceType: "Amazon and e-commerce brands" } },
         { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: site.name, item: site.url }, { "@type": "ListItem", position: 2, name: s.name, item: url }] },
         faqData(s.faqs),
       ]}>
       <Bar />
-      <main>
+      <main><div className="awning" aria-hidden="true" />
         <section data-bar="#fff3bf #3d2a00" className="grid justify-items-start gap-6 bg-[#fff3bf] px-[4vw] py-[calc(60px+7vh)] text-[#3d2a00]">
           <Hello say="Ask away. I have nine lives." />
           <h1 className={`${heading} max-w-[14em]`}>{s.h1}</h1>

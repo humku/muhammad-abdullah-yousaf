@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Bagel_Fat_One, Nunito } from "next/font/google";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Paw from "@/components/show/Paw";
 import { Footer, JsonLd } from "@/components/site/Chrome";
 import { site } from "@/components/site/studio";
@@ -11,9 +11,12 @@ import "@/components/cat/cat.css";
 const fat = Bagel_Fat_One({ weight: "400", subsets: ["latin"], display: "swap", variable: "--fat" });
 const round = Nunito({ subsets: ["latin"], display: "swap", variable: "--round" });
 
+/** The catalogue: one colour for each page, taken from the part of the landing page it belongs to. */
+const papers = { products: ["#bdf0d6", "#0c4434", "#ff7e9d"], listings: ["#cbb7ff", "#24124f", "#7b3fe4"], characters: ["#ffc2dc", "#3a0d3f", "#ff5fa2"], books: ["#ffd9a8", "#4a1f00", "#ff8a4c"], more: ["#a9d8ff", "#0a2748", "#2f7de0"], start: ["#fff3bf", "#3d2a00", "#ff7e9d"] };
+
 /** What every page shares around its own content. */
-export const Frame = ({ data, home, children }: { data?: object[]; home?: boolean; children: ReactNode }) => (
-  <div className={`show kit ${home ? "home" : "inner"} ${fat.variable} ${round.variable}`}><Paw late={!home} />{data && <JsonLd data={data} />}{children}<Footer /></div>
+export const Frame = ({ data, paper, children }: { data?: object[]; paper?: keyof typeof papers; children: ReactNode }) => (
+  <div className={`show kit ${paper ? "inner" : "home"} ${fat.variable} ${round.variable}`} data-page={paper && papers[paper].slice(0, 2).join(" ")} style={paper && ({ "--page": papers[paper][0], "--ink": papers[paper][1], "--stripe": papers[paper][2] } as CSSProperties)}><Paw late={!!paper} />{data && <JsonLd data={data} />}{children}<Footer /></div>
 );
 
 /** Where a page sits, for search engines. */

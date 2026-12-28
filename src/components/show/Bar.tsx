@@ -16,10 +16,12 @@ export default function Bar() {
       frame = 0;
       const bar = ref.current;
       if (!bar) return; // the visitor has just gone to another page
+      // The catalogue pages keep one colour from top to bottom.
+      const page = document.querySelector<HTMLElement>("[data-page]");
       const all = Array.from(document.querySelectorAll<HTMLElement>("[data-bar]")).filter((s) => s.getBoundingClientRect().top <= 30);
-      const s = all[all.length - 1] ?? document.querySelector<HTMLElement>("[data-bar]");
+      const s = page ?? all[all.length - 1] ?? document.querySelector<HTMLElement>("[data-bar]");
       if (!s) return;
-      const [bg, ink] = s.dataset.bar!.split(" ");
+      const [bg, ink] = (s.dataset.page ?? s.dataset.bar)!.split(" ");
       bar.style.backgroundColor = bg; bar.style.color = ink;
       bar.style.setProperty("--b", ink); bar.style.setProperty("--c", bg);
     };

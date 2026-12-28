@@ -1,5 +1,5 @@
 "use client";
-import { Hello } from "../cat/Kitty";
+import Cover from "../cat/Cover";
 import { Questions } from "../site/Chrome";
 import { faqs } from "../site/studio";
 import { fans, products, works } from "../themes/work";
@@ -25,20 +25,17 @@ const pick = (...ids: string[]) => ids.map((id) => works.find((w) => w.id === id
 const people = pick("kids", "cat", "jackson", "cast");
 const pagesOfBooks = pick("stories", "coloring", "formatting", "jackson");
 const jobs = pick("people", "pizza");
+const count = (id: string) => works.find((w) => w.id === id)!.shots.length;
 const head = "mb-[6vh] flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10";
 const pad = "px-[4vw] pb-[10vh] pt-[calc(60px+7vh)]";
 
 export const Products = () => (
   <Shell>{() => <>
-    <section id="range" data-bar="#ffffff #101114" className={`bg-white text-[#101114] ${pad}`}>
-      <div className={head}>
-        <div className="grid gap-3"><Hello say="Pick a product, hooman." /><h1 className="big xl">{products.length} products, <br />{products.reduce((n, w) => n + w.shots.length, 0)} designs</h1></div>
-        <p className="lead md:max-w-[17em]">Thirty-two designs in each, and a full listing set for one of them. Open any product to see them all.</p>
-      </div>
-      <Wall works={products} at={[[0, 2], [768, 3], [1280, 4]]}>{(w) => <Tile work={w} />}</Wall>
-    </section>
-    {fans.length > 0 && <section id="fan-range" data-bar="#cbb7ff #24124f" className={`bg-[#cbb7ff] text-[#24124f] ${pad}`}>
-      <div className={head}><h2 className="big lg">Fan favorites</h2><p className="lead md:max-w-[20em]">Anime, superheroes, cartoons and games. Twelve designs on every product.</p></div>
+    <Cover say="Pick a product, hooman." title={<>{products.length} products, <br />{products.reduce((n, w) => n + w.shots.length, 0)} designs</>} line="Thirty-two designs in each, and a full listing set for one of them. Open any product to see them all."
+      menu={[["All products", "#range", products.length], ...(fans.length ? [["Fan favorites", "#fan-range", fans.length] as [string, string, number]] : []), ["Signs, both ways up", "#sizes", 10], ["Rugs in three sizes", "#rug-sizes", 6]]} />
+    <section id="range" className={pad}><h2 className="big md mb-[4vh]">All products</h2><Wall works={products} at={[[0, 2], [768, 3], [1280, 4]]}>{(w) => <Tile work={w} />}</Wall></section>
+    {fans.length > 0 && <section id="fan-range" className={pad}>
+      <div className={head}><h2 className="big md">Fan favorites</h2><p className="lead md:max-w-[20em]">Anime, superheroes, cartoons and games. Twelve designs on every product.</p></div>
       <div className="grid grid-cols-2 items-end gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-5">{fans.map((w) => <Tile key={w.id} work={w} />)}</div>
     </section>}
     <Sizes />
@@ -48,10 +45,8 @@ export const Products = () => (
 
 export const Listings = () => (
   <Shell>{(open) => <>
-    <section data-bar="#fff3bf #3d2a00" className="grid gap-5 bg-[#fff3bf] px-[4vw] pb-[6vh] pt-[calc(60px+7vh)] text-[#3d2a00]">
-      <Hello say="One artwork, ten pictures." /><h1 className="big xl">Listing images</h1>
-      <p className="lead">Every picture an Amazon listing needs, made from one artwork: the main picture, sizes, uses, close-ups and real rooms.</p>
-    </section>
+    <Cover say="One artwork, ten pictures." title="Listing images" line="Every picture an Amazon listing needs, made from one artwork: the main picture, sizes, uses, close-ups and real rooms."
+      menu={[["One artwork, ten images", "#listing", 10], ["A set for every product", "#sets", products.length + fans.length], ["4K for screen and print", "#4k", 4]]} />
     <Listing />
     <Sets open={open} />
     <FourK />
@@ -61,6 +56,8 @@ export const Listings = () => (
 
 export const Characters = () => (
   <Shell>{(open) => <>
+    <Cover say="Yes, I pose too." title="Characters" line="One face, the same in every picture. For books, brands and games."
+      menu={[["Consistent characters", "#girl", count("girl")], ["Heroes", "#people-range", people.length], ["A mascot with feelings", "#liquid", 8], ["From sketch to finished", "#sketch", 3], ["Horror and fantasy", "#cards", count("dark")]]} />
     <Girl open={open} />
     <section id="people-range" data-bar="#bdf0d6 #0c4434" className={`bg-[#bdf0d6] text-[#0c4434] ${pad}`}>
       <h2 className="big lg mb-[6vh]">Heroes for books, <br />brands and games</h2>
@@ -75,6 +72,8 @@ export const Characters = () => (
 
 export const BookPage = () => (
   <Shell>{(open) => <>
+    <Cover say="I only sat on two of them." title="Books" line="Covers, story scenes, coloring pages and page layout, set up ready for print."
+      menu={[["Cover to cover", "#books", 3], ...pagesOfBooks.map((w) => [w.title, `#${w.id}`, w.shots.length] as [string, string, number])]} />
     <Books open={open} />
     <section id="book-work" data-bar="#ffffff #101114" className={`bg-white text-[#101114] ${pad}`}>
       <div className={head}><h2 className="big lg">Inside the book</h2><p className="lead md:max-w-[20em]">Story scenes, coloring pages, one hero from first page to last, and the layout that holds it all.</p></div>
@@ -86,10 +85,8 @@ export const BookPage = () => (
 
 export const More = () => (
   <Shell>{(open) => <>
-    <section data-bar="#fff3bf #3d2a00" className="grid gap-5 bg-[#fff3bf] px-[4vw] pb-[6vh] pt-[calc(60px+7vh)] text-[#101114]">
-      <Hello say="I do other tricks too." /><h1 className="big xl">More work</h1>
-      <nav aria-label="On this page" className="flex flex-wrap gap-x-7">{[["Moving pictures", "motion"], ["YouTube thumbnails", "thumbnails"], ["Before and after", "jackets"], ["Client work", "client-work"]].map(([label, id]) => <a key={id} href={`#${id}`} className="text">{label}</a>)}</nav>
-    </section>
+    <Cover say="I do other tricks too." title="More work" line="Moving pictures, thumbnails, photo work and jobs for other clients."
+      menu={[["Pictures that move", "#motion", count("motion")], ["YouTube thumbnails", "#thumbnails", count("thumbnails") - 2], ["Before and after", "#jackets", 3], ["Client work", "#client-work", jobs.length]]} />
     <Moving />
     <Thumbs open={open} />
     <Before open={open} />
@@ -103,6 +100,7 @@ export const More = () => (
 
 export const Start = () => (
   <Shell>{() => <>
+    <div className="awning" aria-hidden="true" />
     <Brief />
     <section id="questions" data-bar="#ffffff #101114" className="grid gap-10 bg-white px-[4vw] py-[12vh] text-[#101114] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-[6vw]">
       <h2 className="big lg">Before you ask</h2>

@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import Img from "../themes/Img";
 import { web } from "../themes/work";
-import { Hello } from "../cat/Kitty";
 import { useWhileSeen } from "./motion";
 
 const books = [
@@ -28,7 +27,7 @@ export default function Books({ open: view }: { open: (id: string) => void }) {
   return (
     <section ref={root} id="books" data-bar={`${b.bg} ${ink}`} className="grid min-h-[100svh] content-center gap-[4vh] overflow-hidden px-[4vw] pb-[7vh] pt-[calc(60px+4vh)] transition-colors duration-700" style={{ background: b.bg, color: ink }}>
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-10">
-        <div className="grid gap-3"><Hello say="I only sat on two of them." /><h1 className="big lg">Cover to cover</h1></div>
+        <h2 className="big lg">Cover to cover</h2>
         <p className="lead md:max-w-[25em]">Covers, chapter openers, page layout and running footers for author Andrew McCombe, set up ready for print.</p>
       </div>
       <button type="button" onClick={() => setOpen(!open)} aria-label={`${b.name}, ${open ? "close" : "open"} the book`} className="book mx-auto block w-[min(92vw,calc(56svh*var(--r)))] cursor-pointer border-0 bg-transparent p-0" data-open={open} style={{ ["--r" as string]: b.ratio }}>
