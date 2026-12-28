@@ -13,6 +13,8 @@ import Listing from "./Listing";
 import Mascot from "./Mascot";
 import Moving from "./Moving";
 import Sets from "./Sets";
+import Sizes from "./Sizes";
+import Thumbs from "./Thumbs";
 import Tile from "./Tile";
 import Wall from "./Wall";
 import Viewer from "./Viewer";
@@ -59,11 +61,12 @@ export default function Show() {
         <Hero />
         <Listing />
         <Sets open={open} />
+        <Sizes />
         <Mascot open={open} />
         <section id="range" data-bar="#ffffff #101114" className="bg-white px-[4vw] pb-[10vh] pt-[calc(60px+7vh)] text-[#101114]">
           <div className="mb-[7vh] flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
-            <h2 className="big xl">{products.length} products, <br />{products.length * 12} designs</h2>
-            <p className="lead md:max-w-[17em]">Twelve designs in each, and a full listing set for one of them. Open any product to see them all.</p>
+            <h2 className="big xl">{products.length} products, <br />{products.reduce((n, w) => n + w.shots.length, 0)} designs</h2>
+            <p className="lead md:max-w-[17em]">At least twelve designs in each, and a full listing set for one of them. Open any product to see them all.</p>
           </div>
           <Wall works={products} at={[[0, 2], [768, 3], [1280, 4]]}>{(w) => <Tile work={w} open={open} />}</Wall>
         </section>
@@ -78,6 +81,7 @@ export default function Show() {
         </section>
         <Books open={open} />
         <Moving />
+        <Thumbs open={open} />
         <Before open={open} />
         <Cards open={open} />
         <section id="more" data-bar="#eef0f2 #101114" className="bg-[#eef0f2] px-[4vw] pb-[10vh] pt-[calc(60px+7vh)] text-[#101114]">

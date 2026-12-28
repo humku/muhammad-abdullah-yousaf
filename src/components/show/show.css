@@ -103,3 +103,25 @@ html:has(.open-view[open]) { overflow: hidden; }
 .cat-pupil { transform: translate(calc(var(--x, 0) * 20px), calc(var(--y, 0) * 15px)); transition: transform .18s ease-out; }
 @media (prefers-reduced-motion: reduce) { .cat-flat { transform: none; } }
 .cat-3d { filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .28)); }
+/* A sign that changes shape. The picture closes to the square both shapes share, then the other one opens from it. */
+.turn { position: relative; aspect-ratio: 1; width: min(100%, 74svh); }
+.turn > img { position: absolute; inset: 0; margin: auto; display: block; max-width: none; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .35)); }
+.turn > .v { width: 66.667%; height: 100%; }
+.turn > .h { width: 100%; height: 66.667%; }
+.turn > .v { clip-path: inset(-4% -8%); transition: clip-path .75s cubic-bezier(.2, .8, .2, 1) .42s, opacity .2s linear .36s; }
+.turn > .h { clip-path: inset(0 16.667%); opacity: 0; transition: clip-path .45s cubic-bezier(.7, 0, .6, 1), opacity .2s linear .36s; }
+.turn[data-wide] > .v { clip-path: inset(16.667% 0); opacity: 0; transition: clip-path .45s cubic-bezier(.7, 0, .6, 1), opacity .2s linear .36s; }
+.turn[data-wide] > .h { clip-path: inset(-8% -4%); opacity: 1; transition: clip-path .75s cubic-bezier(.2, .8, .2, 1) .42s, opacity .2s linear .36s; }
+.rug-in { animation: rug-in .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+@keyframes rug-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .turn > img { transition: none !important; } .rug-in { animation: none; } }
+/* Two pictures side by side close the gap between them, then the finished thumbnail pops over both. */
+.thumb { position: relative; overflow: hidden; aspect-ratio: 16 / 9; }
+.thumb > .a, .thumb > .b { position: absolute; top: 0; width: 49%; height: 100%; max-width: none; object-fit: cover; transition: width .45s cubic-bezier(.7, 0, .2, 1); }
+.thumb > .a { left: 0; }
+.thumb > .b { right: 0; object-position: 45% 50%; }
+.thumb > .c { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; visibility: hidden; opacity: 0; transform: scale(1.12); transition: transform .4s cubic-bezier(.2, 1.4, .4, 1), opacity .12s linear, visibility 0s .4s; }
+.thumb > .c > img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.thumb[data-made] > .a, .thumb[data-made] > .b { width: 50%; }
+.thumb[data-made] > .c { visibility: visible; opacity: 1; transform: none; transition: transform .4s cubic-bezier(.2, 1.4, .4, 1) .4s, opacity .12s linear .4s, visibility 0s .4s; }
+@media (prefers-reduced-motion: reduce) { .thumb > *, .thumb[data-made] > * { transition: none; } }

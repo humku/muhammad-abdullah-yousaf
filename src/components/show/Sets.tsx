@@ -57,11 +57,11 @@ export default function Sets({ open }: { open: (id: string, el?: HTMLElement, vi
           { transform: `translate(${f.W / 2 - x - f.size / 2}px, ${f.H / 2 - y - f.size / 2}px) scale(${big * 0.92})`, opacity: 0 },
           { transform: `translate(${f.W / 2 - x - f.size / 2}px, ${f.H / 2 - y - f.size / 2}px) scale(${big})`, opacity: 1, offset: 0.16, easing: "linear" },
           { transform: `translate(${f.W / 2 - x - f.size / 2}px, ${f.H / 2 - y - f.size / 2}px) scale(${big})`, opacity: 1, offset: 0.52, easing: "cubic-bezier(.7,0,.15,1)" },
-          { transform: "none", opacity: 1 }], { duration: 1750 });
+          { transform: "none", opacity: 1 }], { duration: 3600 });
         else el.animate([
           { transform: `translate(${f.x + f.size / 2 - x - size / 2}px, ${f.y + f.size / 2 - y - size / 2}px) rotate(${i % 2 ? 9 : -9}deg)`, opacity: 0 },
           { transform: `translate(${f.x + f.size / 2 - x - size / 2}px, ${f.y + f.size / 2 - y - size / 2}px) rotate(${i % 2 ? 9 : -9}deg)`, opacity: 1, offset: 0.01 },
-          { transform: "none", opacity: 1 }], { duration: 620, delay: 1620 + i * 85, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+          { transform: "none", opacity: 1 }], { duration: 850, delay: 3300 + i * 150, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
       });
     }
     return () => { ro.disconnect(); cells.forEach(({ el }) => el.getAnimations().forEach((a) => a.cancel())); };
@@ -74,7 +74,7 @@ export default function Sets({ open }: { open: (id: string, el?: HTMLElement, vi
   }, [on]);
   useEffect(() => {
     if (!seen || !play) return;
-    const soon = window.setTimeout(() => ready((on + 1) % all.length), 1800), t = window.setTimeout(() => go(on + 1), 2300 + n * 85 + 2700);
+    const soon = window.setTimeout(() => ready((on + 1) % all.length), 5200), t = window.setTimeout(() => go(on + 1), 4150 + n * 150 + 6500);
     return () => { clearTimeout(soon); clearTimeout(t); turn.current++; };
   }, [on, seen, play, n, go]);
 
