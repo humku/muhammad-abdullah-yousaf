@@ -369,7 +369,7 @@ export const jobs: Work[] = [
     { k: "girl-night", alt: "The girl working late at night", ratio: "1500/823", pos: "66% 50%" },
   ] },
   { id: "liquid", title: "A mascot for a whole book", line: "Built with Blender and AI for The Liquid Accordion, with a face for every feeling in the book.", wall: "#ffc845", ink: "#0b2b45", links: [["See the book on Amazon", "https://www.amazon.com/Liquid-Accordion-Somatic-Embodiment-Coaching/dp/1968127151"]], shots: [
-    { k: "la-joy", ratio: "1400/1400", alt: "Blue character jumping for joy", ...sun }, { k: "la-point", ratio: "1400/1400", alt: "Blue character pointing with both hands", ...sun }, { k: "la-anger", ratio: "1400/1400", alt: "Blue character with its head on fire", ...sun }, { k: "la-buzz", ratio: "1400/1400", alt: "Blue character shaking with a tuning fork", ...sun }, { k: "la-sad", ratio: "1400/1400", alt: "Blue character walking away sad", ...sun }, { k: "la-film", alt: "Play the book trailer", ratio: "16/9", bg: "#ffc845", video: "_oFeWefWoZY" },
+    { k: "la-joy", ratio: "1400/1400", alt: "Blue character jumping for joy", ...sun }, { k: "la-point", ratio: "1400/1400", alt: "Blue character pointing with both hands", ...sun }, { k: "la-anger", ratio: "1400/1400", alt: "Blue character with its head on fire", ...sun }, { k: "la-buzz", ratio: "1400/1400", alt: "Blue character shaking with a tuning fork", ...sun }, { k: "la-sad", ratio: "1400/1400", alt: "Blue character walking away sad", ...sun }, { k: "la-surprise", ratio: "1000/1000", alt: "Blue character throwing both arms up, its accordion wide open", ...sun }, { k: "la-stress", ratio: "1000/1000", alt: "Blue character holding its head and gritting its teeth", ...sun }, { k: "la-numb", ratio: "1000/1000", alt: "Blue character standing still with its accordion shut", ...sun }, { k: "la-film", alt: "Book trailer for The Liquid Accordion", ratio: "16/9", bg: "#046b80", ink: "#ffffff", video: "liquid-trailer" },
   ] },
   { id: "people", title: "Every feeling, acted out", line: "Invented people for the same book, each showing one emotion with face and body.", wall: "#8fcbea", ink: "#08263b", shots: [
     { k: "pp-cast", alt: "The full cast in white T-shirts", ratio: "16/9", pos: "50% 100%" }, { k: "pp-anger", ratio: "1400/1400", alt: "Man shouting in anger", ...white }, { k: "pp-worry", ratio: "1400/1400", alt: "Woman holding her hands together, worried", ...white }, { k: "pp-grief", ratio: "1400/1400", alt: "Man crying out in grief", ...white }, { k: "pp-wonder", ratio: "1400/1400", alt: "Woman with open hands, full of wonder", ...white }, { k: "pp-drive", ratio: "1400/1400", alt: "Woman with hands on hips, determined", ...white },
@@ -564,8 +564,8 @@ export const fans: Work[] = !showFans ? [] : [
 export const works: Work[] = [...products, ...fans, ...jobs];
 
 export const count = works.reduce((n, w) => n + w.shots.length, 0);
-/** Word for word from the client's review. */
-export const review = { text: "He is very creative and really listens and clarifies what I am saying so that he can create what I want.", who: "Croft Edwards, author of The Liquid Accordion", score: "5.0 on Upwork" };
+/** The client's review, with the name shown as Abdullah. */
+export const review = { text: "Abdullah has been phenomenal in helping me to bring the graphics alive in my book that I am writing. He is very creative and really listens and clarifies what I am saying so that he can create what I want. He is easily accessible and very competent in his skills. I highly recommend him and will use him again when a project requires his skill set. Great asset and great person.", who: "Croft Edwards, author of The Liquid Accordion", score: "5.0 on Upwork" };
 export const services = [
   ["Research and ideas", "What buyers are looking for, turned into design concepts you can approve."],
   ["Product designs", "Original artwork in batches, sized to the product and ready to print."],

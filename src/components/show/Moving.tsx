@@ -8,7 +8,9 @@ const w = works.find((x) => x.id === "motion")!;
 
 /** Six loops side by side. The one being looked at takes the room. */
 export default function Moving() {
-  const root = useRef<HTMLElement>(null), [on, setOn] = useState(2);
+  const root = useRef<HTMLElement>(null), [on, setOn] = useState(2), [near, setNear] = useState(false);
+  const come = useRef(() => setNear(true));
+  useWhileSeen(root, come.current, "60%");
   const play = useRef(() => {
     const all = Array.from(root.current!.querySelectorAll("video"));
     all.forEach((v) => { if (!v.getAttribute("src")) v.src = v.dataset.src!; if (!calm()) v.play().catch(() => {}); });
@@ -22,7 +24,7 @@ export default function Moving() {
         <div className="grid justify-items-start gap-4 md:max-w-[24em]"><p className="lead">{w.line}</p><Music track={w.track!} /></div>
       </div>
       <div className="strips flex min-h-[62svh] gap-[3px] max-md:grid max-md:grid-cols-2 max-md:gap-[3px]">
-        {w.shots.map((s, i) => <button key={s.k} type="button" data-on={on === i} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)} onClick={() => setOn(i)} aria-label={s.alt} className="relative min-w-0 cursor-pointer overflow-hidden border-0 bg-black p-0 max-md:aspect-[9/16]"><video data-src={`/t/motion/${s.clip}.mp4`} poster={src(s.k)} muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover" /></button>)}
+        {w.shots.map((s, i) => <button key={s.k} type="button" data-on={on === i} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)} onClick={() => setOn(i)} aria-label={s.alt} className="relative min-w-0 cursor-pointer overflow-hidden border-0 bg-black p-0 max-md:aspect-[9/16]"><video data-src={`/t/motion/${s.clip}.mp4`} poster={near ? src(s.k) : undefined} muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover" /></button>)}
       </div>
     </section>
   );

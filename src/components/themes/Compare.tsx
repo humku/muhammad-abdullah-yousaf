@@ -12,7 +12,7 @@ export default function Picture({ shot, className = "" }: { shot: Shot; classNam
   if (shot.spin) return <div className={box} style={{ background: shot.bg }}><Spin key={shot.spin} id={shot.spin} alt={shot.alt} /></div>;
   if (shot.video) return (
     <div className={`${box} grid place-items-center`} style={{ background: shot.bg }}>
-      <iframe className="aspect-video max-h-full w-full border-0" src={`https://www.youtube-nocookie.com/embed/${shot.video}?autoplay=1&rel=0`} title={shot.alt} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+      <video className="aspect-video max-h-full w-full object-contain" src={`/t/motion/${shot.video}.mp4`} poster={src(shot.k)} aria-label={shot.alt} controls autoPlay playsInline preload="metadata" />
     </div>
   );
   if (!shot.before) return <div className={box} style={{ background: shot.bg }}><Img key={shot.k} className={`${img} ${shot.fit ? "p-[4%]" : ""} motion-safe:animate-[show_.4s_ease-out]`} src={src(shot.k)} alt={shot.alt} /></div>;
