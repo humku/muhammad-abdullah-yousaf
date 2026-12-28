@@ -125,3 +125,11 @@ html:has(.open-view[open]) { overflow: hidden; }
 .thumb[data-made] > .a, .thumb[data-made] > .b { width: 50%; }
 .thumb[data-made] > .c { visibility: visible; opacity: 1; transform: none; transition: transform .4s cubic-bezier(.2, 1.4, .4, 1) .4s, opacity .12s linear .4s, visibility 0s .4s; }
 @media (prefers-reduced-motion: reduce) { .thumb > *, .thumb[data-made] > * { transition: none; } }
+/* A sketch cut into eight pleats that squeeze shut like bellows, uncovering the finished picture underneath. */
+.fold { container-type: inline-size; position: relative; overflow: hidden; width: min(100%, 74svh); aspect-ratio: 1; justify-self: center; background: #000; }
+@media (min-width: 1024px) { .fold { width: min(48vw, 78svh); } }
+.fold > img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.fold > span { position: absolute; inset-block: -1px; background-color: #000; background-repeat: no-repeat; left: calc(var(--i) * 12.5cqw - 1px); width: calc(12.5cqw + 2px); background-size: 100cqw 100cqw; background-position: calc(var(--i) * -12.5cqw + 1px) 1px; transform-origin: 0 50%; transition: transform .5s cubic-bezier(.3, 0, .2, 1) calc((7 - var(--i)) * 45ms); }
+.fold > span:nth-of-type(even) { transform-origin: 100% 50%; }
+.fold[data-done] > span { transform: scaleX(0); transition: transform .75s cubic-bezier(.6, 0, .2, 1) calc(var(--i) * 70ms); }
+@media (prefers-reduced-motion: reduce) { .fold > span, .fold[data-done] > span { transition: none; } }

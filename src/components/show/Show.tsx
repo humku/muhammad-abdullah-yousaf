@@ -14,6 +14,7 @@ import Mascot from "./Mascot";
 import Moving from "./Moving";
 import Sets from "./Sets";
 import Sizes from "./Sizes";
+import Sketch from "./Sketch";
 import Thumbs from "./Thumbs";
 import Tile from "./Tile";
 import Wall from "./Wall";
@@ -63,6 +64,7 @@ export default function Show() {
         <Sets open={open} />
         <Sizes />
         <Mascot open={open} />
+        <Sketch />
         <section id="range" data-bar="#ffffff #101114" className="bg-white px-[4vw] pb-[10vh] pt-[calc(60px+7vh)] text-[#101114]">
           <div className="mb-[7vh] flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
             <h2 className="big xl">{products.length} products, <br />{products.reduce((n, w) => n + w.shots.length, 0)} designs</h2>
