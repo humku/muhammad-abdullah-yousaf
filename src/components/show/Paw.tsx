@@ -1,4 +1,5 @@
 "use client";
+import Cat from "./Cat";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type Dropper = { open: () => Promise<{ sRGBHex: string }> };
@@ -10,7 +11,7 @@ async function dye(hex: string) {
   const want = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const light = want[0] * 0.3 + want[1] * 0.59 + want[2] * 0.11, lift = Math.max(0, 44 - light);
   const fur = want.map((v) => Math.min(255, v + lift));
-  const looks = await Promise.all(kinds.map(async (kind) => {
+  const looks = await Promise.all([...kinds, "cat" as const].map(async (kind) => {
     const im = new Image(); im.src = `/cursor/plain-${kind}.png`; await im.decode();
     const big = document.createElement("canvas"); big.width = im.width; big.height = im.height;
     const g = big.getContext("2d")!; g.drawImage(im, 0, 0);
@@ -37,17 +38,17 @@ async function dye(hex: string) {
 
 /** The visitor's cursor is a cat paw, and it can take the colour of their own desktop. A page cannot see a desktop by itself, so they click it once. */
 export default function Paw() {
-  const [colour, setColour] = useState<string | null>(null), [face, setFace] = useState("/cursor/beans-2x.png"), [show, setShow] = useState(false), [can, setCan] = useState(false);
+  const [colour, setColour] = useState<string | null>(null), [face, setFace] = useState("/cursor/cat.png"), [show, setShow] = useState(false), [can, setCan] = useState(false);
   const box = useRef<HTMLDivElement>(null), turn = useRef(0);
   const wear = useCallback(async (hex: string | null) => {
     const mine = ++turn.current, root = document.documentElement.style;
     setColour(hex);
     try { if (hex) localStorage.setItem(saved, hex); else localStorage.removeItem(saved); } catch {}
-    if (!hex) { kinds.forEach((k) => root.removeProperty(`--paw-${k}`)); setFace("/cursor/beans-2x.png"); return; }
+    if (!hex) { kinds.forEach((k) => root.removeProperty(`--paw-${k}`)); setFace("/cursor/cat.png"); return; }
     const looks = await dye(hex).catch(() => null);
     if (!looks || mine !== turn.current) return;
-    looks.forEach(([k, one, two]) => root.setProperty(`--paw-${k}`, `image-set(url(${one}) 1x, url(${two}) 2x)`));
-    setFace(looks[0][2]);
+    looks.slice(0, 3).forEach(([k, one, two]) => root.setProperty(`--paw-${k}`, `image-set(url(${one}) 1x, url(${two}) 2x)`));
+    setFace(looks[3][2]);
   }, []);
   useEffect(() => {
     setCan("EyeDropper" in window);
@@ -65,15 +66,15 @@ export default function Paw() {
   };
   return (
     <div ref={box} className="paw-box fixed bottom-2 right-1.5 z-40 text-[#101114]">
-      {show && <div id="paw-panel" className="absolute bottom-[54px] right-1 grid w-[290px] gap-3 bg-white p-5 shadow-[0_12px_40px_rgba(0,0,0,.28)]">
-        <p className="m-0 text-[20px] font-extrabold leading-tight">Match the paw to your desktop</p>
+      {show && <div id="paw-panel" className="absolute bottom-[74px] right-1 grid w-[290px] gap-3 bg-white p-5 shadow-[0_12px_40px_rgba(0,0,0,.28)]">
+        <p className="m-0 text-[20px] font-extrabold leading-tight">Match your paw and the cat to your desktop</p>
         {can ? <><p className="m-0 text-[16px] leading-snug">Make this window smaller so your wallpaper shows. Then press the button and click the wallpaper.</p>
           <button type="button" onClick={drop} className="act [--b:#101114] [--c:#ffffff]"><span>Pick from my desktop</span></button></>
           : <p className="m-0 text-[16px] leading-snug">Choose the colour closest to your wallpaper.</p>}
         <label className="flex min-h-[44px] items-center justify-between gap-3 text-[16px] font-semibold">Choose a colour<input type="color" value={colour ?? "#8a929c"} onChange={(e) => wear(e.target.value)} className="h-9 w-14 border-0 bg-transparent p-0" /></label>
-        {colour && <button type="button" onClick={() => wear(null)} className="text justify-self-start">Use the first paw again</button>}
+        {colour && <button type="button" onClick={() => wear(null)} className="text justify-self-start">Use the first colours again</button>}
       </div>}
-      <button type="button" aria-label="Match the paw to your desktop" title="Match the paw to your desktop" aria-expanded={show} aria-controls="paw-panel" onClick={() => setShow(!show)} className="grid h-11 w-11 place-items-center rounded-full border-0 bg-white p-0 shadow-[0_3px_14px_rgba(0,0,0,.3)]"><img src={face} alt="" loading="lazy" width={96} height={116} className="h-[34px] w-auto" /></button>
+      <button type="button" aria-label="Match the paw to your desktop" title="Match the paw to your desktop" aria-expanded={show} aria-controls="paw-panel" onClick={() => setShow(!show)} className="block border-0 bg-transparent p-0"><Cat fur={face} /></button>
     </div>
   );
 }
