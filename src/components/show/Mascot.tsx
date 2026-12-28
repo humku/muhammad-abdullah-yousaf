@@ -37,7 +37,7 @@ export default function Mascot({ open }: { open: (id: string) => void }) {
       <figure className="m-0 lg:order-1">
         <blockquote className="m-0 text-[clamp(21px,min(2.2vw,3.7svh),36px)] font-bold leading-[1.32] [text-wrap:pretty]">{review.text}</blockquote>
         <figcaption className="mt-[4vh] grid gap-1 text-lg font-semibold md:text-xl"><span className="flex items-center gap-3"><span aria-hidden="true" className="flex gap-0.5">{[0, 1, 2, 3, 4].map((i) => <svg key={i} viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z" /></svg>)}</span>{review.score}</span>{review.who}</figcaption>
-        <div className="mt-[3vh] flex flex-wrap items-center gap-x-7 gap-y-2"><button type="button" onClick={() => open("liquid")} className="act" style={{ ["--b" as string]: ink, ["--c" as string]: m.bg }}><span>See the mascot and trailer</span></button></div>
+        <div className="mt-[3vh] flex flex-wrap items-center gap-x-7 gap-y-2"><button type="button" onClick={() => open("liquid")} className="act" style={{ ["--b" as string]: ink, ["--c" as string]: m.bg }}><span>See every mascot picture</span></button></div>
       </figure>
       <div className="grid justify-items-center max-lg:-order-1 lg:order-2">
         <div key={m.id} className="mood-in"><div className="mood" data-mood={m.id}><Img src={web(m.k)} alt={m.alt} className="h-[38svh] w-auto max-w-none lg:h-[min(58svh,42vw)]" /></div></div>

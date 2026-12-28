@@ -17,6 +17,7 @@ import Sets from "./Sets";
 import Shell from "./Shell";
 import Sizes from "./Sizes";
 import Sketch from "./Sketch";
+import Trailer from "./Trailer";
 import Thumbs from "./Thumbs";
 import Tile from "./Tile";
 import Wall from "./Wall";
@@ -71,9 +72,10 @@ export const Characters = () => (
 export const BookPage = () => (
   <Shell>{(open) => <>
     <Cover say="I only sat on two of them." title="Books" line="Covers, mascots, story scenes, coloring pages and page layout, set up ready for print."
-      menu={[["Cover to cover", "#books", 3], ["The Liquid Accordion", "#liquid", 8], ["From sketch to finished", "#sketch", 3], ["The seven chakras", "#chakras", 8], ...pagesOfBooks.map((w) => [w.title, `#${w.id}`, w.shots.length] as [string, string, number])]} />
+      menu={[["Cover to cover", "#books", 3], ["The Liquid Accordion", "#liquid", 8], ["Book trailer", "#trailer", "0:58"], ["From sketch to finished", "#sketch", 3], ["The seven chakras", "#chakras", 8], ...pagesOfBooks.map((w) => [w.title, `#${w.id}`, w.shots.length] as [string, string, number])]} />
     <Books open={open} />
     <Mascot open={open} />
+    <Trailer />
     <Sketch />
     <section id="book-work" data-bar="#ffffff #101114" className={`bg-white text-[#101114] ${pad}`}>
       <div className={head}><h2 className="big lg">Inside the book</h2><p className="lead md:max-w-[20em]">Story scenes, coloring pages, one hero from first page to last, and the layout that holds it all.</p></div>
