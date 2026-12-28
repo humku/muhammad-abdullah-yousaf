@@ -34,6 +34,11 @@
 @keyframes surprise { 0%, 55%, 100% { transform: scale(1); } 12% { transform: scale(1.06, .9); } 26% { transform: scale(.95, 1.09); } 40% { transform: scale(1.02, .98); } }
 @keyframes stress { 0%, 100% { transform: rotate(-1.6deg) scale(1.03, .97); } 25% { transform: rotate(1.6deg); } 50% { transform: rotate(-1.6deg) scale(.98, 1.03); } 75% { transform: rotate(1.6deg); } }
 @keyframes numb { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.012, .985); } }
+@media (prefers-reduced-motion: no-preference) { .from-face { animation: from-face 1s cubic-bezier(.6, 0, .2, 1); } .under { animation: under .75s linear; } }
+/* The picture before stays only until the new one has opened over it. */
+.under { opacity: 0; }
+@keyframes under { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes from-face { from { clip-path: circle(0% at var(--at)); } to { clip-path: circle(130% at var(--at)); } }
 @keyframes mood-in { from { transform: scale(.72); } }
 @keyframes joy { 0%, 100% { transform: scale(1.05, .93) rotate(-2deg); } 50% { transform: translateY(-7%) scale(.97, 1.05) rotate(3deg); } }
 @keyframes hello { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }

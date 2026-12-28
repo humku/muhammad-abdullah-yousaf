@@ -1,6 +1,6 @@
 export type Shot = { k: string; alt: string; ratio?: string; pos?: string; before?: string; fit?: boolean; bg?: string; video?: string; spin?: string; ink?: string; clip?: string };
-/** face: the picture that stands for the category. whole: never crop it. pairs: always stack pictures two by two. set: every listing image made for one of the designs. about: what that set shows, when the usual line would be wrong. */
-export type Work = { id: string; name?: string; face?: number; whole?: boolean; title: string; line: string; wall: string; ink: string; track?: string; links?: [label: string, url: string][]; pairs?: boolean; set?: Shot[]; about?: string; shots: Shot[] };
+/** face: the picture that stands for the category. whole: never crop it. pairs: always stack pictures two by two. set: every listing image made for one of the designs. about: what that set shows, when the usual line would be wrong. cast: several characters under one offer. */
+export type Work = { id: string; name?: string; face?: number; whole?: boolean; title: string; line: string; wall: string; ink: string; track?: string; links?: [label: string, url: string][]; pairs?: boolean; set?: Shot[]; about?: string; cast?: { name: string; wall: string; ink: string; shots: Shot[] }[]; shots: Shot[] };
 
 const white = { fit: true, bg: "#fff" };
 const sun = { fit: true, bg: "#ffc845" };
@@ -359,15 +359,35 @@ export const products: Work[] = [
   ] },
 ];
 
-/** Client jobs and series, each with its own story. */
-export const jobs: Work[] = [
-  { id: "girl", title: "Consistent characters", line: "One girl, any scene. We set her look first, front and back, then keep the same face, hair and clothes in every picture.", wall: "#cfe3d4", ink: "#123527", pairs: true, shots: [
+/** The characters under the one offer for consistent characters and consulting. */
+const cast: NonNullable<Work["cast"]> = [
+  { name: "Lily", wall: "#f3a6b8", ink: "#3d0f22", shots: [
+    { k: "lily-base", pos: "50% 22%", alt: "Base character with lilies in her hair and green glasses", ratio: "1000/1500" },
+    { k: "lily-garden", pos: "50% 28%", alt: "The same character in a tulip garden", ratio: "1024/1024" },
+    { k: "lily-lobby", pos: "50% 32%", alt: "The same character in a hotel lobby", ratio: "752/759" },
+    { k: "lily-side", pos: "52% 38%", alt: "The same character from the side at a reception desk", ratio: "1024/1024" },
+    { k: "lily-park", pos: "50% 48%", alt: "The same character holding flowers in a park", ratio: "820/820" },
+    { k: "lily-hotel", pos: "38% 32%", alt: "The same character in profile in a hotel", ratio: "1064/1074" },
+  ] },
+  { name: "Student", wall: "#cfe3d4", ink: "#123527", shots: [
     { k: "girl-base", alt: "Base character, front and back", ratio: "1500/1043", pos: "18% 50%" },
-    { k: "girl-street", alt: "The girl running down a sunny street", ratio: "1500/750" },
+    { k: "girl-street", pos: "50% 16%", alt: "The girl running down a sunny street", ratio: "1500/750" },
     { k: "girl-desk", alt: "The girl worried over her homework", ratio: "1500/823", pos: "52% 50%" },
     { k: "girl-lamp", alt: "The girl at her desk under a warm lamp", ratio: "1500/823", pos: "44% 50%" },
     { k: "girl-night", alt: "The girl working late at night", ratio: "1500/823", pos: "66% 50%" },
   ] },
+  { name: "Monkey", wall: "#f4b71e", ink: "#23140a", shots: [
+    { k: "monkey-money", alt: "Monkey in a suit drinking coffee on a pile of cash", ratio: "1374/1500", fit: true, bg: "#f4b71e" },
+    { k: "monkey-laptop", alt: "Monkey in an orange beanie thinking at a laptop", ratio: "1500/1371", fit: true, bg: "#f4b71e" },
+    { k: "monkey-chair", alt: "Monkey with a coffee in an office chair", ratio: "1277/1500", fit: true, bg: "#f4b71e" },
+    { k: "monkey-hammock", alt: "Monkey reading in a hammock between palms", ratio: "1500/964", fit: true, bg: "#f4b71e" },
+    { k: "monkey-pool", alt: "Three monkeys in a pool with a beach ball", ratio: "1500/1193", fit: true, bg: "#f4b71e" },
+  ] },
+];
+
+/** Client jobs and series, each with its own story. */
+export const jobs: Work[] = [
+  { id: "girl", title: "Consistent characters and consulting", line: "We design your character and keep its look the same in every picture. Or bring your own, and we show you how to do it in Midjourney, with a step-by-step guide to keep.", wall: "#f3a6b8", ink: "#3d0f22", cast, shots: cast.flatMap((c) => c.shots) },
   { id: "liquid", title: "A mascot for a whole book", line: "Built with Blender and AI for The Liquid Accordion, with a face for every feeling in the book.", wall: "#ffc845", ink: "#0b2b45", links: [["See the book on Amazon", "https://www.amazon.com/Liquid-Accordion-Somatic-Embodiment-Coaching/dp/1968127151"]], shots: [
     { k: "la-joy", ratio: "1400/1400", alt: "Blue character jumping for joy", ...sun }, { k: "la-point", ratio: "1400/1400", alt: "Blue character pointing with both hands", ...sun }, { k: "la-anger", ratio: "1400/1400", alt: "Blue character with its head on fire", ...sun }, { k: "la-buzz", ratio: "1400/1400", alt: "Blue character shaking with a tuning fork", ...sun }, { k: "la-sad", ratio: "1400/1400", alt: "Blue character walking away sad", ...sun }, { k: "la-surprise", ratio: "1000/1000", alt: "Blue character throwing both arms up, its accordion wide open", ...sun }, { k: "la-stress", ratio: "1000/1000", alt: "Blue character holding its head and gritting its teeth", ...sun }, { k: "la-numb", ratio: "1000/1000", alt: "Blue character standing still with its accordion shut", ...sun }, { k: "la-film", alt: "Book trailer for The Liquid Accordion", ratio: "16/9", bg: "#046b80", ink: "#ffffff", video: "liquid-trailer" },
   ] },
@@ -408,14 +428,6 @@ export const jobs: Work[] = [
   { id: "arlo", title: "One boy, one whole book", line: "Characters, scenes and cover for Arlo the Adventurer by Andrew McCombe.", wall: "#5b2c17", ink: "#fff0dc", shots: [
     { k: "arlo-summit", alt: "Arlo above the clouds at sunset", ratio: "19/10", pos: "28% 50%" }, { k: "arlo-fire", alt: "Arlo and friends around a campfire", ratio: "19/10" }, { k: "arlo-reach", alt: "Arlo reaching out a hand", ratio: "19/10" }, { k: "arlo-stars", alt: "Two boys under the stars", ratio: "19/10" }, { k: "arlo-arms", alt: "Arlo with arms wide open", ratio: "19/10" },
   ] },
-  { id: "consult", title: "Midjourney consulting", line: "Bring your base character. We show you how to keep it the same in every new picture, with a step-by-step guide to keep.", wall: "#f3a6b8", ink: "#3d0f22", shots: [
-    { k: "lily-base", alt: "Base character with lilies in her hair and green glasses", ratio: "1000/1500" },
-    { k: "lily-garden", alt: "The same character in a tulip garden", ratio: "1024/1024" },
-    { k: "lily-lobby", alt: "The same character in a hotel lobby", ratio: "752/759" },
-    { k: "lily-side", alt: "The same character from the side at a reception desk", ratio: "1024/1024" },
-    { k: "lily-park", alt: "The same character holding flowers in a park", ratio: "820/820" },
-    { k: "lily-hotel", alt: "The same character in profile in a hotel", ratio: "1064/1074" },
-  ] },
   { id: "formatting", title: "Books, formatted cover to cover", line: "Cover, chapter openers, page layout and running footers, set up as clean pages ready for print.", wall: "#1f1a17", ink: "#f6e7d2", shots: [
     { k: "book-scroll", alt: "Cover of The Lost Scroll of Integrity by Andrew McCombe", ratio: "1000/1500" },
     { k: "book-spread", alt: "Open pages with a black and white chapter opener and formatted text", ratio: "1900/1425" },
@@ -430,13 +442,6 @@ export const jobs: Work[] = [
     { k: "color-crab", alt: "Crab coloring page", ratio: "1159/1500" },
     { k: "color-sheep", alt: "Sheep coloring page", ratio: "1159/1500" },
     { k: "color-mirror", alt: "Self-care coloring page of a woman at a mirror", ratio: "1000/1500" },
-  ] },
-  { id: "monkey", title: "One monkey, a whole brand", line: "A mascot with one attitude, cut out and ready for any page, post or slide.", wall: "#f4b71e", ink: "#23140a", shots: [
-    { k: "monkey-money", alt: "Monkey in a suit drinking coffee on a pile of cash", ratio: "1374/1500", fit: true, bg: "#f4b71e" },
-    { k: "monkey-laptop", alt: "Monkey in an orange beanie thinking at a laptop", ratio: "1500/1371", fit: true, bg: "#f4b71e" },
-    { k: "monkey-chair", alt: "Monkey with a coffee in an office chair", ratio: "1277/1500", fit: true, bg: "#f4b71e" },
-    { k: "monkey-hammock", alt: "Monkey reading in a hammock between palms", ratio: "1500/964", fit: true, bg: "#f4b71e" },
-    { k: "monkey-pool", alt: "Three monkeys in a pool with a beach ball", ratio: "1500/1193", fit: true, bg: "#f4b71e" },
   ] },
   { id: "cat", title: "One cat, big personality", line: "The same stare, stripes and gold chains, wherever he goes.", wall: "#6b0f28", ink: "#ffeeda", shots: [
     { k: "cat-poker", ratio: "2048/2048", alt: "Cat in gold chains at a poker table", pos: "50% 40%" }, { k: "cat-golf", ratio: "1100/1100", alt: "The cat playing golf" }, { k: "cat-dinner", ratio: "1100/1100", alt: "The cat at dinner" }, { k: "cat-drive", ratio: "1024/1024", alt: "The cat driving" }, { k: "cat-party", ratio: "1100/1100", alt: "The cat at a party" },
@@ -570,9 +575,9 @@ export const services = [
   ["Research and ideas", "What buyers are looking for, turned into design concepts you can approve."],
   ["Product designs", "Original artwork in batches, sized to the product and ready to print."],
   ["Listing images", "The full image set for each product, in one style across your catalog."],
-  ["Consistent characters", "The same face, hair and clothes in every scene, for books, brands and games. Covers and coloring pages too."],
+  ["Consistent characters and consulting", "One character, the same in every picture. We make it for you, or show you how in Midjourney with a guide to keep."],
+  ["Book art", "Covers, story scenes and coloring pages, drawn in one style from first page to last."],
   ["Book formatting", "Page layout, chapter openers, covers and files set up for print and ebook."],
-  ["Midjourney consulting", "Keep your own character the same in every picture, with a guide you can follow."],
 ] as const;
 export const src = (id: string) => `/t/${id}.webp`;
 export const pitch = { title: "We design what Amazon brands sell next", line: "From market research to finished artwork and every image on the listing." };
@@ -620,11 +625,9 @@ export const made: Record<string, { cta: string; print: string[] }> = {
   published: { cta: "Start your book", print: [] },
   rabia: { cta: "Get website photos", print: [] },
   kids: { cta: "Start your book", print: [] },
-  girl: { cta: "Create your character", print: [] },
-  consult: { cta: "Book a consultation", print: [] },
+  girl: { cta: "Start with your character", print: [] },
   formatting: { cta: "Format your book", print: [] },
   coloring: { cta: "Get coloring pages", print: [] },
-  monkey: { cta: "Get a mascot", print: [] },
   asign: { cta: "Get anime signs", print: [] },
   hsign: { cta: "Get hero signs", print: [] },
   hrug: { cta: "Get hero rugs", print: [] },

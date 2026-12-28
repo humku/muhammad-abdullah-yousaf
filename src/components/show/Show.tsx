@@ -16,10 +16,12 @@ import Tile from "./Tile";
 import Viewer from "./Viewer";
 
 const pick = (...ids: string[]) => ids.map((id) => works.find((w) => w.id === id)!);
-const people = pick("kids", "monkey", "consult", "cat", "arlo", "cast");
+const people = pick("kids", "cat", "arlo", "cast");
 const jobs = pick("people", "pizza", "stories", "coloring", "formatting");
 /** Sections of the page. Any other address after the # opens that piece of work. */
 const places = new Set(["girl", "jackets", "motion"]);
+/** Work that joined another section keeps its old links. */
+const moved = new Set(["monkey", "consult"]);
 
 /** Pictures keep their own shape, so they are laid out in columns rather than rows. */
 const wall = "columns-2 gap-3 [&>*]:mb-7 md:columns-3 md:gap-5 md:[&>*]:mb-9 xl:columns-4";
@@ -28,6 +30,7 @@ export default function Show() {
   const [shown, setShown] = useState<{ id: string; from?: DOMRect } | null>(null);
   const pushed = useRef(false);
   const read = useCallback(() => {
+    if (moved.has(location.hash.slice(1))) { history.replaceState(null, "", "#girl"); document.getElementById("girl")?.scrollIntoView({ behavior: "instant" }); }
     const id = location.hash.slice(1), work = works.find((w) => w.id === id);
     setShown((now) => (work && !places.has(id) && id !== "liquid" ? (now?.id === id ? now : { id }) : now && id === `see-${now.id}` ? now : works.some((w) => `see-${w.id}` === id) ? { id: id.slice(4) } : null));
   }, []);
@@ -62,7 +65,7 @@ export default function Show() {
         <Girl open={open} />
         <section id="people-range" data-group="girl" data-bar="#ffd84d #1c2a6b" className="bg-[#ffd84d] px-[4vw] pb-[10vh] pt-[calc(60px+7vh)] text-[#1c2a6b]">
           <div className="mb-[6vh] flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10"><h2 className="big lg">Heroes for books, <br />brands and games</h2><a href="#brief" className="act self-start [--b:#1c2a6b] [--c:#ffd84d] md:self-end"><span>Create your character</span></a></div>
-          <div className="grid items-end gap-x-3 gap-y-9 sm:grid-cols-2 md:gap-x-5 lg:grid-cols-6">{people.map((w, i) => <Tile key={w.id} work={w} open={open} note={w.line} className={["lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-4", "lg:col-span-2"][[0, 1, 2, 3, 4, 5][i]] ?? ""} />)}</div>
+          <div className="grid items-end gap-x-3 gap-y-9 sm:grid-cols-2 md:gap-x-5 lg:grid-cols-6">{people.map((w, i) => <Tile key={w.id} work={w} open={open} note={w.line} className={["lg:col-span-4", "lg:col-span-2", "lg:col-span-4", "lg:col-span-2"][i]} />)}</div>
         </section>
         <Books open={open} />
         <Moving />

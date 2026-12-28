@@ -1,51 +1,70 @@
 "use client";
-import { useCallback, useRef, useState } from "react";
-import Img from "../themes/Img";
+import { useEffect, useRef, useState } from "react";
+import { ratioOf } from "../themes/Views";
 import { src, works } from "../themes/work";
-import { calm, clamp, useProgress } from "./motion";
+import { calm, useWhileSeen } from "./motion";
 
-const [base, ...scenes] = works.find((w) => w.id === "girl")!.shots;
-/** Where her face is in each picture. The next scene opens from there, so the eye never leaves her. */
-const face = ["50% 22%", "51% 33%", "46% 33%", "57% 40%"];
-const where = ["Running to school", "Stuck on homework", "By lamplight", "Up too late"];
+const work = works.find((w) => w.id === "girl")!, cast = work.cast!;
 
-/** She stays. The world changes around her. */
+/** One offer: we make a character and keep it the same, or show you how. Each scene opens from the face, because the face is what never changes. */
 export default function Girl({ open }: { open: (id: string) => void }) {
-  const root = useRef<HTMLElement>(null), layers = useRef<HTMLDivElement>(null);
-  const [on, setOn] = useState(0);
-  const draw = useCallback((p: number) => {
-    const t = calm() ? 0 : p * (scenes.length - 0.45);
-    Array.from(layers.current!.children).forEach((l, i) => {
-      if (!i) return;
-      const k = clamp((t - i + 0.62) / 0.62), e = k * k * (3 - 2 * k);
-      (l as HTMLElement).style.clipPath = `circle(${e * 125}% at ${face[i]})`;
-    });
-    if (!calm()) setOn(Math.min(scenes.length - 1, Math.floor(t + 0.3)));
-  }, []);
-  useProgress(root, "pin", draw);
-  const go = (i: number) => {
-    setOn(i);
-    if (calm()) Array.from(layers.current!.children).forEach((l, n) => { if (n) (l as HTMLElement).style.clipPath = `circle(${n <= i ? 125 : 0}% at 50% 50%)`; });
-    else { const r = root.current!; scrollTo({ top: r.offsetTop + (r.offsetHeight - innerHeight) * Math.min(1, (i + 0.08) / (scenes.length - 0.45)), behavior: "smooth" }); }
-  };
+  const root = useRef<HTMLElement>(null), busy = useRef(0), held = useRef(false);
+  const [now, setNow] = useState({ who: 0, i: 0, was: -1 }), [near, setNear] = useState(false);
+  const at = useRef(now);
+  // The next picture is ready before it opens, so a slow connection never shows an empty frame.
+  const go = useRef(async (who: number, i: number) => {
+    const turn = ++busy.current, im = new Image();
+    im.src = src(cast[who].shots[i].k);
+    await im.decode().catch(() => {});
+    if (turn !== busy.current) return;
+    const old = at.current;
+    if (old.who === who && old.i === i) return;
+    setNow((at.current = { who, i, was: old.who === who ? old.i : -1 }));
+  });
+  const come = useRef(() => setNear(true));
+  useWhileSeen(root, come.current, "50%");
+  const play = useRef(() => {
+    if (calm()) return;
+    const t = window.setInterval(() => {
+      if (held.current) return;
+      const { who, i } = at.current, last = i === cast[who].shots.length - 1;
+      go.current(last ? (who + 1) % cast.length : who, last ? 0 : i + 1);
+    }, 1900);
+    return () => clearInterval(t);
+  });
+  useWhileSeen(root, play.current);
+  useEffect(() => { dispatchEvent(new Event("bar")); }, [now.who]);
+  const pick = (who: number, i: number) => { held.current = true; go.current(who, i); };
+
+  const c = cast[now.who], s = c.shots[now.i], was = c.shots[now.was], cut = !!s.fit;
+  const frame = "absolute inset-0 m-auto max-h-full max-w-full";
+  const tab = (on: boolean) => `min-h-[44px] cursor-pointer border-0 bg-transparent p-0 text-[19px] font-bold text-current decoration-[3px] underline-offset-[7px] hover:underline md:text-[22px] ${on ? "underline" : ""}`;
   return (
-    <section ref={root} id="girl" data-bar="#0f2a20 #dff3e4" className="h-[420vh] bg-[#0f2a20] text-[#dff3e4] motion-reduce:h-auto">
-      <div className="sticky top-0 grid h-[100svh] min-h-[600px] grid-rows-[auto_minmax(0,1fr)] gap-[2.5vh] pt-[calc(60px+2vh)]">
-        <div className="flex flex-col gap-3 px-[4vw] md:flex-row md:items-end md:justify-between md:gap-10">
-          <h2 className="big lg">Same girl,<br className="md:hidden" /> every scene</h2>
-          <p className="lead md:max-w-[24em]">We set her look first, front and back, then keep the same face, hair and clothes in every picture.</p>
-        </div>
-        <div className="relative min-h-0 overflow-hidden">
-          <div ref={layers} className="absolute inset-0">{scenes.map((s, i) => <Img key={s.k} src={src(s.k)} alt={s.alt} className="absolute inset-0 h-full w-full max-w-none object-cover" style={{ objectPosition: face[i], clipPath: i ? "circle(0% at 50% 50%)" : undefined }} />)}</div>
-          <div className="absolute bottom-0 left-0 flex items-end max-md:right-0 max-md:justify-between">
-            <figure className="m-0 bg-[#0f2a20] pr-3 pt-3 md:pr-4 md:pt-4"><Img src={src(base.k)} alt={base.alt} className="block w-[38vw] md:w-[23vw]" style={{ maxWidth: 380 }} /></figure>
-            <div role="group" aria-label="Scenes" className="grid justify-items-start bg-[#0f2a20] py-2 pl-4 pr-5 md:py-4 md:pl-3 md:pr-7">
-              {where.map((x, i) => <button key={x} type="button" aria-pressed={on === i} onClick={() => go(i)} className={`min-h-[34px] cursor-pointer border-0 bg-transparent p-0 text-left text-[16px] font-bold text-current decoration-2 underline-offset-4 hover:underline md:min-h-[40px] md:text-[20px] ${on === i ? "underline" : ""}`}>{x}</button>)}
-              <button type="button" onClick={() => open("girl")} className="act mt-2 !min-h-[44px] !px-4 !text-[16px] [--b:#dff3e4] [--c:#0f2a20]"><span>See them whole</span></button>
-            </div>
-          </div>
-        </div>
+    <section ref={root} id="girl" data-bar={`${c.wall} ${c.ink}`} className="grid min-h-[100svh] content-center gap-x-[4vw] gap-y-6 overflow-hidden px-[4vw] pb-[6vh] pt-[calc(60px+4vh)] transition-colors duration-500 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:items-center" style={{ background: c.wall, color: c.ink, ["--b" as string]: c.ink, ["--c" as string]: c.wall }}>
+      <div className="grid gap-[3vh]">
+        <h2 className="big text-[clamp(42px,min(5vw,9svh),96px)] !leading-[.94]">Consistent characters and consulting</h2>
+        <div className="grid gap-4 max-lg:hidden"><Offer /></div>
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-2 max-lg:hidden"><Actions open={open} /></div>
       </div>
+      <div className="grid gap-4">
+        <div role="group" aria-label="Characters" className="flex gap-7">{cast.map((x, n) => <button key={x.name} type="button" aria-pressed={n === now.who} onClick={() => pick(n, 0)} className={tab(n === now.who)}>{x.name}</button>)}</div>
+        <div className="relative h-[92vw] max-h-[60svh] lg:h-[64svh] lg:max-h-none">
+          {near && was && !cut && <img key={`${was.k}-under`} src={src(was.k)} alt="" className={`${frame} under`} style={{ aspectRatio: String(ratioOf(was)) }} />}
+          {near && <img key={s.k} src={src(s.k)} alt={s.alt} className={`${frame} ${cut ? "mood-in" : "from-face"}`} style={{ aspectRatio: String(ratioOf(s)), ["--at" as string]: s.pos ?? "50% 30%" }} />}
+        </div>
+        <div role="group" aria-label={`${c.name}, pictures`} className="flex gap-2">{c.shots.map((x, n) => <button key={x.k} type="button" aria-label={x.alt} aria-pressed={n === now.i} onClick={() => pick(now.who, n)} className="h-[52px] w-[52px] cursor-pointer overflow-hidden border-[3px] border-solid bg-transparent p-0 md:h-[60px] md:w-[60px]" style={{ borderColor: n === now.i ? "currentColor" : "transparent" }}><img src={`/t/s/${x.k}.webp`} alt="" loading="lazy" className={`h-full w-full max-w-none ${x.fit ? "object-contain" : "object-cover"}`} style={{ objectPosition: x.pos }} /></button>)}</div>
+      </div>
+      <div className="grid gap-5 lg:hidden"><Offer /><div className="flex flex-wrap items-center gap-x-7 gap-y-2"><Actions open={open} /></div></div>
     </section>
   );
 }
+
+const Offer = () => (
+  <>
+    <p className="lead max-w-[27em]"><strong>We make it.</strong> We design your character and keep its look the same in every picture.</p>
+    <p className="lead max-w-[27em]"><strong>Or we teach you.</strong> Bring your own, and we show you how to do it in Midjourney, with a step-by-step guide to keep.</p>
+  </>
+);
+const Actions = ({ open }: { open: (id: string) => void }) => (
+  <><a href="#brief" className="act"><span>Start with your character</span></a><button type="button" onClick={() => open("girl")} className="text">See all pictures</button></>
+);
