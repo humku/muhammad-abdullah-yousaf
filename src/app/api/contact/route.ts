@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
     const resend = new Resend(process.env.RESEND_API_KEY);
     // Resend reports failures in `error` instead of throwing.
     const { error } = await resend.emails.send({
-      from: "Yousaf Studio <onboarding@resend.dev>",
+      from: "Abdullah Graphics <onboarding@resend.dev>",
       to: "m.abdullah@mayaiservices.com",
       replyTo: email,
       subject: `New brief from ${name}`,

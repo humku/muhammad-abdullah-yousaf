@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Img from "../themes/Img";
-import { review, src } from "../themes/work";
+import { review, web } from "../themes/work";
 import { calm, useWhileSeen } from "./motion";
 
 const moods = [
@@ -39,10 +39,10 @@ export default function Mascot({ open }: { open: (id: string) => void }) {
         <div className="mt-[3vh] flex flex-wrap items-center gap-x-7 gap-y-2"><button type="button" onClick={() => open("liquid")} className="act" style={{ ["--b" as string]: ink, ["--c" as string]: m.bg }}><span>See the mascot and trailer</span></button></div>
       </figure>
       <div className="grid justify-items-center max-lg:-order-1 lg:order-2">
-        <div key={m.id} className="mood-in"><div className="mood" data-mood={m.id}><Img src={src(m.k)} alt={m.alt} className="h-[38svh] w-auto max-w-none lg:h-[min(68svh,46vw)]" /></div></div>
+        <div key={m.id} className="mood-in"><div className="mood" data-mood={m.id}><Img src={web(m.k)} alt={m.alt} className="h-[38svh] w-auto max-w-none lg:h-[min(68svh,46vw)]" /></div></div>
         <div role="group" aria-label="Feelings" className="grid grid-cols-4 justify-items-center gap-x-5 min-[1400px]:flex">{moods.map((x, i) => <button key={x.id} type="button" aria-pressed={i === on} onClick={() => show(i)} className={`min-h-[44px] cursor-pointer border-0 bg-transparent p-0 text-lg font-bold text-current decoration-[3px] underline-offset-[7px] hover:underline ${i === on ? "underline" : ""}`}>{x.label}</button>)}</div>
       </div>
-      {near && moods.map((x) => <link key={x.k} rel="prefetch" as="image" href={src(x.k)} />)}
+      {near && moods.map((x) => <link key={x.k} rel="prefetch" as="image" href={web(x.k)} />)}
     </section>
   );
 }

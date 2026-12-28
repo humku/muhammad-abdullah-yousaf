@@ -580,6 +580,8 @@ export const services = [
   ["Book formatting", "Page layout, chapter openers, covers and files set up for print and ebook."],
 ] as const;
 export const src = (id: string) => `/t/${id}.webp`;
+/** A lighter copy, up to 1000 pixels, for the page itself. The full size is kept for looking at one picture closely. */
+export const web = (id: string) => `/t/w/${id}.webp`;
 export const pitch = { title: "We design what Amazon brands sell next", line: "From market research to finished artwork and every image on the listing." };
 
 /** How each kind of work is prepared for print, and what its button says. */

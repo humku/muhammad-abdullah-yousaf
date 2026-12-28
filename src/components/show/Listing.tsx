@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef } from "react";
 import Img from "../themes/Img";
-import { products, src } from "../themes/work";
+import { products, web } from "../themes/work";
 import { calm, clamp, step, useProgress } from "./motion";
 
 const all = products.find((p) => p.id === "blankets")!.set!;
@@ -61,7 +61,7 @@ export default function Listing() {
         <div ref={wall} className="absolute inset-x-[4vw] bottom-[3vh] top-[calc(60px+30svh)] grid content-center justify-center gap-2 [--c:3] [grid-template-columns:repeat(var(--c),min(calc((92vw-16px)/3),calc((66svh-60px)/4-8px)))] md:gap-3 md:[--c:5] md:[grid-template-columns:repeat(var(--c),min(calc((92vw-48px)/5),calc((67svh-60px)/2-12px)))]">
           {set.map((s) => <div key={s.k} className="relative aspect-square bg-white opacity-0"><Img src={`/t/m/${s.k}.webp`} alt={s.alt} className="absolute inset-0 h-full w-full object-contain" /></div>)}
         </div>
-        <div ref={art} className="absolute left-1/2 top-1/2 z-30 h-[1127px] w-[900px] max-w-none [transform:translate(-50%,-50%)_scale(1.7)]"><img src={src("art-octopus")} alt="Vintage octopus artwork" loading="lazy" className="h-full w-full max-w-none" /></div>
+        <div ref={art} className="absolute left-1/2 top-1/2 z-30 h-[1127px] w-[900px] max-w-none [transform:translate(-50%,-50%)_scale(1.7)]"><img src={web("art-octopus")} alt="Vintage octopus artwork" loading="lazy" className="h-full w-full max-w-none" /></div>
         <div ref={one} className="pointer-events-none absolute bottom-[5vh] left-[4vw] z-40"><p className="big lg w-fit bg-[#16243a] px-[.18em] pb-[.12em] pt-[.08em]">One artwork</p></div>
       </div>
     </section>

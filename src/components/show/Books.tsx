@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Img from "../themes/Img";
-import { src } from "../themes/work";
+import { web } from "../themes/work";
 import { useWhileSeen } from "./motion";
 
 const books = [
@@ -32,10 +32,10 @@ export default function Books({ open: view }: { open: (id: string) => void }) {
       </div>
       <button type="button" onClick={() => setOpen(!open)} aria-label={`${b.name}, ${open ? "close" : "open"} the book`} className="book mx-auto block w-[min(92vw,calc(56svh*var(--r)))] cursor-pointer border-0 bg-transparent p-0" data-open={open} style={{ ["--r" as string]: b.ratio }}>
         <span className="body relative block" style={{ aspectRatio: String(b.ratio), transform: open ? undefined : "translateX(-25%)" }}>
-          <span className="absolute inset-y-0 right-0 block w-1/2 overflow-hidden bg-white shadow-[0_30px_60px_-20px_rgb(0_0_0/.45)]"><Img src={src(b.inside)} alt={`Inside ${b.name}`} className="absolute right-0 top-0 h-full w-[200%] max-w-none" /></span>
+          <span className="absolute inset-y-0 right-0 block w-1/2 overflow-hidden bg-white shadow-[0_30px_60px_-20px_rgb(0_0_0/.45)]"><Img src={web(b.inside)} alt={`Inside ${b.name}`} className="absolute right-0 top-0 h-full w-[200%] max-w-none" /></span>
           <span className="leaf absolute inset-y-0 left-1/2 block w-1/2">
-            <span className="block overflow-hidden bg-black"><Img src={src(b.k)} alt={`Cover of ${b.name}`} className="h-full w-full max-w-none object-cover" /></span>
-            <span className="block overflow-hidden bg-white"><Img src={src(b.inside)} alt="" className="absolute left-0 top-0 h-full w-[200%] max-w-none" /></span>
+            <span className="block overflow-hidden bg-black"><Img src={web(b.k)} alt={`Cover of ${b.name}`} className="h-full w-full max-w-none object-cover" /></span>
+            <span className="block overflow-hidden bg-white"><Img src={web(b.inside)} alt="" className="absolute left-0 top-0 h-full w-[200%] max-w-none" /></span>
           </span>
         </span>
       </button>

@@ -10,7 +10,7 @@ export default function Brief() {
   const work = products.find((p) => p.name === batch.product);
   const pile = useMemo(() => Array.from({ length: Math.min(batch.counted ? batch.designs : 0, 96) }, (_, i) => i), [batch.counted, batch.designs]);
   const total = batch.designs * batch.images;
-  const face = work ? work.shots.map((s) => (s.spin ? `/t/spin/${s.spin}-f.webp` : `/t/s/${s.k}.webp`)) : null;
+  const face = work ? work.shots.map((s) => (s.spin ? `/t/s/pad-${s.spin}.webp` : `/t/s/${s.k}.webp`)) : null;
   return (
     <section id="brief" data-bar="#ff8a65 #1c1310" className="grid gap-[6vh] bg-[#ff8a65] px-[4vw] pb-[10vh] pt-[calc(60px+6vh)] text-[#1c1310] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-[6vw]">
       <div className="grid content-start gap-6">

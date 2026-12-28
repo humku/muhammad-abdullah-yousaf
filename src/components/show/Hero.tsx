@@ -64,14 +64,14 @@ export default function Hero() {
         onPointerDown={(e) => { const v = s.current; v.drag = true; v.x = e.clientX; e.currentTarget.setPointerCapture(e.pointerId); }}
         onPointerMove={(e) => { const v = s.current; if (!v.drag) return; v.angle += (e.clientX - v.x) * 0.5; v.x = e.clientX; }}
         onPointerUp={() => { s.current.drag = false; }} onPointerCancel={() => { s.current.drag = false; }}>
-        {!ready && <img src={`/t/spin/${skins[at].spin}-f.webp`} alt="" draggable={false} className="absolute inset-0 h-full w-full max-w-none object-contain p-[6%]" />}
+        {!ready && <img src={`/t/w/spin-${skins[at].spin}.webp`} alt="" {...{ fetchPriority: "high" }} draggable={false} className="absolute inset-0 h-full w-full max-w-none object-contain p-[6%]" />}
       </div>
       <div className="px-[4vw] pb-[4vh] lg:mt-auto">
         <h1 className="big xl pointer-events-none">{pitch.title}</h1>
         <div className="mt-[3vh] flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3"><a href="#brief" className="act" style={{ ["--b" as string]: ink, ["--c" as string]: bg }}><span>Start a project</span></a><p className="lead max-w-[21em] max-xl:hidden">{pitch.line}</p></div>
           <div role="group" aria-label="Choose a design" className="flex max-sm:w-full max-sm:justify-between lg:relative lg:z-20">
-            {skins.map((k, i) => <button key={k.k} type="button" onClick={() => pick(i)} aria-label={name(i)} aria-pressed={i === at} title={name(i)} className="grid h-11 w-[28px] min-w-0 cursor-pointer place-items-center border-0 bg-transparent p-0 text-current md:w-[44px]"><img src={`/t/s/spin-${k.spin}.webp`} alt="" loading="lazy" className="w-[38px] max-w-none transition-transform duration-300 ease-out max-sm:w-[27px] md:w-[42px]" style={{ transform: i === at ? "translateY(-9px) scale(1.25)" : undefined }} /></button>)}
+            {skins.map((k, i) => <button key={k.k} type="button" onClick={() => pick(i)} aria-label={name(i)} aria-pressed={i === at} title={name(i)} className="grid h-11 w-[28px] min-w-0 cursor-pointer place-items-center border-0 bg-transparent p-0 text-current md:w-[44px]"><img src={`/t/s/pad-${k.spin}.webp`} alt="" loading="lazy" className="w-[38px] max-w-none transition-transform duration-300 ease-out max-sm:w-[27px] md:w-[42px]" style={{ transform: i === at ? "translateY(-9px) scale(1.25)" : undefined }} /></button>)}
           </div>
         </div>
       </div>

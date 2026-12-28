@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Picture from "../themes/Compare";
 import { Clip, Music } from "../themes/Motion";
 import { ratioOf } from "../themes/Views";
-import { made, prints, src, type Shot, type Work } from "../themes/work";
+import { made, prints, web, type Shot, type Work } from "../themes/work";
 import { calm } from "./motion";
 
 type View = "all" | "set" | "print";
@@ -25,7 +25,7 @@ export default function Viewer({ work: w, from, close }: { work: Work; from?: DO
     const key = (e: KeyboardEvent) => { if (big === null || (e.target as HTMLElement).tagName === "INPUT") return; if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); };
     addEventListener("keydown", key); return () => removeEventListener("keydown", key);
   }, [big, go]);
-  const pic = (s: Shot) => (s.spin ? `/t/spin/${s.spin}-f.webp` : w.name && view === "all" ? `/t/m/${s.k}.webp` : src(s.k));
+  const pic = (s: Shot) => (s.spin ? `/t/w/spin-${s.spin}.webp` : w.name && view === "all" ? `/t/m/${s.k}.webp` : web(s.k));
   const mean = shots.reduce((n, s) => n + ratioOf(s), 0) / shots.length;
   const cols = shots.length <= 3 ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" : mean > 1.5 ? "grid-cols-1 md:grid-cols-2" : mean < 0.5 ? "grid-cols-3 md:grid-cols-6" : "grid-cols-2 md:grid-cols-3 xl:grid-cols-4";
   const shot = big === null ? null : shots[big];
@@ -43,7 +43,7 @@ export default function Viewer({ work: w, from, close }: { work: Work; from?: DO
             <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
               <a href="#brief" onClick={(e) => { e.preventDefault(); close(); setTimeout(() => document.getElementById("brief")?.scrollIntoView({ behavior: "instant" }), 60); }} className="act"><span>{m.cta}</span></a>
               {w.track && <Music track={w.track} />}
-              {w.name && <a href={`/t/catalogue/${w.id}.jpg`} download={`yousaf-studio-${w.id}.jpg`} className="text">Save catalogue</a>}
+              {w.name && <a href={`/t/catalogue/${w.id}.jpg`} download={`abdullah-graphics-${w.id}.jpg`} className="text">Save catalogue</a>}
               {w.links?.map(([label, url]) => <a key={url} href={url} target="_blank" rel="noopener" className="text">{label}</a>)}
             </div>
           </div>

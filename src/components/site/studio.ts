@@ -1,17 +1,16 @@
 /** Brand facts and service copy. Pages, structured data, the sitemap and llms.txt all read from here. */
 export const site = {
-  name: "Yousaf Studio",
+  name: "Abdullah Graphics",
   url: "https://abdullahgraphics.pro",
   founder: "Muhammad Abdullah Yousaf",
-  formerly: "Abdullah Graphics",
   summary:
-    "Yousaf Studio is a design studio for Amazon and e-commerce brands. It researches what buyers want, creates product designs in batches, and makes the print files and listing images each product needs. It was founded by Muhammad Abdullah Yousaf.",
+    "Abdullah Graphics is a design studio for Amazon and e-commerce brands. It researches what buyers want, creates product designs in batches, and makes the print files and listing images each product needs. It was founded by Muhammad Abdullah Yousaf.",
 };
 
 export type Faq = { q: string; a: string };
 
 export const faqs: Faq[] = [
-  { q: "What does Yousaf Studio do?", a: "Yousaf Studio designs products and listing images for Amazon and e-commerce brands. The work covers market research, design ideas, print-ready artwork and a full image set for each listing." },
+  { q: "What does Abdullah Graphics do?", a: "Abdullah Graphics designs products and listing images for Amazon and e-commerce brands. The work covers market research, design ideas, print-ready artwork and a full image set for each listing." },
   { q: "How fast is delivery?", a: "The first draft usually arrives within 24 to 48 hours. For larger batches we agree a delivery schedule before starting." },
   { q: "What files do we receive?", a: "Print-ready PNG at 300 DPI and PDF with bleed, plus source files where the product needs them. Listing images come as square files, ready to upload." },
   { q: "Do you use AI?", a: "Yes. AI image generation is part of how we produce at volume. A designer directs, edits and checks every file before you see it." },

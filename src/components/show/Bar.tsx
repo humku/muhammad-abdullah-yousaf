@@ -1,4 +1,6 @@
 "use client";
+import Logo from "../site/Logo";
+import { site } from "../site/studio";
 import { useEffect, useRef, useState } from "react";
 
 const links = [["Products", "range"], ["Characters", "girl"], ["Books", "books"]] as const;
@@ -26,8 +28,8 @@ export default function Bar() {
   }, []);
   return (
     <header ref={ref} className="fixed inset-x-0 top-0 z-30 flex h-[60px] items-center justify-between gap-5 px-[4vw] transition-colors duration-500">
-      <a href="#top" className="inline-flex min-h-[44px] items-center whitespace-nowrap text-[22px] font-extrabold tracking-[-.03em] no-underline [font-stretch:80%] max-sm:hidden">Yousaf Studio</a>
-      <nav aria-label="Main" className="flex flex-1 items-center justify-between gap-4 text-[16px] font-semibold sm:flex-none sm:gap-8 sm:text-[17px]">
+      <a href="#top" aria-label={site.name} className="inline-flex min-h-[44px] items-center gap-2.5 whitespace-nowrap max-[384px]:hidden text-[22px] font-extrabold tracking-[-.03em] no-underline [font-stretch:80%]"><Logo className="h-[30px] w-[30px] shrink-0" /><span className="max-sm:hidden">{site.name}</span></a>
+      <nav aria-label="Main" className="flex flex-1 items-center justify-between gap-3 text-[16px] font-semibold sm:flex-none sm:gap-8 sm:text-[17px]">
         {links.map(([label, id]) => <a key={id} href={`#${id}`} aria-current={here === id ? "true" : undefined} className={`inline-flex min-h-[44px] items-center decoration-2 underline-offset-[6px] hover:underline ${here === id ? "underline" : "no-underline"}`}>{label}</a>)}
         <a href="#brief" aria-label="Start a project" className="act !min-h-[44px] !px-4 !text-[16px]"><span>Start<span className="max-sm:hidden"> a project</span></span></a>
       </nav>

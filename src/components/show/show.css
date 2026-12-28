@@ -73,3 +73,19 @@ html:has(.open-view[open]) { overflow: hidden; }
 .pop { animation: pop .3s cubic-bezier(.16, 1, .3, 1); }
 @keyframes pop { from { transform: scale(.3); } }
 @media (prefers-reduced-motion: reduce) { .show *, .show *::after { transition-duration: .01s !important; } .pop { animation: none; } }
+
+/* A furry paw points. Its toes spread over anything that can be pressed, and it squashes while pressing.
+   The gap between the middle toes is the exact point, and it never moves. Paw.tsx replaces the three pictures when a visitor matches it to their desktop. */
+:root {
+  --paw-beans: image-set(url(/cursor/beans.png) 1x, url(/cursor/beans-2x.png) 2x);
+  --paw-open: image-set(url(/cursor/open.png) 1x, url(/cursor/open-2x.png) 2x);
+  --paw-press: image-set(url(/cursor/press.png) 1x, url(/cursor/press-2x.png) 2x);
+}
+.paw-box { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .paw-box { display: block; }
+  .show, .show * { cursor: var(--paw-beans) 24 4, auto !important; }
+  .show :is(a, button, summary, select, label, [role=img], input[type=range], input[type=color]), .show :is(a, button, summary) * { cursor: var(--paw-open) 24 4, pointer !important; }
+  .show:active, .show:active :is(*, a, button, [role=img], input[type=range]) { cursor: var(--paw-press) 24 4, pointer !important; }
+  .show textarea, .show input:is([type=text], [type=email], [type=number], [type=url], [type=tel], [type=date], :not([type])) { cursor: text !important; }
+}

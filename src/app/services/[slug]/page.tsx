@@ -1,3 +1,4 @@
+import Paw from "@/components/show/Paw";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { button, faqData, Footer, Header, heading, JsonLd, Questions } from "@/components/site/Chrome";
@@ -29,6 +30,7 @@ export default function ServicePage({ params }: Props) {
   const url = `${site.url}/services/${s.slug}`;
   return (
     <div className="show">
+      <Paw />
       <JsonLd data={[
         { "@type": "Service", "@id": `${url}#service`, name: s.name, serviceType: s.title, description: s.answer, url, provider: { "@id": `${site.url}/#studio` }, audience: { "@type": "BusinessAudience", audienceType: "Amazon and e-commerce brands" } },
         { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: site.name, item: site.url }, { "@type": "ListItem", position: 2, name: s.name, item: url }] },

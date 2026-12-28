@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { ratioOf } from "../themes/Views";
-import { src, type Shot, type Work } from "../themes/work";
+import { web, type Shot, type Work } from "../themes/work";
 import { calm } from "./motion";
 
-/** Designs have smaller copies. Other work is served at full size. */
-const small = (w: Work, s: Shot) => (w.name ? `/t/m/${s.k}.webp` : src(s.k));
+/** Designs have smaller copies. Other work uses the 1000 pixel copy. */
+const small = (w: Work, s: Shot) => (w.name ? `/t/m/${s.k}.webp` : web(s.k));
 
 /** A category that flips through its own designs, like a flip-book: under the pointer, or in the middle of a phone screen. */
 export default function Tile({ work: w, open, note, className = "" }: { work: Work; open: (id: string, from?: HTMLElement) => void; note?: string; className?: string }) {

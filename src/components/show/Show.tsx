@@ -43,6 +43,15 @@ export default function Show() {
     setShown(null);
     if (pushed.current) { pushed.current = false; history.back(); } else history.replaceState(null, "", location.pathname);
   }, []);
+  // Pictures up to five screens ahead start loading quietly once the first screen is done, so they are there on arrival.
+  useEffect(() => {
+    if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    const io = new IntersectionObserver((all) => all.forEach((e) => { if (!e.isIntersecting) return; const im = e.target as HTMLImageElement; io.unobserve(im); im.setAttribute("fetchpriority", "low"); im.loading = "eager"; }), { rootMargin: "0px 0px 500% 0px" });
+    let wait = 0;
+    const start = () => { wait = window.setTimeout(() => document.querySelectorAll<HTMLImageElement>('main img[loading="lazy"]').forEach((im) => io.observe(im)), 1200); };
+    if (document.readyState === "complete") start(); else addEventListener("load", start, { once: true });
+    return () => { clearTimeout(wait); removeEventListener("load", start); io.disconnect(); };
+  }, []);
   const work = shown && works.find((w) => w.id === shown.id);
   return (
     <>

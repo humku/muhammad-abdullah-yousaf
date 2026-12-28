@@ -64,7 +64,7 @@ export async function createViewer(host: HTMLElement, id: string): Promise<Viewe
   };
   const trash: { dispose: () => void }[] = [renderer];
   try {
-    const [geo, ...maps] = await Promise.all([loadShape(), load(`${id}-f3d.webp`, true), load(`${id}-b3d.webp`, true), load("finish-f.webp"), load("finish-b.webp")]);
+    const [geo, ...maps] = await Promise.all([loadShape(), load(`${id}-f3.webp`, true), load(`${id}-b3.webp`, true), load("finish-f.webp"), load("finish-b.webp")]);
     const scene = new THREE.Scene(), body = new THREE.Group();
     const pmrem = new THREE.PMREMGenerator(renderer), env = pmrem.fromScene(new RoomEnvironment(), 0.03);
     scene.environment = env.texture; scene.environmentIntensity = 0.62;
@@ -89,7 +89,7 @@ export async function createViewer(host: HTMLElement, id: string): Promise<Viewe
     const fetchSkin = (next: string) => {
       if (skins.has(next)) return;
       skins.set(next, null);
-      Promise.all([load(`${next}-f3d.webp`, true), load(`${next}-b3d.webp`, true)]).then((pair) => {
+      Promise.all([load(`${next}-f3.webp`, true), load(`${next}-b3.webp`, true)]).then((pair) => {
         if (gone) return pair.forEach((t) => t.dispose());
         pair.forEach((t) => renderer.initTexture(t)); trash.push(...pair); skins.set(next, pair);
       }, () => skins.delete(next));
