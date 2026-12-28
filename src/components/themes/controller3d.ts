@@ -46,7 +46,8 @@ const loadShape = () => (shape ??= fetch(`${DIR}shape.dat`).then((r) => new Resp
   return { front: buildSide(data, "front"), back: buildSide(data, "back") };
 }));
 
-export type Viewer = { turn: (degrees: number) => void; resize: () => void; dispose: () => void };
+/** fetch gets another design ready. wear puts it on, and says false while it is still on its way. */
+export type Viewer = { turn: (degrees: number) => void; fetch: (id: string) => void; wear: (id: string) => boolean; resize: () => void; dispose: () => void };
 
 export async function createViewer(host: HTMLElement, id: string): Promise<Viewer> {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -82,6 +83,24 @@ export async function createViewer(host: HTMLElement, id: string): Promise<Viewe
     });
     trash.push(...maps, env, pmrem);
 
+    const skins = new Map<string, THREE.Texture[] | null>([[id, [maps[0], maps[1]]]]);
+    const materials = body.children.map((m) => (m as THREE.Mesh).material as THREE.MeshPhysicalMaterial);
+    let gone = false;
+    const fetchSkin = (next: string) => {
+      if (skins.has(next)) return;
+      skins.set(next, null);
+      Promise.all([load(`${next}-f3d.webp`, true), load(`${next}-b3d.webp`, true)]).then((pair) => {
+        if (gone) return pair.forEach((t) => t.dispose());
+        pair.forEach((t) => renderer.initTexture(t)); trash.push(...pair); skins.set(next, pair);
+      }, () => skins.delete(next));
+    };
+    const wear = (next: string) => {
+      const pair = skins.get(next);
+      if (!pair) { fetchSkin(next); return false; }
+      materials.forEach((m, i) => { m.map = pair[i]; });
+      return true;
+    };
+
     const camera = new THREE.PerspectiveCamera(22, 1, 50, 2000);
     let angle = 0;
     const draw = () => { body.rotation.set(0.13, (angle * Math.PI) / 180, 0); renderer.render(scene, camera); };
@@ -97,6 +116,6 @@ export async function createViewer(host: HTMLElement, id: string): Promise<Viewe
     };
     resize();
     host.append(canvas);
-    return { turn: (d) => { angle = d; draw(); }, resize, dispose: () => { canvas.remove(); trash.forEach((t) => t.dispose()); } };
+    return { turn: (d) => { angle = d; draw(); }, fetch: fetchSkin, wear, resize, dispose: () => { gone = true; canvas.remove(); trash.forEach((t) => t.dispose()); } };
   } catch (e) { trash.forEach((t) => t.dispose()); throw e; }
 }

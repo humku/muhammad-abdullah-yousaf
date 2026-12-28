@@ -1,15 +1,17 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { products as kinds } from "../themes/work";
 import { whatsapp } from "./work";
 
 const jobs = ["Consistent characters", "Book art", "Book formatting", "Midjourney consulting", "Something else"];
 const products = [...kinds.map((k) => k.name!), "Other product", ...jobs];
 const label = "grid content-start gap-2 text-[17px] font-bold";
-const box = "min-h-[54px] w-full rounded-lg border-2 border-solid border-[#0b2b45] bg-white px-4 py-2 font-normal text-[#0b2b45] [color-scheme:light]";
+const box = "min-h-[54px] w-full rounded-none border-0 bg-white px-4 py-2 text-[18px] font-normal text-[#101114] [color-scheme:light]";
 const clamp = (v: string, max: number) => Math.min(max, Math.max(1, Math.floor(Number(v)) || 1));
 
-export default function BriefForm() {
+export type Batch = { product: string; designs: number; images: number; counted: boolean };
+
+export default function BriefForm({ onBatch }: { onBatch?: (b: Batch) => void }) {
   const [product, setProduct] = useState(products[0]);
   const [designs, setDesigns] = useState("20");
   const [images, setImages] = useState("7");
@@ -18,6 +20,7 @@ export default function BriefForm() {
   const d = clamp(designs, 5000);
   const n = clamp(images, 9);
   const counted = !jobs.includes(product);
+  useEffect(() => { onBatch?.({ product, designs: d, images: n, counted }); }, [onBatch, product, d, n, counted]);
   const batch = !counted ? product : `${product}: ${d} ${d === 1 ? "design" : "designs"} × ${n} ${n === 1 ? "image" : "images"} = ${d * n} files`;
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -66,7 +69,7 @@ export default function BriefForm() {
           <input id="images" type="number" inputMode="numeric" min={1} max={9} value={images} className={box}
             onChange={(e) => setImages(e.target.value)} onBlur={() => setImages(String(n))} />
         </label>
-        <output htmlFor="designs images" className="text-lg sm:col-span-2"><b>{(d * n).toLocaleString("en-US")}</b> finished {d * n === 1 ? "image" : "images"}</output>
+        {!onBatch && <output htmlFor="designs images" className="text-lg sm:col-span-2"><b>{(d * n).toLocaleString("en-US")}</b> finished {d * n === 1 ? "image" : "images"}</output>}
       </>}
       <label htmlFor="name" className={label}>Name<input id="name" name="name" autoComplete="name" required maxLength={120} className={box} /></label>
       <label htmlFor="email" className={label}>Email<input id="email" name="email" type="email" autoComplete="email" required maxLength={200} className={box} /></label>
@@ -74,7 +77,7 @@ export default function BriefForm() {
         <textarea id="message" name="message" rows={5} required maxLength={4000} className={box} />
       </label>
       <div className="grid justify-items-start gap-3 sm:col-span-2">
-        <button disabled={status === "sending"} className="min-h-[54px] rounded-full border-0 bg-[#0b2b45] px-8 font-bold text-[#ffc845] hover:bg-black disabled:opacity-60">{status === "sending" ? "Sending…" : "Send brief"}</button>
+        <button disabled={status === "sending"} className="act disabled:opacity-60"><span>{status === "sending" ? "Sending…" : "Send brief"}</span></button>
         {status === "error" && <p role="alert" className="font-bold">That didn&apos;t send. Try again, or <a href={whatsapp} className="underline">send it on WhatsApp</a>.</p>}
       </div>
     </form>

@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Rethink_Sans } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { site } from "@/components/site/studio";
 import "./site.css";
 
-const font = Rethink_Sans({ subsets: ["latin"], display: "swap", variable: "--text" });
+const font = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--text" });
 
 const title = `${site.name} | Product designs and listing images for Amazon brands`;
 const description =
