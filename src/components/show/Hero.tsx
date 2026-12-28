@@ -4,7 +4,8 @@ import type { Viewer } from "../themes/controller3d";
 import { pitch, products } from "../themes/work";
 import { calm } from "./motion";
 
-const skins = products.find((p) => p.id === "controllers")!.shots;
+// Only the controllers that were made as 3D models can turn here. The rest are flat pictures.
+const skins = products.find((p) => p.id === "controllers")!.shots.filter((s) => s.spin);
 const name = (i: number) => skins[i].alt.replace(/ controller.*/, "");
 
 /** One controller that never stops changing. Its design and the colour of the room are swapped while it is edge-on, so the change is never seen. */
