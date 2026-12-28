@@ -16,10 +16,12 @@ export default function Shell({ children }: { children: (open: Open) => ReactNod
   const [shown, setShown] = useState<{ id: string; from?: DOMRect } | null>(null);
   const pushed = useRef(false);
   const read = useCallback(() => {
+    // The Liquid Accordion moved from Characters to Books. Links sent out before that still arrive.
+    if (location.pathname === "/characters" && /^#(liquid|sketch|chakras)$/.test(location.hash)) { router.replace(`/books${location.hash}`); return; }
     const hash = location.hash.slice(1), id = hash.replace(/^see-/, "");
     const work = works.find((w) => w.id === id && !w.name);
     setShown((now) => (work && !places.has(hash) ? (now?.id === id ? now : { id }) : null));
-  }, []);
+  }, [router]);
   useEffect(() => { read(); addEventListener("popstate", read); addEventListener("hashchange", read); return () => { removeEventListener("popstate", read); removeEventListener("hashchange", read); }; }, [read]);
   const open = useCallback<Open>((id, el, view) => {
     const w = works.find((x) => x.id === id)!;

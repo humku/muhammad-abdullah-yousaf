@@ -20,8 +20,8 @@ export const startFor = (w: Work) => {
 const homes: Record<string, string[]> = {
   "/products": ["range", "fan-range", "sizes", "rug-sizes"],
   "/listing-images": ["sets", "listing", "4k"],
-  "/characters": ["girl", "people-range", "liquid", "sketch", "cards", "kids", "cat", "cast", "dark"],
-  "/books": ["books", "published", "jackson", "stories", "coloring", "formatting"],
+  "/characters": ["girl", "people-range", "cards", "kids", "cat", "cast", "dark"],
+  "/books": ["books", "liquid", "sketch", "chakras", "published", "jackson", "stories", "coloring", "formatting"],
   "/more": ["motion", "thumbnails", "jackets", "rabia", "people", "pizza", "more"],
   "/start": ["brief", "questions"],
 };

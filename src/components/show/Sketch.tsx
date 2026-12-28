@@ -9,7 +9,7 @@ const pairs = [
   { k: "chair", name: "In a chair", ask: "The character sitting in an upright chair.", sketch: "Sketch of a figure sitting, made from blue and green bars", alt: "Blue character sitting on a wooden chair" },
   { k: "fork", name: "Tuning fork", ask: "The character as a tuning fork, resonating to music.", sketch: "Sketch of a blue tuning fork with a face", alt: "Blue character shaking with a tuning fork in its hand" },
 ];
-const chakras: [string, string][] = [["all", "All seven"], ["crown", "Crown"], ["third-eye", "Third eye"], ["throat", "Throat"], ["heart", "Heart"], ["solar", "Solar plexus"], ["sacral", "Sacral"], ["root", "Root"]];
+const chakras: [file: string, name: string, sanskrit: string][] = [["all", "All seven", "Crown to root"], ["crown", "Crown chakra", "Sahasrara"], ["third-eye", "Third eye chakra", "Ajna"], ["throat", "Throat chakra", "Vishuddha"], ["heart", "Heart chakra", "Anahata"], ["solar", "Solar plexus chakra", "Manipura"], ["sacral", "Sacral chakra", "Svadhisthana"], ["root", "Root chakra", "Muladhara"]];
 const folds = Array.from({ length: 8 }, (_, i) => i);
 const file = (k: string) => web(`ls-sketch-${k}`);
 
@@ -48,12 +48,9 @@ export default function Sketch() {
           <div><button type="button" onClick={() => { picked.current = true; setDone(!done); }} className="act [--b:#dff3ff] [--c:#000]"><span>{done ? "Show the sketch" : "Show the finished one"}</span></button></div>
         </div>
       </div>
-      <div className="grid gap-6">
-        <h3 className="big m-0 text-[clamp(28px,3.4vw,52px)]">The rest of the brief</h3>
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start lg:gap-8">
-          <img src={web("ls-lungs-only")} alt="Blue glass lungs filled with small characters" loading="lazy" className="block w-full max-w-none lg:sticky lg:top-[80px]" />
-          <ul className="m-0 grid list-none grid-cols-4 gap-x-3 gap-y-5 p-0 md:gap-x-4">{chakras.map(([k, name]) => <li key={k} className="grid gap-2"><img src={web(`ls-chakra-${k}`)} alt={k === "all" ? "Woman standing with all seven chakras lit" : `Woman standing with the ${name.toLowerCase()} chakra lit`} loading="lazy" className="block w-full max-w-none" /><span className="text-[15px] font-bold leading-tight md:text-[17px]">{name}</span></li>)}</ul>
-        </div>
+      <div id="chakras" className="grid scroll-mt-[90px] gap-6">
+        <div className="grid gap-3"><h2 className="big lg">The seven chakras</h2><p className="lead max-w-[30em]">One person, eight pictures for the same book, each showing where a chakra sits.</p></div>
+        <ul className="m-0 grid list-none grid-cols-2 gap-x-4 gap-y-7 p-0 sm:grid-cols-4 xl:grid-cols-8">{chakras.map(([k, name, sanskrit]) => <li key={k} className="grid content-start gap-3"><img src={web(`ls-chakra-${k}`)} alt={k === "all" ? "Woman standing with all seven chakras lit" : `Woman standing with the ${name.toLowerCase()} lit`} loading="lazy" className="block w-full max-w-none rounded-[18px] max-sm:aspect-[2/3] max-sm:object-cover max-sm:object-top" /><span className="grid gap-0.5 text-[17px] leading-tight"><b>{name}</b><span>{sanskrit}</span></span></li>)}</ul>
       </div>
       {seen && pairs.map((x) => <link key={x.k} rel="prefetch" as="image" href={file(x.k)} />)}
     </section>

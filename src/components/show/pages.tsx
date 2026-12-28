@@ -57,14 +57,12 @@ export const Listings = () => (
 export const Characters = () => (
   <Shell>{(open) => <>
     <Cover say="Yes, I pose too." title="Characters" line="One face, the same in every picture. For books, brands and games."
-      menu={[["Consistent characters", "#girl", count("girl")], ["Heroes", "#people-range", people.length], ["A mascot with feelings", "#liquid", 8], ["From sketch to finished", "#sketch", 3], ["Horror and fantasy", "#cards", count("dark")]]} />
+      menu={[["Consistent characters", "#girl", count("girl")], ["Heroes", "#people-range", people.length], ["Horror and fantasy", "#cards", count("dark")]]} />
     <Girl open={open} />
     <section id="people-range" data-bar="#bdf0d6 #0c4434" className={`bg-[#bdf0d6] text-[#0c4434] ${pad}`}>
       <h2 className="big lg mb-[6vh]">Heroes for books, <br />brands and games</h2>
       <div className="grid items-end gap-x-3 gap-y-9 sm:grid-cols-2 md:gap-x-5 lg:grid-cols-6">{people.map((w, i) => <Tile key={w.id} work={w} open={open} note={w.line} className={["lg:col-span-4", "lg:col-span-2", "lg:col-span-4", "lg:col-span-2"][i]} />)}</div>
     </section>
-    <Mascot open={open} />
-    <Sketch />
     <Cards open={open} />
     <Close stickers={["09", "53"]} title="Bring your character to life" to="/start?for=consistent-characters-and-consulting" next={["See books", "/books"]} />
   </>}</Shell>
@@ -72,9 +70,11 @@ export const Characters = () => (
 
 export const BookPage = () => (
   <Shell>{(open) => <>
-    <Cover say="I only sat on two of them." title="Books" line="Covers, story scenes, coloring pages and page layout, set up ready for print."
-      menu={[["Cover to cover", "#books", 3], ...pagesOfBooks.map((w) => [w.title, `#${w.id}`, w.shots.length] as [string, string, number])]} />
+    <Cover say="I only sat on two of them." title="Books" line="Covers, mascots, story scenes, coloring pages and page layout, set up ready for print."
+      menu={[["Cover to cover", "#books", 3], ["The Liquid Accordion", "#liquid", 8], ["From sketch to finished", "#sketch", 3], ["The seven chakras", "#chakras", 8], ...pagesOfBooks.map((w) => [w.title, `#${w.id}`, w.shots.length] as [string, string, number])]} />
     <Books open={open} />
+    <Mascot open={open} />
+    <Sketch />
     <section id="book-work" data-bar="#ffffff #101114" className={`bg-white text-[#101114] ${pad}`}>
       <div className={head}><h2 className="big lg">Inside the book</h2><p className="lead md:max-w-[20em]">Story scenes, coloring pages, one hero from first page to last, and the layout that holds it all.</p></div>
       <Wall works={pagesOfBooks} at={[[0, 1], [640, 2]]} note={0.16}>{(w) => <Tile work={w} open={open} note={w.line} />}</Wall>

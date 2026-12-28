@@ -65,7 +65,7 @@ const Review = () => (
   <section id="review" data-bar="#d9f1ff #0b2b45" className="review two">
     <figure className="m-0"><blockquote className="m-0">{review.text}</blockquote>
       <figcaption><span aria-hidden="true" className="flex gap-1">{[0, 1, 2, 3, 4].map((i) => <svg key={i} viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor"><path d="M12 14.500c-3 0-5.500 2.300-5.500 4.400 0 1.700 1.500 2.300 2.800 2.300 1.100 0 1.700-.4 2.700-.4s1.600.4 2.700.4c1.300 0 2.800-.6 2.800-2.300 0-2.100-2.500-4.400-5.500-4.400Z" /><circle cx="5" cy="12.500" r="2.300" /><circle cx="9.200" cy="8" r="2.500" /><circle cx="14.800" cy="8" r="2.500" /><circle cx="19" cy="12.500" r="2.300" /></svg>)}</span><b>{review.score}</b><span>{review.who}</span></figcaption>
-      <Link href="/characters#liquid" className="act mt-7"><span>Meet his mascot</span></Link></figure>
+      <Link href="/books#liquid" className="act mt-7"><span>Meet his mascot</span></Link></figure>
     <img src={web("la-joy")} alt="Blue mascot from The Liquid Accordion jumping for joy" className="hop" loading="lazy" />
   </section>
 );
