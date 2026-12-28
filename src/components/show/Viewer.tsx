@@ -9,9 +9,9 @@ import { calm } from "./motion";
 type View = "all" | "set" | "print";
 
 /** Everything in one category, on its own full screen. It grows out of the tile that was pressed. */
-export default function Viewer({ work: w, from, close }: { work: Work; from?: DOMRect; close: () => void }) {
+export default function Viewer({ work: w, from, first = "all", close }: { work: Work; from?: DOMRect; first?: View; close: () => void }) {
   const box = useRef<HTMLDialogElement>(null);
-  const [view, setView] = useState<View>("all"), [big, setBig] = useState<number | null>(null);
+  const [view, setView] = useState<View>(first), [big, setBig] = useState<number | null>(null);
   const flat = prints[w.id], m = made[w.id];
   const shots = view === "set" && w.set ? w.set : view === "print" && Array.isArray(flat) ? flat : w.shots;
   const views: [View, string][] = [["all", `All ${w.shots.length}`], ...(w.set ? [["set", "Listing set"] as [View, string]] : []), ...(Array.isArray(flat) ? [["print", "Artwork"] as [View, string]] : [])];

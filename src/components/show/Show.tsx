@@ -12,6 +12,7 @@ import Hero from "./Hero";
 import Listing from "./Listing";
 import Mascot from "./Mascot";
 import Moving from "./Moving";
+import Sets from "./Sets";
 import Tile from "./Tile";
 import Viewer from "./Viewer";
 
@@ -27,7 +28,7 @@ const moved = new Set(["monkey", "consult"]);
 const wall = "columns-2 gap-3 [&>*]:mb-7 md:columns-3 md:gap-5 md:[&>*]:mb-9 xl:columns-4";
 
 export default function Show() {
-  const [shown, setShown] = useState<{ id: string; from?: DOMRect } | null>(null);
+  const [shown, setShown] = useState<{ id: string; from?: DOMRect; view?: "set" } | null>(null);
   const pushed = useRef(false);
   const read = useCallback(() => {
     if (moved.has(location.hash.slice(1))) { history.replaceState(null, "", "#girl"); document.getElementById("girl")?.scrollIntoView({ behavior: "instant" }); }
@@ -35,8 +36,8 @@ export default function Show() {
     setShown((now) => (work && !places.has(id) && id !== "liquid" ? (now?.id === id ? now : { id }) : now && id === `see-${now.id}` ? now : works.some((w) => `see-${w.id}` === id) ? { id: id.slice(4) } : null));
   }, []);
   useEffect(() => { read(); addEventListener("popstate", read); addEventListener("hashchange", read); return () => { removeEventListener("popstate", read); removeEventListener("hashchange", read); }; }, [read]);
-  const open = useCallback((id: string, el?: HTMLElement) => {
-    setShown({ id, from: el?.getBoundingClientRect() });
+  const open = useCallback((id: string, el?: HTMLElement, view?: "set") => {
+    setShown({ id, from: el?.getBoundingClientRect(), view });
     history.pushState(null, "", places.has(id) || id === "liquid" ? `#see-${id}` : `#${id}`); pushed.current = true;
   }, []);
   const close = useCallback(() => {
@@ -59,6 +60,7 @@ export default function Show() {
       <main>
         <Hero />
         <Listing />
+        <Sets open={open} />
         <Mascot open={open} />
         <section id="range" data-bar="#ffffff #101114" className="bg-white px-[4vw] pb-[10vh] pt-[calc(60px+7vh)] text-[#101114]">
           <div className="mb-[7vh] flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
@@ -90,7 +92,7 @@ export default function Show() {
         </section>
         <Brief />
       </main>
-      {work && <Viewer key={work.id} work={work} from={shown.from} close={close} />}
+      {work && <Viewer key={work.id} work={work} from={shown.from} first={shown.view} close={close} />}
     </>
   );
 }

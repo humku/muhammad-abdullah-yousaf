@@ -89,3 +89,7 @@ html:has(.open-view[open]) { overflow: hidden; }
   .show:active, .show:active :is(*, a, button, [role=img], input[type=range]) { cursor: var(--paw-press) 24 4, pointer !important; }
   .show textarea, .show input:is([type=text], [type=email], [type=number], [type=url], [type=tel], [type=date], :not([type])) { cursor: text !important; }
 }
+
+/* The row of product names slides sideways by itself, so it needs no bar. */
+.names { scrollbar-width: none; }
+.names::-webkit-scrollbar { display: none; }
