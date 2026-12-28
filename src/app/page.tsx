@@ -2,6 +2,7 @@ import BriefForm from "@/components/site/BriefForm";
 import { faqData, Footer, heading, JsonLd, Questions } from "@/components/site/Chrome";
 import { faqs, services, site } from "@/components/site/studio";
 import { upwork, whatsapp } from "@/components/site/work";
+import Bar from "@/components/themes/Bar";
 import Reel from "@/components/themes/Reel";
 import "@/components/themes/themes.css";
 
@@ -25,9 +26,10 @@ export default function Home() {
   return (
     <div className="theme">
       <JsonLd data={data} />
+      <Bar />
       <main>
         <Reel />
-        <section id="brief" className="relative grid gap-12 bg-[#ffc845] px-[5vw] py-[12vh] text-[#0b2b45] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-[6vw]">
+        <section id="brief" className="scroll-mt-[var(--bar)] relative grid gap-12 bg-[#ffc845] px-[5vw] py-[12vh] text-[#0b2b45] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-[6vw]">
           <div>
             <h2 className={heading}>Tell us what you need</h2>
             <p className="mt-6 max-w-[26em] text-xl">Send the product and how many designs you have in mind. You get a plan and a quote back.</p>
@@ -35,7 +37,7 @@ export default function Home() {
           </div>
           <BriefForm />
         </section>
-        <section id="questions" className="relative grid gap-10 bg-white px-[5vw] py-[12vh] text-black lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-[6vw]">
+        <section id="questions" className="scroll-mt-[var(--bar)] relative grid gap-10 bg-white px-[5vw] py-[12vh] text-black lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-[6vw]">
           <h2 className={heading}>Before you ask</h2>
           <Questions items={faqs} />
         </section>

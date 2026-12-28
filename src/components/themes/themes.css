@@ -1,6 +1,6 @@
 @tailwind base;
 .theme { font-family: var(--text), system-ui, sans-serif; }
-.theme.preview { --bar: 64px; padding-bottom: 64px; }
+.theme { --bar: 56px; }
 .theme :where(h1, h2, h3) { background: none; color: inherit; font-stretch: normal; padding: 0; }
 @tailwind utilities;
 @keyframes show { from { opacity: 0; } }

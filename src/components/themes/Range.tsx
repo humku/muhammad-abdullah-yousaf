@@ -4,11 +4,15 @@ import Img from "./Img";
 import { ratioOf } from "./Views";
 import { type Shot, type Work } from "./work";
 
-/** Scenes are sticky, so a scene is found by its place in the page and not by its position. */
-export const openScene = (id: string) => {
+/** Scenes are sticky, so a scene is found by its place in the page and not by its position.
+ *  Each one opened gets its own address, so Back returns to where the visitor was and a category can be sent as a link. */
+export const openScene = (id: string, jump = false) => {
   const scenes = Array.from(document.querySelectorAll<HTMLElement>("[data-scene]"));
   const n = scenes.findIndex((s) => s.dataset.scene === id);
-  if (n > 0) scrollTo({ top: n * scenes[n].offsetHeight, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  if (n < 1) return;
+  if (location.hash !== `#${id}`) history.pushState(null, "", `#${id}`);
+  scenes[n].focus({ preventScroll: true });
+  scrollTo({ top: n * scenes[n].offsetHeight, behavior: jump || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
 };
 /** Lighter copies for the grids. The full picture loads when one is opened. */
 const flat = (s: Shot) => ({ src: `/t/g/${s.k}.webp`, srcSet: `/t/g/${s.k}.webp ${Math.round(Math.min(340, 900 * ratioOf(s)))}w, /t/m/${s.k}.webp ${Math.round(Math.min(620, 900 * ratioOf(s)))}w` });
@@ -61,7 +65,7 @@ export default function Range({ list, title, line, dark }: { list: Work[]; title
         {list.map((w) => (
           <button key={w.id} type="button" onClick={() => openScene(w.id)} className="group flex min-h-0 flex-col gap-1.5 border-0 bg-transparent p-0 text-left text-current">
             <span className="relative block min-h-0 w-full flex-1 overflow-hidden" style={{ background: w.wall }}><Img {...flat(w.shots[w.face ?? 0])} sizes={list.length > 9 ? "(min-width: 1024px) 15vw, 30vw" : "(min-width: 768px) 32vw, 48vw"} alt="" className={`absolute inset-0 h-full w-full max-w-none transition-transform duration-300 motion-safe:group-hover:scale-[1.04] ${w.shots[0].spin ? "object-contain p-[6%]" : "object-contain"}`} /></span>
-            <span className="text-[13px] font-bold leading-tight group-hover:underline md:text-[17px]">{w.name}</span>
+            <span className="text-[14px] font-bold leading-tight tracking-[-.03em] md:tracking-normal group-hover:underline md:text-[17px]">{w.name}</span>
           </button>
         ))}
       </nav>
