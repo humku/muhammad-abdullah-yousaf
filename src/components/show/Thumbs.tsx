@@ -17,7 +17,7 @@ export default function Thumbs({ open }: { open: (id: string, from?: HTMLElement
   });
   useWhileSeen(box, play.current, "-30%");
   return (
-    <section id="thumbnails" data-bar="#ffe81f #141414" className="grid gap-[5vh] bg-[#ffe81f] px-[4vw] pb-[10vh] pt-[calc(60px+6vh)] text-[#141414]">
+    <section id="thumbnails" data-bar="#d8ff57 #111111" className="grid gap-[5vh] bg-[#d8ff57] px-[4vw] pb-[10vh] pt-[calc(60px+6vh)] text-[#111111]">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
         <h2 className="big lg">Thumbnails that <br />stop the scroll</h2>
         <p className="lead md:max-w-[24em]">{all.line}</p>
@@ -29,10 +29,10 @@ export default function Thumbs({ open }: { open: (id: string, from?: HTMLElement
         </div>
         <div className="grid justify-items-start gap-5">
           <p className="lead" aria-live="polite">{made ? "The finished thumbnail: tighter crops, stronger faces, a mugshot and a headline you can read on a phone." : "It starts as two separate pictures."}</p>
-          <button type="button" onClick={() => { first.current = false; setMade(!made); }} className="act [--b:#141414] [--c:#ffe81f]"><span>{made ? "Show the two pictures" : "Put them together"}</span></button>
+          <button type="button" onClick={() => { first.current = false; setMade(!made); }} className="act [--b:#111111] [--c:#d8ff57]"><span>{made ? "Show the two pictures" : "Put them together"}</span></button>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">{rest.map((s) => <button key={s.k} type="button" onClick={(e) => open(all.id, e.currentTarget)} aria-label={`${s.alt}, see all the thumbnails`} className="group aspect-video cursor-pointer overflow-hidden border-0 bg-black p-0"><img src={web(s.k)} alt="" loading="lazy" className="block h-full w-full max-w-none object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105" /></button>)}</div>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">{rest.map((s) => <button key={s.k} type="button" onClick={(e) => open(all.id, e.currentTarget)} aria-label={`${s.alt}, see all the thumbnails`} className="soft group aspect-video cursor-pointer overflow-hidden border-0 bg-black p-0"><img src={web(s.k)} alt="" loading="lazy" className="block h-full w-full max-w-none object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105" /></button>)}</div>
     </section>
   );
 }

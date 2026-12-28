@@ -57,12 +57,12 @@ export default function FourK() {
   const zoom: CSSProperties = { width: w, height: h, transform: view === 1 ? `translate(${(0.5 - fx) * w * z}px, ${(0.5 - fy) * h * z}px) scale(${z})` : "none" };
   const say = view === 0 ? `${p.w} x ${p.h} pixels, more than a 4K TV` : view === 1 ? "Zoomed in to the file’s own pixels" : "One file, two print sizes, shown to scale";
   return (
-    <section ref={root} id="4k" data-bar="#f08a24 #1c1005" className="grid gap-[4vh] overflow-hidden bg-[#f08a24] px-[4vw] pb-[8vh] pt-[calc(60px+6vh)] text-[#1c1005]">
+    <section ref={root} id="4k" data-bar="#ffb199 #46102a" className="grid gap-[4vh] overflow-hidden bg-[#ffb199] px-[4vw] pb-[8vh] pt-[calc(60px+6vh)] text-[#46102a]">
       <div className="grid gap-[4vh] md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:gap-x-[4vw]">
         <div className="grid content-start gap-5 md:content-center md:gap-7">
           <h2 className="big lg">4K for screen <br />and print</h2>
           <p className="lead md:max-w-[24em]">AI pictures delivered in 4K, so one file is ready for your website, a big screen and the printer.</p>
-          <div role="group" aria-label="How to see the picture" className="flex flex-wrap gap-2 md:gap-3">{views.map((v, i) => <button key={v} type="button" aria-pressed={view === i} onClick={() => { setPlay(false); setView(i); }} className={`min-h-[48px] cursor-pointer border-2 border-solid border-[#1c1005] px-3 text-[17px] font-bold md:px-4 ${view === i ? "bg-[#1c1005] text-[#ffc98f]" : "bg-transparent text-[#1c1005]"}`}>{v}</button>)}</div>
+          <div role="group" aria-label="How to see the picture" className="flex flex-wrap gap-2 md:gap-3">{views.map((v, i) => <button key={v} type="button" aria-pressed={view === i} onClick={() => { setPlay(false); setView(i); }} className={`min-h-[48px] cursor-pointer border-2 border-solid border-[#46102a] px-3 text-[17px] font-bold md:px-4 ${view === i ? "bg-[#46102a] text-[#ffe0d6]" : "bg-transparent text-[#46102a]"}`}>{v}</button>)}</div>
           <p aria-live={play ? "off" : "polite"} className="m-0 text-[19px] md:min-h-[2.6em] font-bold md:text-[22px]">{say}</p>
         </div>
         <div ref={stage} className="fourk" data-view={view} style={{ ["--ar" as string]: ar }}>
@@ -81,7 +81,7 @@ export default function FourK() {
       <div role="group" aria-label="Choose a picture" className="names -mx-[4vw] flex gap-6 overflow-x-auto pl-[4vw] pr-[max(4vw,108px)]">{pics.map((x, i) => <button key={x.k} type="button" aria-pressed={i === on} onClick={() => choose(i)} className={name(i === on)}>{x.name}</button>)}</div>
       <div className="mt-[2vh] grid gap-5">
         <h3 className="big m-0 text-[clamp(28px,3.4vw,52px)]">Midjourney sizes for a square picture</h3>
-        <dl className="m-0 grid">{sizes.map(([a, b, c]) => <div key={a} className="grid gap-1 border-0 border-t-2 border-solid border-[#1c1005] py-4 md:grid-cols-3 md:items-baseline md:gap-8"><dt className="text-[20px] font-bold md:text-[24px]">{a}</dt><dd className="m-0 text-[17px] font-bold md:text-[19px]">{b}</dd><dd className="m-0 text-[17px] leading-snug md:text-[19px]">{c}</dd></div>)}</dl>
+        <dl className="m-0 grid">{sizes.map(([a, b, c]) => <div key={a} className="grid gap-1 border-0 border-t-2 border-solid border-[#46102a] py-4 md:grid-cols-3 md:items-baseline md:gap-8"><dt className="text-[20px] font-bold md:text-[24px]">{a}</dt><dd className="m-0 text-[17px] font-bold md:text-[19px]">{b}</dd><dd className="m-0 text-[17px] leading-snug md:text-[19px]">{c}</dd></div>)}</dl>
       </div>
     </section>
   );

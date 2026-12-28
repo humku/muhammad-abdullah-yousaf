@@ -15,6 +15,7 @@ export function useProgress(ref: RefObject<HTMLElement>, mode: "pin" | "enter" |
     let frame = 0, near = false;
     const run = () => {
       frame = 0;
+      if (!el.isConnected) return; // the visitor has just gone to another page
       const r = el.getBoundingClientRect(), h = innerHeight;
       draw(clamp(mode === "pin" ? -r.top / Math.max(1, r.height - h) : mode === "end" ? (h - r.top) / (r.height * 1.5) : (h - r.top) / (h / 2 + Math.min(r.height, h) / 2)));
     };

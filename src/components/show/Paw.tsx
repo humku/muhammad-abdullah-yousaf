@@ -37,7 +37,13 @@ async function dye(hex: string) {
 }
 
 /** The visitor's cursor is a cat paw, and it can take the colour of their own desktop. A page cannot see a desktop by itself, so they click it once. */
-export default function Paw() {
+export default function Paw({ late }: { late?: boolean }) {
+  const [past, setPast] = useState(!late);
+  useEffect(() => {
+    if (!late) return;
+    const look = () => setPast(scrollY > innerHeight * 0.9 && scrollY + innerHeight < document.documentElement.scrollHeight - innerHeight);
+    look(); addEventListener("scroll", look, { passive: true }); return () => removeEventListener("scroll", look);
+  }, [late]);
   const [colour, setColour] = useState<string | null>(null), [face, setFace] = useState("/cursor/cat.png"), [show, setShow] = useState(false), [can, setCan] = useState(false);
   const box = useRef<HTMLDivElement>(null), turn = useRef(0);
   const wear = useCallback(async (hex: string | null) => {
@@ -65,7 +71,7 @@ export default function Paw() {
     try { const { sRGBHex } = await new (window as unknown as { EyeDropper: new () => Dropper }).EyeDropper().open(); await wear(sRGBHex); } catch { /* they pressed Escape */ }
   };
   return (
-    <div ref={box} className="paw-box fixed bottom-2 right-1.5 z-40 text-[#101114]">
+    <div ref={box} data-away={!past || undefined} className="paw-box fixed bottom-2 right-1.5 z-40 text-[#101114]">
       {show && <div id="paw-panel" className="absolute bottom-[100px] right-1 grid w-[290px] gap-3 bg-white p-5 shadow-[0_12px_40px_rgba(0,0,0,.28)]">
         <p className="m-0 text-[20px] font-extrabold leading-tight">Match your paw and the cat to your desktop</p>
         {can ? <><p className="m-0 text-[16px] leading-snug">Make this window smaller so your wallpaper shows. Then press the button and click the wallpaper.</p>

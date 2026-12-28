@@ -20,7 +20,7 @@ export default function Cards({ open }: { open: (id: string) => void }) {
       <div ref={fan} className="fan relative mx-auto h-[69vw] w-[46vw] [--gap:20%] md:h-[min(54svh,40vw)] md:w-[min(36svh,26.6vw)] md:[--gap:64%]">
         {order.map((s, i) => <button key={s.k} type="button" onClick={() => open("dark")} onPointerMove={tilt} onPointerLeave={rest} aria-label={`${s.alt}, see it larger`} className="absolute inset-0 cursor-pointer border-0 bg-transparent p-0" style={{ ["--i" as string]: i }}><span className="card relative block h-full w-full overflow-hidden rounded-[10px] bg-black shadow-[0_24px_50px_-14px_rgb(0_0_0/.8)]"><Img src={web(s.k)} alt="" className="h-full w-full max-w-none object-cover" /></span></button>)}
       </div>
-      <div><a href="#brief" className="act [--b:#d8eef0] [--c:#0c1214]"><span>Start your world</span></a></div>
+      <div><a href="/start?for=consistent-characters-and-consulting" className="act [--b:#d8eef0] [--c:#0c1214]"><span>Start your world</span></a></div>
     </section>
   );
 }

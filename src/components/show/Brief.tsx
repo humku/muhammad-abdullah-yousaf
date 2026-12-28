@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { Hello } from "../cat/Kitty";
 import BriefForm from "../site/BriefForm";
 import { whatsapp } from "../site/work";
 import { products } from "../themes/work";
@@ -12,9 +13,9 @@ export default function Brief() {
   const total = batch.designs * batch.images;
   const face = work ? work.shots.map((s) => (s.spin ? `/t/s/pad-${s.spin}.webp` : `/t/s/${s.k}.webp`)) : null;
   return (
-    <section id="brief" data-bar="#ff8a65 #1c1310" className="grid gap-[6vh] bg-[#ff8a65] px-[4vw] pb-[10vh] pt-[calc(60px+6vh)] text-[#1c1310] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-[6vw]">
+    <section id="brief" data-bar="#ff9fd0 #3a0d3f" className="grid gap-[6vh] bg-[#ff9fd0] px-[4vw] pb-[10vh] pt-[calc(60px+6vh)] text-[#3a0d3f] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-[6vw]">
       <div className="grid content-start gap-6">
-        <h2 className="big lg">Tell us what you need</h2>
+        <Hello say="Tell me everything." /><h1 className="big lg">Tell us what you need</h1>
         <p className="lead">Batches are priced by product type, number of designs and images per design. Bulk orders get a lower rate per design. You get a plan and a quote back.</p>
         {batch.counted && <div className="mt-[1vh] grid gap-4">
           <p className="big md m-0" aria-live="polite">{batch.designs.toLocaleString("en-US")} {batch.designs === 1 ? "design" : "designs"}, {total.toLocaleString("en-US")} {total === 1 ? "image" : "images"}</p>
@@ -22,7 +23,7 @@ export default function Brief() {
         </div>}
         <p className="lead">Prefer to chat? <a href={whatsapp} className="font-bold underline underline-offset-4">Message us on WhatsApp</a>.</p>
       </div>
-      <BriefForm onBatch={setBatch} />
+      <div className="paper self-start"><BriefForm onBatch={setBatch} /></div>
     </section>
   );
 }

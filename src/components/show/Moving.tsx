@@ -18,7 +18,7 @@ export default function Moving() {
   });
   useWhileSeen(root, play.current, "0px");
   return (
-    <section ref={root} id="motion" data-bar="#100c22 #ffd9c7" className="grid min-h-[100svh] grid-rows-[auto_minmax(0,1fr)] gap-[3vh] bg-[#100c22] pt-[calc(60px+3vh)] text-[#ffd9c7]">
+    <section ref={root} id="motion" data-bar="#cbb7ff #24124f" className="grid min-h-[100svh] grid-rows-[auto_minmax(0,1fr)] gap-[3vh] bg-[#cbb7ff] pt-[calc(60px+3vh)] text-[#24124f]">
       <div className="flex flex-col gap-4 px-[4vw] md:flex-row md:items-end md:justify-between md:gap-10">
         <h2 className="big lg">Pictures that move</h2>
         <div className="grid justify-items-start gap-4 md:max-w-[24em]"><p className="lead">{w.line}</p><Music track={w.track!} /></div>

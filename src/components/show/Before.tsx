@@ -29,7 +29,7 @@ function Wipe({ shot, wide }: { shot: Shot; wide?: boolean }) {
   useWhileSeen(ref, sweep.current, "-30%");
   const tag = "pointer-events-none absolute bottom-0 bg-[#08243a] px-3 py-1.5 text-[16px] font-bold text-white transition-opacity duration-300";
   return (
-    <div ref={ref} className="relative overflow-hidden focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-4" style={{ aspectRatio: String(ratioOf(shot)) }}>
+    <div ref={ref} className="soft relative overflow-hidden focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-4" style={{ aspectRatio: String(ratioOf(shot)) }}>
       <Img src={file(shot.k)} alt={`${shot.alt}, after`} className="absolute inset-0 h-full w-full max-w-none" />
       <Img src={file(shot.before!)} alt={`${shot.alt}, before`} className="absolute inset-0 h-full w-full max-w-none" style={{ clipPath: `inset(0 ${100 - x}% 0 0)` }} />
       <span className="pointer-events-none absolute inset-y-0 w-[5px] -translate-x-1/2 bg-white" style={{ left: `${x}%` }} />
@@ -48,7 +48,7 @@ export default function Before({ open }: { open: (id: string) => void }) {
       </div>
       <div className="grid items-start gap-4 md:grid-cols-[1.35fr_1fr] md:gap-5">
         <Wipe shot={jackets.shots[0]} />
-        <div className="grid gap-5"><Wipe shot={jackets.shots[1]} /><div className="grid justify-items-start gap-4 md:pt-2"><a href="#brief" className="act [--b:#08243a] [--c:#a5d4f3]"><span>Send us your photos</span></a></div></div>
+        <div className="grid gap-5"><Wipe shot={jackets.shots[1]} /><div className="grid justify-items-start gap-4 md:pt-2"><a href="/start?for=something-else" className="act [--b:#08243a] [--c:#a5d4f3]"><span>Send us your photos</span></a></div></div>
       </div>
       <div className="mt-[3vh] grid gap-4">
         <Wipe shot={rabia.shots[1]} wide />

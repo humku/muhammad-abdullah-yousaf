@@ -150,3 +150,17 @@ html:has(.open-view[open]) { overflow: hidden; }
 .fourk[data-view="2"] > .prints > figure:last-child { animation-delay: .14s; }
 @keyframes laid { from { transform: translateY(12%) rotate(-4deg); } }
 @media (prefers-reduced-motion: reduce) { .fourk > .whole, .fourk > .prints { transition: none; } .fourk[data-view="2"] > .prints > figure { animation: none; } }
+
+/* The four ways in. The one being looked at takes more of the row. */
+.doors { display: grid; grid-template-columns: 1fr 1fr; }
+.door { height: clamp(290px, 74vw, 470px); }
+@media (min-width: 768px) {
+  .doors { display: flex; height: min(100svh, 980px); min-height: 520px; }
+  .door { flex: 1 1 0; height: auto; transition: flex-grow .6s cubic-bezier(.16, 1, .3, 1); }
+  .door:is(:hover, :focus-visible) { flex-grow: 1.35; }
+  /* Room for the cat in the corner. */
+  .door:last-child > :last-child { padding-right: 84px; }
+}
+.drop { animation: drop .35s cubic-bezier(.16, 1, .3, 1); }
+@keyframes drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .drop { animation: none; } }

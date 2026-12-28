@@ -81,9 +81,9 @@ export default function Sets({ open }: { open: (id: string, el?: HTMLElement, vi
   const key = "grid h-11 w-11 shrink-0 cursor-pointer place-items-center border-2 border-solid border-current bg-transparent p-0 text-current";
   const icon = (d: string) => <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="3"><path d={d} /></svg>;
   return (
-    <section ref={root} id="sets" data-group="range" data-bar={`${w.wall} ${w.ink}`} aria-label="A full listing set for every product" className="grid h-[100svh] min-h-[600px] grid-rows-[auto_minmax(0,1fr)_auto] gap-[2.4vh] overflow-hidden pb-[2.5vh] pt-[calc(60px+2.5vh)] transition-colors duration-700" style={{ background: w.wall, color: w.ink }}>
+    <section ref={root} id="sets" data-bar={`${w.wall} ${w.ink}`} aria-label="A full listing set for every product" className="grid h-[100svh] min-h-[600px] grid-rows-[auto_minmax(0,1fr)_auto] gap-[2.4vh] overflow-hidden pb-[2.5vh] pt-[calc(60px+2.5vh)] transition-colors duration-700" style={{ background: w.wall, color: w.ink }}>
       <div className="flex items-end justify-between gap-5 px-[4vw]">
-        <div className="min-w-0"><h2 className="big text-[clamp(38px,min(6.4vw,11svh),104px)]">{w.name}</h2><p className="lead mt-2">One design, {n} listing images</p></div>
+        <div className="min-w-0"><h2 className="big text-[clamp(34px,min(4.8vw,9svh),80px)]">{w.name}</h2><p className="lead mt-2">One design, {n} listing images</p></div>
         <div className="flex gap-2">
           <button type="button" onClick={() => pick(on - 1)} aria-label="Previous product" className={`${key} max-md:hidden`}>{icon("M15 5l-7 7 7 7")}</button>
           <button type="button" onClick={() => setPlay(!play)} aria-label={play ? "Pause the slideshow" : "Play the slideshow"} className={key}>{icon(play ? "M8 5v14M16 5v14" : "M8 5l10 7-10 7z")}</button>
@@ -91,7 +91,7 @@ export default function Sets({ open }: { open: (id: string, el?: HTMLElement, vi
         </div>
       </div>
       <div className="min-h-0 px-[4vw]"><div ref={wall} className="relative h-full">
-        {near && w.pics.map((s, i) => <button key={s.k} type="button" onClick={(e) => { setPlay(false); open(w.id, e.currentTarget, "set"); }} aria-label={`${s.alt}, see the full set`} className="absolute cursor-pointer border-0 bg-white p-0" style={{ zIndex: 20 - i }}><img src={file(s.k)} alt="" className="block h-full w-full max-w-none object-contain" /></button>)}
+        {near && w.pics.map((s, i) => <button key={s.k} type="button" onClick={(e) => { setPlay(false); open(w.id, e.currentTarget, "set"); }} aria-label={`${s.alt}, see the full set`} className="soft absolute cursor-pointer overflow-hidden border-0 bg-white p-0" style={{ zIndex: 20 - i }}><img src={file(s.k)} alt="" className="block h-full w-full max-w-none object-contain" /></button>)}
       </div></div>
       <div ref={names} role="group" aria-label="Choose a product" className="names relative flex gap-7 overflow-x-auto pl-[4vw] pr-[max(4vw,108px)]">{all.map((x, i) => <button key={x.id} type="button" aria-pressed={i === on} onClick={() => pick(i)} className={`min-h-[44px] shrink-0 cursor-pointer whitespace-nowrap border-0 bg-transparent p-0 text-[17px] font-bold text-current decoration-[3px] underline-offset-[7px] hover:underline md:text-[19px] ${i === on ? "underline" : ""}`}>{x.name}</button>)}</div>
     </section>

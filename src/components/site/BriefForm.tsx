@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
 import { products as kinds } from "../themes/work";
+import { slug } from "../show/nav";
 import { whatsapp } from "./work";
 
 const jobs = ["Consistent characters and consulting", "Book art", "Book formatting", "Something else"];
@@ -16,6 +17,9 @@ export default function BriefForm({ onBatch }: { onBatch?: (b: Batch) => void })
   const [designs, setDesigns] = useState("20");
   const [images, setImages] = useState("7");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  // A button elsewhere on the site can choose the kind of work, as in /start?for=rugs.
+  useEffect(() => { const want = new URLSearchParams(location.search).get("for"), hit = products.find((p) => slug(p) === want); if (hit) setProduct(hit); }, []);
 
   const d = clamp(designs, 5000);
   const n = clamp(images, 9);

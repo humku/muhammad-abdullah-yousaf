@@ -23,8 +23,6 @@ export const viewport: Viewport = { themeColor: "#000000" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={font.variable}>
-      {/* Discord builds its own card, with ten pictures and buttons, from this file. Other apps use the cover picture. */}
-      <head><link rel="discord:component-embed" type="application/json" href={`${site.url}/share/discord.json`} /></head>
       <body>{children}</body>
     </html>
   );

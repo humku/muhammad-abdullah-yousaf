@@ -1,10 +1,8 @@
-import Paw from "@/components/show/Paw";
-import { faqData, Footer, JsonLd, Questions } from "@/components/site/Chrome";
+import Landing from "@/components/cat/CatPage";
+import { faqData } from "@/components/site/Chrome";
 import { faqs, services, site } from "@/components/site/studio";
 import { upwork } from "@/components/site/work";
-import Show from "@/components/show/Show";
-import "@/components/show/show.css";
-import "@/components/themes/themes.css";
+import { Frame } from "./frame";
 
 const data = [
   {
@@ -24,15 +22,10 @@ const data = [
 
 export default function Home() {
   return (
-    <div className="show">
-      <Paw />
-      <JsonLd data={data} />
-      <Show />
-      <section id="questions" data-bar="#ffffff #101114" className="grid gap-10 bg-white px-[4vw] py-[12vh] text-[#101114] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-[6vw]">
-        <h2 className="big lg">Before you ask</h2>
-        <Questions items={faqs} />
-      </section>
-      <Footer />
-    </div>
+    <Frame data={data} home>
+      {/* Discord builds its own card, with ten pictures and buttons, from this file. Other apps use the cover picture. */}
+      <link rel="discord:component-embed" type="application/json" href={`${site.url}/share/discord.json`} />
+      <Landing />
+    </Frame>
   );
 }

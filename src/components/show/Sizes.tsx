@@ -40,9 +40,9 @@ function Signs() {
     return () => { gone = true; clearTimeout(t); };
   }, [on, wide, seen, play]);
   const choose = (i: number) => { setPlay(false); setOn(i); setWide(false); window.setTimeout(() => setWide(true), 900); };
-  const shape = (label: string, w: boolean) => <button type="button" aria-pressed={wide === w} onClick={() => { setPlay(false); setWide(w); }} className={`flex min-h-[48px] cursor-pointer items-center gap-3 border-2 border-solid border-[#f6ead0] px-4 text-[17px] font-bold ${wide === w ? "bg-[#f6ead0] text-[#123c33]" : "bg-transparent text-[#f6ead0]"}`}><span aria-hidden="true" className={`block border-2 border-solid border-current ${w ? "h-[14px] w-[21px]" : "h-[21px] w-[14px]"}`} />{label}</button>;
+  const shape = (label: string, w: boolean) => <button type="button" aria-pressed={wide === w} onClick={() => { setPlay(false); setWide(w); }} className={`flex min-h-[48px] cursor-pointer items-center gap-3 border-2 border-solid border-[#0c4434] px-4 text-[17px] font-bold ${wide === w ? "bg-[#0c4434] text-[#bdf0d6]" : "bg-transparent text-[#0c4434]"}`}><span aria-hidden="true" className={`block border-2 border-solid border-current ${w ? "h-[14px] w-[21px]" : "h-[21px] w-[14px]"}`} />{label}</button>;
   return (
-    <section ref={root} id="sizes" data-group="range" data-bar="#123c33 #f6ead0" className="grid gap-[4vh] bg-[#123c33] px-[4vw] pb-[7vh] pt-[calc(60px+6vh)] text-[#f6ead0] md:min-h-[100svh] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:grid-rows-[minmax(0,1fr)_auto] md:gap-x-[4vw]">
+    <section ref={root} id="sizes" data-bar="#bdf0d6 #0c4434" className="grid gap-[4vh] bg-[#bdf0d6] px-[4vw] pb-[7vh] pt-[calc(60px+6vh)] text-[#0c4434] md:min-h-[100svh] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:grid-rows-[minmax(0,1fr)_auto] md:gap-x-[4vw]">
       <div className="grid content-start gap-5 md:content-center md:gap-7">
         <h2 className="big lg">Turned to fit, <br />never stretched</h2>
         <p className="lead md:max-w-[24em]">Signs are made both ways up. When the design can stay, AI fill grows the background to the new shape. When it can’t, the whole canvas is laid out again.</p>
@@ -59,7 +59,7 @@ function Rugs() {
   const [on, setOn] = useState(0), r = rugs[on];
   const pick = async (i: number) => { await load(feet.map((_, n) => `${rugs[i].k}-${n}`)); setOn(i); };
   return (
-    <section id="rug-sizes" data-group="range" data-bar="#e7dccb #33210f" className="grid gap-[5vh] bg-[#e7dccb] px-[4vw] pb-[8vh] pt-[calc(60px+6vh)] text-[#33210f]">
+    <section id="rug-sizes" data-bar="#ffd9a8 #4a1f00" className="grid gap-[5vh] bg-[#ffd9a8] px-[4vw] pb-[8vh] pt-[calc(60px+6vh)] text-[#4a1f00]">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
         <h2 className="big lg">Three rug sizes, <br />three layouts</h2>
         <p className="lead md:max-w-[23em]">A long rug is not a squeezed big rug. The artwork is made again for each size, so nothing gets squashed. Shown to scale.</p>
@@ -73,7 +73,7 @@ function Rugs() {
       <div role="group" aria-label="Choose a rug" className={`${row} -mx-[4vw] pl-[4vw] pr-[max(4vw,108px)]`}>{rugs.map((x, i) => <button key={x.k} type="button" aria-pressed={i === on} onClick={() => pick(i)} className={pickName(i === on)}>{x.name}</button>)}</div>
       <div className="mt-[2vh] grid gap-5">
         <h3 className="big m-0 text-[clamp(28px,3.4vw,52px)]">What fills the new space</h3>
-        <dl className="m-0 grid">{tools.map(([name, does, spec]) => <div key={name} className="grid gap-1 border-0 border-t-2 border-solid border-[#33210f] py-4 md:grid-cols-3 md:items-baseline md:gap-8"><dt className="text-[20px] font-bold md:text-[24px]">{name}</dt><dd className="m-0 text-[17px] font-bold md:text-[19px]">{does}</dd><dd className="m-0 text-[17px] leading-snug md:text-[19px]">{spec}</dd></div>)}</dl>
+        <dl className="m-0 grid">{tools.map(([name, does, spec]) => <div key={name} className="grid gap-1 border-0 border-t-2 border-solid border-[#4a1f00] py-4 md:grid-cols-3 md:items-baseline md:gap-8"><dt className="text-[20px] font-bold md:text-[24px]">{name}</dt><dd className="m-0 text-[17px] font-bold md:text-[19px]">{does}</dd><dd className="m-0 text-[17px] leading-snug md:text-[19px]">{spec}</dd></div>)}</dl>
       </div>
     </section>
   );
