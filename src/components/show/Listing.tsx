@@ -53,13 +53,13 @@ export default function Listing() {
     <section ref={root} id="listing" data-bar="#16243a #ffe9d2" className="h-[380vh] bg-[#16243a] text-[#ffe9d2] motion-reduce:h-auto">
       <div className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden">
         <div className="absolute inset-x-[4vw] top-[calc(60px+3vh)] h-[26svh] md:h-[27svh]">
-          <div ref={ten} className="flex h-full flex-col gap-4 opacity-0 md:justify-between md:flex-row md:items-end md:pb-[3vh]">
+          <div ref={ten} className="flex h-full flex-col gap-3 opacity-0 md:gap-4 md:justify-between md:flex-row md:items-end md:pb-[3vh]">
             <h2 className="big lg">Becomes ten <br />listing images</h2>
-            <p className="lead md:max-w-[22em]">Main picture, sizes, uses, close-ups and real rooms, all made from the same file. Every product here has a set like this.</p>
+            <p className="lead max-md:!text-[17px] max-md:!leading-snug md:max-w-[22em]">Main picture, sizes, uses, close-ups and real rooms, all made from the same file. Every product here has a set like this.</p>
           </div>
         </div>
-        <div ref={wall} className="absolute inset-x-[4vw] bottom-[3vh] top-[calc(60px+30svh)] grid content-center justify-center gap-2 [--c:3] [grid-template-columns:repeat(var(--c),min(calc((92vw-16px)/3),calc((66svh-60px)/4-8px)))] md:gap-3 md:[--c:5] md:[grid-template-columns:repeat(var(--c),min(calc((92vw-48px)/5),calc((67svh-60px)/2-12px)))]">
-          {set.map((s) => <div key={s.k} className="relative aspect-square bg-white opacity-0"><Img src={`/t/m/${s.k}.webp`} alt={s.alt} className="absolute inset-0 h-full w-full object-contain" /></div>)}
+        <div ref={wall} className="absolute inset-x-[4vw] bottom-[3vh] top-[calc(60px+30svh)] grid content-center justify-center gap-2 [--c:5] [grid-template-columns:repeat(12,calc((min(92vw,calc((66svh-60px)*1.05-18px))-88px)/12))] md:gap-3 md:[grid-template-columns:repeat(var(--c),min(calc((92vw-48px)/5),calc((67svh-60px)/2-12px)))]">
+          {set.map((s, i) => <div key={s.k} className={`relative aspect-square bg-white opacity-0 ${i > 2 && i < 7 ? "max-md:col-span-3" : "max-md:col-span-4"}`}><Img src={`/t/m/${s.k}.webp`} alt={s.alt} className="absolute inset-0 h-full w-full object-contain" /></div>)}
         </div>
         <div ref={art} className="absolute left-1/2 top-1/2 z-30 h-[1127px] w-[900px] max-w-none [transform:translate(-50%,-50%)_scale(1.7)]"><img src={web("art-octopus")} alt="Vintage octopus artwork" loading="lazy" className="h-full w-full max-w-none" /></div>
         <div ref={one} className="pointer-events-none absolute bottom-[5vh] left-[4vw] z-40"><p className="big lg w-fit bg-[#16243a] px-[.18em] pb-[.12em] pt-[.08em]">One artwork</p></div>

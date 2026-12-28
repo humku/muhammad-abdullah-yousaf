@@ -66,7 +66,7 @@ export default function Paw() {
   };
   return (
     <div ref={box} className="paw-box fixed bottom-2 right-1.5 z-40 text-[#101114]">
-      {show && <div id="paw-panel" className="absolute bottom-[74px] right-1 grid w-[290px] gap-3 bg-white p-5 shadow-[0_12px_40px_rgba(0,0,0,.28)]">
+      {show && <div id="paw-panel" className="absolute bottom-[100px] right-1 grid w-[290px] gap-3 bg-white p-5 shadow-[0_12px_40px_rgba(0,0,0,.28)]">
         <p className="m-0 text-[20px] font-extrabold leading-tight">Match your paw and the cat to your desktop</p>
         {can ? <><p className="m-0 text-[16px] leading-snug">Make this window smaller so your wallpaper shows. Then press the button and click the wallpaper.</p>
           <button type="button" onClick={drop} className="act [--b:#101114] [--c:#ffffff]"><span>Pick from my desktop</span></button></>
@@ -74,7 +74,7 @@ export default function Paw() {
         <label className="flex min-h-[44px] items-center justify-between gap-3 text-[16px] font-semibold">Choose a colour<input type="color" value={colour ?? "#8a929c"} onChange={(e) => wear(e.target.value)} className="h-9 w-14 border-0 bg-transparent p-0" /></label>
         {colour && <button type="button" onClick={() => wear(null)} className="text justify-self-start">Use the first colours again</button>}
       </div>}
-      <button type="button" aria-label="Match the paw to your desktop" title="Match the paw to your desktop" aria-expanded={show} aria-controls="paw-panel" onClick={() => setShow(!show)} className="block border-0 bg-transparent p-0"><Cat fur={face} /></button>
+      <button type="button" aria-label="Match the paw to your desktop" title="Match the paw to your desktop" aria-expanded={show} aria-controls="paw-panel" onClick={() => setShow(!show)} className="block border-0 bg-transparent p-0"><Cat fur={face} colour={colour} /></button>
     </div>
   );
 }

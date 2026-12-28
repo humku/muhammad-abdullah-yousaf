@@ -48,7 +48,7 @@ export default function Viewer({ work: w, from, first = "all", close }: { work: 
             </div>
           </div>
         </div>
-        <div key={view} className={`fresh grid items-center gap-3 md:gap-5 ${cols}`}>
+        <div key={view} className={`fresh grid items-center gap-3 md:gap-5 ${cols} ${cols.startsWith("grid-cols-2") && shots.length % 2 && !shots.some((s) => s.video) ? "max-md:[&>:first-child]:col-span-2" : ""}`}>
           {shots.map((s, i) => <button key={s.k} type="button" onClick={() => setBig(i)} aria-label={`${s.alt}, see it larger`} className={`group relative block w-full cursor-zoom-in overflow-hidden border-0 p-0 ${s.video ? "col-span-2" : ""}`} style={{ aspectRatio: String(ratioOf(s)), background: s.bg ?? "transparent" }}>
             <img src={pic(s)} alt="" loading="lazy" className={`h-full w-full max-w-none object-contain transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.035] ${s.fit || s.spin ? "p-[4%]" : ""}`} />
             {s.video && <svg viewBox="0 0 24 24" aria-hidden="true" className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 bg-black text-white" fill="currentColor"><path d="M9 7v10l8-5z" /></svg>}

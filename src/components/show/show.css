@@ -94,11 +94,7 @@ html:has(.open-view[open]) { overflow: hidden; }
 .names { scrollbar-width: none; }
 .names::-webkit-scrollbar { display: none; }
 
-/* The cat turns its head a little and its eyes a lot, towards --x and --y. */
-.cat { position: relative; display: block; width: 66px; height: 66px; perspective: 170px; }
-.cat-head { position: absolute; inset: 0; display: block; transform: rotateY(calc(var(--x, 0) * 24deg)) rotateX(calc(var(--y, 0) * -20deg)) translate(calc(var(--x, 0) * 2px), calc(var(--y, 0) * 2px)); }
-.cat-head img, .cat-head svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
-.cat-pupil { transform: translate(calc(var(--x, 0) * 20px), calc(var(--y, 0) * 15px)); }
-.cat-eye { animation: cat-blink 5.5s infinite; }
-@keyframes cat-blink { 0%, 95.5%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.06); } }
-@media (prefers-reduced-motion: reduce) { .cat-eye { animation: none; } .cat-head { transform: none; } }
+/* The cat's head. The 3D one is drawn by cat3d.ts. */
+.cat { position: relative; display: block; width: 92px; height: 92px; }
+.cat > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
+.cat-3d { filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .28)); }

@@ -27,15 +27,20 @@ export default function Sets({ open }: { open: (id: string, el?: HTMLElement, vi
   }, []);
   const pick = (i: number) => { setPlay(false); go(i); };
 
-  // The largest squares that fit the space, whatever the number of pictures.
+  // Full rows with straight edges and no gaps. Rows with fewer pictures come first, so those are larger.
   const place = useCallback(() => {
     const box = wall.current!, W = box.clientWidth, H = box.clientHeight, gap = W < 700 ? 8 : 12;
-    let size = 0, cols = 1;
-    for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), s = Math.min((W - gap * (c - 1)) / c, (H - gap * (r - 1)) / r); if (s > size) { size = s; cols = c; } }
-    const rows = Math.ceil(n / cols), top = (H - rows * size - (rows - 1) * gap) / 2;
+    let best = { area: 0, wide: 0, high: 0, rows: [n] };
+    for (let r = 1; r <= n; r++) {
+      const few = Math.floor(n / r), more = n % r, rows = Array.from({ length: r }, (_, k) => few + (k >= r - more ? 1 : 0));
+      const high = (w: number) => rows.reduce((h, c) => h + (w - gap * (c - 1)) / c, gap * (r - 1));
+      let wide = W; for (let k = 0; k < 24 && high(wide) > H; k++) wide -= Math.max(0.5, (high(wide) - H) * 0.7);
+      if (wide > 0 && high(wide) <= H + 1 && wide * high(wide) > best.area) best = { area: wide * high(wide), wide, high: high(wide), rows };
+    }
+    const spot: { x: number; y: number; size: number }[] = []; let y = (H - best.high) / 2;
+    best.rows.forEach((c) => { const size = (best.wide - gap * (c - 1)) / c; for (let k = 0; k < c; k++) spot.push({ x: (W - best.wide) / 2 + k * (size + gap), y, size }); y += size + gap; });
     return (Array.from(box.children) as HTMLElement[]).map((el, i) => {
-      const row = Math.floor(i / cols), many = row === rows - 1 ? n - cols * row : cols, left = (W - many * size - (many - 1) * gap) / 2;
-      const x = left + (i % cols) * (size + gap), y = top + row * (size + gap);
+      const { x, y, size } = spot[i];
       el.style.width = el.style.height = `${size}px`; el.style.left = `${x}px`; el.style.top = `${y}px`;
       return { el, x, y, size, W, H };
     });
@@ -47,15 +52,15 @@ export default function Sets({ open }: { open: (id: string, el?: HTMLElement, vi
     ro.observe(wall.current!);
     if (!calm() && seen) {
       const f = cells[0], big = Math.min(f.W, f.H) / f.size;
-      cells.forEach(({ el, x, y }, i) => {
+      cells.forEach(({ el, x, y, size }, i) => {
         if (!i) el.animate([
           { transform: `translate(${f.W / 2 - x - f.size / 2}px, ${f.H / 2 - y - f.size / 2}px) scale(${big * 0.92})`, opacity: 0 },
           { transform: `translate(${f.W / 2 - x - f.size / 2}px, ${f.H / 2 - y - f.size / 2}px) scale(${big})`, opacity: 1, offset: 0.16, easing: "linear" },
           { transform: `translate(${f.W / 2 - x - f.size / 2}px, ${f.H / 2 - y - f.size / 2}px) scale(${big})`, opacity: 1, offset: 0.52, easing: "cubic-bezier(.7,0,.15,1)" },
           { transform: "none", opacity: 1 }], { duration: 1750 });
         else el.animate([
-          { transform: `translate(${f.x - x}px, ${f.y - y}px) rotate(${i % 2 ? 9 : -9}deg)`, opacity: 0 },
-          { transform: `translate(${f.x - x}px, ${f.y - y}px) rotate(${i % 2 ? 9 : -9}deg)`, opacity: 1, offset: 0.01 },
+          { transform: `translate(${f.x + f.size / 2 - x - size / 2}px, ${f.y + f.size / 2 - y - size / 2}px) rotate(${i % 2 ? 9 : -9}deg)`, opacity: 0 },
+          { transform: `translate(${f.x + f.size / 2 - x - size / 2}px, ${f.y + f.size / 2 - y - size / 2}px) rotate(${i % 2 ? 9 : -9}deg)`, opacity: 1, offset: 0.01 },
           { transform: "none", opacity: 1 }], { duration: 620, delay: 1620 + i * 85, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
       });
     }
@@ -88,7 +93,7 @@ export default function Sets({ open }: { open: (id: string, el?: HTMLElement, vi
       <div className="min-h-0 px-[4vw]"><div ref={wall} className="relative h-full">
         {near && w.pics.map((s, i) => <button key={s.k} type="button" onClick={(e) => { setPlay(false); open(w.id, e.currentTarget, "set"); }} aria-label={`${s.alt}, see the full set`} className="absolute cursor-pointer border-0 bg-white p-0" style={{ zIndex: 20 - i }}><img src={file(s.k)} alt="" className="block h-full w-full max-w-none object-contain" /></button>)}
       </div></div>
-      <div ref={names} role="group" aria-label="Choose a product" className="names relative flex gap-7 overflow-x-auto pl-[4vw] pr-[max(4vw,76px)]">{all.map((x, i) => <button key={x.id} type="button" aria-pressed={i === on} onClick={() => pick(i)} className={`min-h-[44px] shrink-0 cursor-pointer whitespace-nowrap border-0 bg-transparent p-0 text-[17px] font-bold text-current decoration-[3px] underline-offset-[7px] hover:underline md:text-[19px] ${i === on ? "underline" : ""}`}>{x.name}</button>)}</div>
+      <div ref={names} role="group" aria-label="Choose a product" className="names relative flex gap-7 overflow-x-auto pl-[4vw] pr-[max(4vw,108px)]">{all.map((x, i) => <button key={x.id} type="button" aria-pressed={i === on} onClick={() => pick(i)} className={`min-h-[44px] shrink-0 cursor-pointer whitespace-nowrap border-0 bg-transparent p-0 text-[17px] font-bold text-current decoration-[3px] underline-offset-[7px] hover:underline md:text-[19px] ${i === on ? "underline" : ""}`}>{x.name}</button>)}</div>
     </section>
   );
 }

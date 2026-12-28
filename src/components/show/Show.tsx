@@ -14,6 +14,7 @@ import Mascot from "./Mascot";
 import Moving from "./Moving";
 import Sets from "./Sets";
 import Tile from "./Tile";
+import Wall from "./Wall";
 import Viewer from "./Viewer";
 
 const pick = (...ids: string[]) => ids.map((id) => works.find((w) => w.id === id)!);
@@ -23,9 +24,6 @@ const jobs = pick("people", "pizza", "stories", "coloring", "formatting");
 const places = new Set(["girl", "jackets", "motion"]);
 /** Work that joined another section keeps its old links. */
 const moved = new Set(["monkey", "consult"]);
-
-/** Pictures keep their own shape, so they are laid out in columns rather than rows. */
-const wall = "columns-2 gap-3 [&>*]:mb-7 md:columns-3 md:gap-5 md:[&>*]:mb-9 xl:columns-4";
 
 export default function Show() {
   const [shown, setShown] = useState<{ id: string; from?: DOMRect; view?: "set" } | null>(null);
@@ -67,7 +65,7 @@ export default function Show() {
             <h2 className="big xl">{products.length} products, <br />{products.length * 12} designs</h2>
             <p className="lead md:max-w-[17em]">Twelve designs in each, and a full listing set for one of them. Open any product to see them all.</p>
           </div>
-          <div className={wall}>{products.map((w) => <Tile key={w.id} work={w} open={open} />)}</div>
+          <Wall works={products} at={[[0, 2], [768, 3], [1280, 4]]}>{(w) => <Tile work={w} open={open} />}</Wall>
         </section>
         {fans.length > 0 && <section id="fan-range" data-group="range" data-bar="#1d0f3d #ffe3f4" className="bg-[#1d0f3d] px-[4vw] pb-[9vh] pt-[calc(60px+6vh)] text-[#ffe3f4]">
           <div className="mb-[6vh] flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10"><h2 className="big lg">Fan favorites</h2><p className="lead md:max-w-[20em]">Anime, superheroes, cartoons and games. Twelve designs on every product.</p></div>
@@ -84,7 +82,7 @@ export default function Show() {
         <Cards open={open} />
         <section id="more" data-bar="#eef0f2 #101114" className="bg-[#eef0f2] px-[4vw] pb-[10vh] pt-[calc(60px+7vh)] text-[#101114]">
           <h2 className="big lg mb-[6vh]">More client work</h2>
-          <div className="columns-1 gap-5 [&>*]:mb-9 sm:columns-2 lg:columns-3">{jobs.map((w) => <Tile key={w.id} work={w} open={open} note={w.line} />)}</div>
+          <Wall works={jobs} at={[[0, 1], [640, 2]]} note={0.16}>{(w) => <Tile work={w} open={open} note={w.line} />}</Wall>
         </section>
         <section id="services" data-bar="#101114 #ffffff" className="grid gap-[6vh] bg-[#101114] px-[4vw] pb-[10vh] pt-[calc(60px+7vh)] text-white">
           <h2 className="big lg">What are you launching next?</h2>
