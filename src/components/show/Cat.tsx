@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import type { Cat3d } from "./cat3d";
 import { calm } from "./motion";
 
-/** A cat's head that watches the cursor. A picture with moving eyes stands in until the 3D head is ready, and whenever the browser cannot draw it. */
-export default function Cat({ fur, colour }: { fur: string; colour: string | null }) {
+/** A cat's head that watches the cursor. A picture with moving eyes stands in until the 3D head is ready, and whenever the browser cannot draw it. The big one has a picture with its own eyes. */
+export default function Cat({ fur, colour, big }: { fur: string; colour: string | null; big?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null), cat = useRef<Cat3d>(), shade = useRef(colour);
   const [ready, setReady] = useState(false);
   shade.current = colour;
@@ -39,8 +39,8 @@ export default function Cat({ fur, colour }: { fur: string; colour: string | nul
   useEffect(() => { cat.current?.dye(colour); }, [colour]);
   return (
     <span ref={ref} className="cat" data-3d={ready || undefined}>
-      {!ready && <span className="cat-flat"><img src={fur} alt="" loading="lazy" width={192} height={192} />
-        <svg viewBox="-30 -44 540 540" aria-hidden="true">{[162, 318].map((x) => <g key={x}><ellipse cx={x} cy="262" rx="50" ry="51" fill="#17131a" /><ellipse cx={x} cy="262" rx="43" ry="44" fill="#f3c22c" /><g className="cat-pupil"><ellipse cx={x} cy="262" rx="24" ry="33" fill="#17131a" /><circle cx={x + 9} cy="248" r="9" fill="#fff" /></g></g>)}</svg></span>}
+      {!ready && <span className="cat-flat"><img src={fur} alt="" loading={big ? "eager" : "lazy"} width={192} height={192} />
+        {!big && <svg viewBox="-30 -44 540 540" aria-hidden="true">{[162, 318].map((x) => <g key={x}><ellipse cx={x} cy="262" rx="50" ry="51" fill="#17131a" /><ellipse cx={x} cy="262" rx="43" ry="44" fill="#f3c22c" /><g className="cat-pupil"><ellipse cx={x} cy="262" rx="24" ry="33" fill="#17131a" /><circle cx={x + 9} cy="248" r="9" fill="#fff" /></g></g>)}</svg>}</span>}
     </span>
   );
 }

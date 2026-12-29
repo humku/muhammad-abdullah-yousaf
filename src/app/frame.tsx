@@ -16,7 +16,7 @@ const papers = { products: ["#bdf0d6", "#0c4434", "#ff7e9d"], listings: ["#cbb7f
 
 /** What every page shares around its own content. */
 export const Frame = ({ data, paper, children }: { data?: object[]; paper?: keyof typeof papers; children: ReactNode }) => (
-  <div className={`show kit ${paper ? "inner" : "home"} ${fat.variable} ${round.variable}`} data-page={paper && papers[paper].slice(0, 2).join(" ")} style={paper && ({ "--page": papers[paper][0], "--ink": papers[paper][1], "--stripe": papers[paper][2] } as CSSProperties)}><Paw late={!!paper} />{data && <JsonLd data={data} />}{children}<Footer /></div>
+  <div className={`show kit ${paper ? "inner" : "home"} ${fat.variable} ${round.variable}`} data-page={paper && papers[paper].slice(0, 2).join(" ")} style={paper && ({ "--page": papers[paper][0], "--ink": papers[paper][1], "--stripe": papers[paper][2] } as CSSProperties)}><Paw late={!!paper} />{data && <JsonLd data={data} />}{children}{paper && <Footer />}</div>
 );
 
 /** Where a page sits, for search engines. */

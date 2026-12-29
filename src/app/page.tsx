@@ -1,6 +1,5 @@
 import Landing from "@/components/cat/CatPage";
-import { faqData } from "@/components/site/Chrome";
-import { faqs, services, site } from "@/components/site/studio";
+import { services, site } from "@/components/site/studio";
 import { upwork } from "@/components/site/work";
 import { Frame } from "./frame";
 
@@ -17,7 +16,6 @@ const data = [
   },
   { "@type": "Person", "@id": `${site.url}/#founder`, name: site.founder, jobTitle: "Founder and designer", worksFor: { "@id": `${site.url}/#studio` }, sameAs: upwork },
   { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url, publisher: { "@id": `${site.url}/#studio` } },
-  faqData(faqs),
 ];
 
 export default function Home() {

@@ -39,11 +39,11 @@ const furVertex = /* glsl */ `
   }`;
 
 const furFragment = /* glsl */ `
-  uniform vec3 uFur, uWhite, uPink; uniform float uPlain;
+  uniform vec3 uFur, uWhite, uPink; uniform float uPlain, uFine;
   varying vec3 vBase, vNormal2, vView; varying float vH, vInner, vKind;
   ${light}
   void main() {
-    vec3 q = mat3(.36, .48, -.8, -.8, .6, 0., .48, .64, .6) * vBase * 30., cell = floor(q); float r = hash(cell), tall = .45 + .55 * r;
+    vec3 q = mat3(.36, .48, -.8, -.8, .6, 0., .48, .64, .6) * vBase * uFine, cell = floor(q); float r = hash(cell), tall = .45 + .55 * r;
     if (vH > .02) { float d = length(fract(q) - .5) * 1.5; if (vH > tall || d > (1. - vH / tall) * 1.05 + .10) discard; }
     // White blaze, muzzle and chin, with an uneven edge.
     float wob = (hash(floor(vBase * 14.)) - .5) * .07, x = abs(vBase.x) + wob;
@@ -81,9 +81,10 @@ export type Cat3d = { look: (x: number, y: number) => void; dye: (hex: string | 
 
 export function createCat(host: HTMLElement, still: boolean, live: (on: boolean) => void): Cat3d {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, premultipliedAlpha: true });
-  // Drawn larger than shown, so single hairs stay smooth at this small size.
-  renderer.setPixelRatio(Math.min(4, Math.max(1, devicePixelRatio) * 2)); renderer.setSize(host.clientWidth, host.clientHeight, false);
+  // Drawn larger than shown, so single hairs stay smooth at a small size. A big head stops at 1400 pixels, which is sharp enough and still quick.
+  renderer.setPixelRatio(Math.min(4, Math.max(1, devicePixelRatio) * 2, 1400 / Math.max(1, host.clientWidth))); renderer.setSize(host.clientWidth, host.clientHeight, false);
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+  const big = host.clientWidth > 200, shells = big ? 54 : SHELLS; // Seen up close, the fur needs finer and denser hairs.
   const canvas = renderer.domElement; canvas.className = "cat-3d";
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(27, 1, 0.1, 20), head = new THREE.Group();
   camera.position.set(0, 0.2, 6.45); camera.lookAt(0, 0.17, 0); scene.add(head);
@@ -95,11 +96,11 @@ export function createCat(host: HTMLElement, still: boolean, live: (on: boolean)
     ...[-1, 1].map((q) => part({ at: [q * 0.175, -0.36, 0.8], size: [0.27, 0.215, 0.22], fur: 0.075, kind: 2, fine: 0.5 })),
     part({ at: [0, -0.58, 0.68], size: [0.25, 0.17, 0.2], fur: 0.09, kind: 2, fine: 0.4 }),
   ])!;
-  const layers = new Float32Array(SHELLS).map((_, i) => i / (SHELLS - 1));
+  const layers = new Float32Array(shells).map((_, i) => i / (shells - 1));
   const furred = new THREE.InstancedBufferGeometry(); furred.index = body.index; Object.assign(furred.attributes, body.attributes);
-  furred.setAttribute("layer", new THREE.InstancedBufferAttribute(layers, 1)); furred.instanceCount = SHELLS;
+  furred.setAttribute("layer", new THREE.InstancedBufferAttribute(layers, 1)); furred.instanceCount = shells;
   const pink = new THREE.Color().setRGB(1, 0.62, 0.7), raw = (hex: string) => { const n = parseInt(hex.slice(1), 16); return new THREE.Color().setRGB((n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255); };
-  const fur = new THREE.ShaderMaterial({ vertexShader: furVertex, fragmentShader: furFragment, side: THREE.DoubleSide, uniforms: { uFur: { value: raw("#2f2b36") }, uWhite: { value: raw("#fffaf4") }, uPink: { value: pink }, uPlain: { value: 0 }, uEye: { value: new THREE.Vector3(EYE.x, EYE.y, EYE.z + 0.1) } } });
+  const fur = new THREE.ShaderMaterial({ vertexShader: furVertex, fragmentShader: furFragment, side: THREE.DoubleSide, uniforms: { uFur: { value: raw("#2f2b36") }, uWhite: { value: raw("#fffaf4") }, uPink: { value: pink }, uPlain: { value: 0 }, uFine: { value: big ? 46 : 30 }, uEye: { value: new THREE.Vector3(EYE.x, EYE.y, EYE.z + 0.1) } } });
   const coat = new THREE.Mesh(furred, fur); coat.frustumCulled = false; head.add(coat);
 
   const eye = new THREE.ShaderMaterial({ vertexShader: eyeVertex, fragmentShader: eyeFragment, uniforms: { uLook: { value: new THREE.Vector3(0, 0, 1) }, uLid: { value: raw("#2f2b36") }, uBlink: { value: 0 } } });
