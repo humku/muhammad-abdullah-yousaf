@@ -20,14 +20,14 @@ export const listings: { name: string; shots: (Shot & { role: string; note: stri
   {
     name: "Blanket",
     shots: [
-      { id: "bset-0", role: "Main image", note: "The full design on white, with a corner turned to show the lining.", alt: "Desert sun blanket on white with a folded corner" },
-      { id: "bset-2", role: "Throw size", note: "Measured on a sofa, so nobody has to guess.", alt: "Desert sun blanket on a sofa with its measurements" },
-      { id: "bset-3", role: "Bed size", note: "The larger size, measured on a bed.", alt: "Desert sun blanket on a bed with its measurements" },
-      { id: "bset-4", role: "Size comparison", note: "Both sizes side by side.", alt: "Two sizes of the desert sun blanket side by side" },
-      { id: "bset-5", role: "Ways to use it", note: "Four settings in a single image.", alt: "The blanket on a sofa, a bed, a picnic lawn and at movie night" },
-      { id: "bset-6", role: "Key benefits", note: "Softness, print and finish, each with an icon.", alt: "Desert sun blanket on an armchair with four benefit icons" },
-      { id: "bset-8", role: "In the bedroom", note: "A warm room shot that sells the mood.", alt: "Desert sun blanket on a bed between two lamps" },
-      { id: "bset-9", role: "In the living room", note: "The same design in a different home.", alt: "Desert sun blanket over a sofa in a bright living room" },
+      { id: "catset-0", role: "Main image", note: "The full design on white, with a corner turned to show the lining.", alt: "Tuxedo cat blanket on white with a folded corner" },
+      { id: "catset-2", role: "Throw size", note: "Measured on a sofa, so nobody has to guess.", alt: "Tuxedo cat blanket on a sofa with its measurements" },
+      { id: "catset-3", role: "Bed size", note: "The larger size, measured on a bed.", alt: "Tuxedo cat blanket on a bed with its measurements" },
+      { id: "catset-4", role: "Size comparison", note: "Both sizes side by side.", alt: "Two sizes of the tuxedo cat blanket side by side" },
+      { id: "catset-5", role: "Ways to use it", note: "Four settings in a single image.", alt: "The tuxedo cat blanket on a sofa, a bed, a picnic lawn and at movie night" },
+      { id: "catset-6", role: "Key benefits", note: "Softness, print and finish, each with an icon.", alt: "Tuxedo cat blanket on an armchair with four benefit icons" },
+      { id: "catset-8", role: "In the bedroom", note: "A warm room shot that sells the mood.", alt: "Tuxedo cat blanket on a bed between two lamps" },
+      { id: "catset-9", role: "In the living room", note: "The same design in a different home.", alt: "Tuxedo cat blanket over a sofa in a bright living room" },
     ],
   },
   {

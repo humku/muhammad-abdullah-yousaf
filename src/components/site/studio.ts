@@ -60,7 +60,7 @@ export const services: Service[] = [
       { title: "The same style across your catalog", text: "New designs drop into the same mockups, so every listing looks like your brand." },
     ],
     shotsTitle: "One complete set for a blanket",
-    shots: ["bset-0", "bset-2", "bset-3", "bset-4", "bset-5", "bset-6", "bset-8", "bset-9"],
+    shots: ["catset-0", "catset-2", "catset-3", "catset-4", "catset-5", "catset-6", "catset-8", "catset-9"],
     faqs: [
       { q: "How many images does an Amazon listing need?", a: "We usually make seven or eight. That covers the main image, size, detail, benefits, uses and at least one real setting without repeating anything." },
       { q: "Do we need to send product photos?", a: "Not always. For many printed products we can work from the design and a product mockup. If your product is unusual, a few clear photos help us match it." },
