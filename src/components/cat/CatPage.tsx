@@ -46,7 +46,7 @@ function Landing() {
         <p className="say">Hi, I&apos;m Abdullah, a designer who works with AI images. What would you like to see?</p>
         <nav aria-label="Pages" className="ways">{doors.map(([name, href, colour]) => <Link key={href} href={href} style={{ background: colour }}>{name}</Link>)}</nav>
       </div>
-      <div className="land-side"><span aria-hidden="true" className="wave"><img src="/cursor/open-2x.png" alt="" /></span><Cat big fur="/cat/face.webp" colour={null} /></div>
+      <div className="land-side"><img src="/cat/leg.webp" alt="" width={600} height={1500} className="wave" /><Cat big fur="/cat/face.webp" colour={null} /></div>
     </section>
   );
 }

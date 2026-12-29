@@ -81,12 +81,14 @@ export type Cat3d = { look: (x: number, y: number) => void; dye: (hex: string | 
 
 export function createCat(host: HTMLElement, still: boolean, live: (on: boolean) => void): Cat3d {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, premultipliedAlpha: true });
-  // Drawn larger than shown, so single hairs stay smooth at a small size. A big head stops at 1400 pixels, which is sharp enough and still quick.
-  renderer.setPixelRatio(Math.min(4, Math.max(1, devicePixelRatio) * 2, 1400 / Math.max(1, host.clientWidth))); renderer.setSize(host.clientWidth, host.clientHeight, false);
+  // Drawn larger than shown, so single hairs stay smooth at a small size. A big head stops at about 1700 pixels, which is sharp enough and still quick.
+  renderer.setPixelRatio(Math.min(4, Math.max(1, devicePixelRatio) * 2, 1700 / Math.max(1, host.clientWidth))); renderer.setSize(host.clientWidth, host.clientHeight, false);
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
-  const big = host.clientWidth > 200, shells = big ? 54 : SHELLS; // Seen up close, the fur needs finer and denser hairs.
+  const big = host.clientWidth > 200, room = big ? 1.3 : 1, shells = big ? 54 : SHELLS; // Seen up close, the fur needs finer and denser hairs.
   const canvas = renderer.domElement; canvas.className = "cat-3d";
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(27, 1, 0.1, 20), head = new THREE.Group();
+  // A big head turns far enough for its whiskers to reach past the edge, so its picture is drawn wider than its place.
+  if (big) Object.assign(canvas.style, { inset: `${(1 - room) * 50}%`, width: `${room * 100}%`, height: `${room * 100}%` });
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera((Math.atan(Math.tan(27 * Math.PI / 360) * room) * 360) / Math.PI, 1, 0.1, 20), head = new THREE.Group();
   camera.position.set(0, 0.2, 6.45); camera.lookAt(0, 0.17, 0); scene.add(head);
 
   const ear = (q: number): Part => ({ at: [q * 0.7, 0.86, -0.06], size: [0.42, 0.62, 0.2], turn: [-0.12, q * 0.28, q * -0.36], fur: 0.13, kind: 1, fine: 0.75, bend: (v) => { const t = (v.y + 1) / 2; v.x *= 1.12 - 0.72 * t; v.z *= 1.1 - 0.5 * t; if (v.z > 0) v.z -= 0.95 * Math.max(0, 1 - Math.hypot(v.x / 0.6, (v.y + 0.15) / 0.85)); } });

@@ -27,11 +27,11 @@
 .ways { display: flex; flex-wrap: wrap; gap: .8em; max-width: 31em; }
 .ways a { display: grid; place-items: center; min-height: 3em; padding: 0 1.4em; border: .22em solid #fff; border-radius: 99px; color: #3a0d3f; font-size: 1.2em; font-weight: 900; white-space: nowrap; text-decoration: none; box-shadow: 0 .2em 0 rgba(58, 13, 63, .18); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
 .ways a:hover { transform: translateY(-.2em) rotate(-2deg); }
-.land-side { position: relative; align-self: end; justify-self: center; translate: -1.5vw; width: min(35vw, 74svh); }
+.land-side { position: relative; align-self: end; justify-self: center; translate: -2.5vw; width: min(35vw, 74svh); }
 .land-side .cat { z-index: 2; width: 100%; height: auto; aspect-ratio: 1; margin-bottom: -7%; pointer-events: none; }
-.wave { position: absolute; z-index: 0; right: -8%; top: 34%; width: 20%; transform-origin: 40% 100%; rotate: 10deg; animation: wave 1.5s ease-in-out infinite alternate; }
-.wave img { position: relative; display: block; width: 100%; max-width: none; } .wave::before { content: ""; position: absolute; left: 13%; top: 82%; width: 74%; height: 300%; background: linear-gradient(90deg, #211d27, #3a3542 45%, #211d27); }
-@keyframes wave { from { transform: rotate(-9deg); } to { transform: rotate(13deg); } }
+/* One leg, paw and all. It swings from the shoulder, which is below the edge of the screen. */
+.wave { position: absolute; z-index: 0; right: -9%; top: 25%; width: 34%; height: auto; max-width: none; transform-origin: 40% 100%; animation: wave 1.5s ease-in-out infinite alternate; }
+@keyframes wave { from { transform: rotate(3deg); } to { transform: rotate(11deg); } }
 .out { font-size: clamp(40px, min(5.5vw, 11.5svh), 220px); paint-order: stroke; -webkit-text-stroke: clamp(12px, 1.4vw, 22px) #fff; filter: drop-shadow(0 5px 0 rgba(58, 13, 63, .18)); pointer-events: none; }
 .stk { position: absolute; z-index: 2; width: clamp(96px, min(15vw, 26svh), 260px); rotate: var(--r); cursor: grab; touch-action: none; user-select: none; filter: drop-shadow(0 4px 3px rgba(58, 13, 63, .28)); transition: scale .2s, filter .2s; }
 .stk:active { scale: 1.1; z-index: 31; filter: drop-shadow(0 18px 12px rgba(58, 13, 63, .3)); }
