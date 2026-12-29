@@ -27,11 +27,13 @@
 .ways { display: flex; flex-wrap: wrap; gap: .8em; max-width: 31em; }
 .ways a { display: grid; place-items: center; min-height: 3em; padding: 0 1.4em; border: .22em solid #fff; border-radius: 99px; color: #3a0d3f; font-size: 1.2em; font-weight: 900; white-space: nowrap; text-decoration: none; box-shadow: 0 .2em 0 rgba(58, 13, 63, .18); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
 .ways a:hover { transform: translateY(-.2em) rotate(-2deg); }
-.land-side { position: relative; align-self: end; justify-self: center; translate: -2.5vw; width: min(35vw, 74svh); }
-.land-side .cat { z-index: 2; width: 100%; height: auto; aspect-ratio: 1; margin-bottom: -7%; pointer-events: none; }
-/* One leg, paw and all. It swings from the shoulder, which is below the edge of the screen. */
-.wave { position: absolute; z-index: 0; right: -9%; top: 25%; width: 34%; height: auto; max-width: none; transform-origin: 40% 100%; animation: wave 1.5s ease-in-out infinite alternate; }
-@keyframes wave { from { transform: rotate(3deg); } to { transform: rotate(11deg); } }
+/* The cat, from the ears to the chest. Everything is measured from the head, so the parts keep together at any size. The room at the bottom is for the body. */
+.land-side { position: relative; align-self: end; justify-self: center; translate: -11%; --w: min(32vw, 70svh); width: var(--w); padding-bottom: calc(var(--w) * .26); }
+.land-side .cat { z-index: 2; width: 100%; height: auto; aspect-ratio: 1; pointer-events: none; }
+.chest { position: absolute; z-index: 1; left: -1.6%; top: calc(var(--w) * .684); width: 103.2%; height: auto; max-width: none; }
+/* The raised leg turns at the shoulder, and the shoulder is behind the chest. */
+.wave { position: absolute; z-index: 0; left: 56.2%; top: calc(var(--w) * .274); width: 34%; height: auto; max-width: none; transform-origin: 50% 88%; transform: rotate(33deg); animation: wave 1.3s ease-in-out infinite alternate; }
+@keyframes wave { from { transform: rotate(27deg); } to { transform: rotate(39deg); } }
 .out { font-size: clamp(40px, min(5.5vw, 11.5svh), 220px); paint-order: stroke; -webkit-text-stroke: clamp(12px, 1.4vw, 22px) #fff; filter: drop-shadow(0 5px 0 rgba(58, 13, 63, .18)); pointer-events: none; }
 .stk { position: absolute; z-index: 2; width: clamp(96px, min(15vw, 26svh), 260px); rotate: var(--r); cursor: grab; touch-action: none; user-select: none; filter: drop-shadow(0 4px 3px rgba(58, 13, 63, .28)); transition: scale .2s, filter .2s; }
 .stk:active { scale: 1.1; z-index: 31; filter: drop-shadow(0 18px 12px rgba(58, 13, 63, .3)); }
@@ -39,7 +41,7 @@
 .stk:nth-child(2) img { animation-delay: .08s; } .stk:nth-child(3) img { animation-delay: .16s; } .stk:nth-child(4) img { animation-delay: .24s; } .stk:nth-child(5) img { animation-delay: .32s; } .stk:nth-child(6) img { animation-delay: .4s; } .stk:nth-child(7) img { animation-delay: .48s; } .stk:nth-child(8) img { animation-delay: .56s; }
 @keyframes slap { from { transform: scale(1.7) rotate(14deg); opacity: 0; } }
 @media (min-width: 900px) { .home main > .land { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } .land-text { padding-right: 0; } }
-@media (max-width: 899px) { .out br { display: none; } .out { font-size: clamp(40px, 11.6vw, 92px); } .home main > .land { grid-template-rows: 1fr auto; } .land-text { gap: 1.2em; } .land .say { font-size: 1.1em; } .home main > .land { font-size: clamp(17px, 2.6vw, 26px); } .ways { gap: .6em; } .ways a { font-size: 1.05em; padding: 0 1.05em; } .land-text { padding-top: 78px; } .land-side { translate: 0; width: min(66vw, 34svh); } }
+@media (max-width: 899px) { .out br { display: none; } .out { font-size: clamp(40px, 11.6vw, 92px); } .home main > .land { grid-template-rows: 1fr auto; } .land-text { gap: 1.2em; } .land .say { font-size: 1.1em; } .home main > .land { font-size: clamp(17px, 2.6vw, 26px); } .ways { gap: .6em; } .ways a { font-size: 1.05em; padding: 0 1.05em; } .land-text { padding-top: 78px; } .land-side { --w: min(58vw, 31svh); } }
 @media (prefers-reduced-motion: reduce) { .kit *, .kit *::after { animation: none !important; } }
 
 /* Form and awning, used on the other pages */
