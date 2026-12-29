@@ -1,6 +1,5 @@
 "use client";
 import Cover from "../cat/Cover";
-import { ProductsCover } from "../cat/covers";
 import { Questions } from "../site/Chrome";
 import { faqs } from "../site/studio";
 import { fans, products, works } from "../themes/work";
@@ -33,7 +32,8 @@ const pad = "px-[4vw] pb-[10vh] pt-[calc(60px+7vh)]";
 
 export const Products = () => (
   <Shell>{() => <>
-    <ProductsCover />
+    <Cover say="Pick a product, hooman." title={<>{products.length} products, <br />{products.reduce((n, w) => n + w.shots.length, 0)} designs</>} line="Thirty-two designs in each, and a full listing set for one of them. Open any product to see them all."
+      menu={[["All products", "#range", products.length], ...(fans.length ? [["Fan favorites", "#fan-range", fans.length] as [string, string, number]] : []), ["Signs, both ways up", "#sizes", 10], ["Rugs in three sizes", "#rug-sizes", 6]]} />
     <section id="range" className={pad}><h2 className="big md mb-[4vh]">All products</h2><Wall works={products} at={[[0, 2], [768, 3], [1280, 4]]}>{(w) => <Tile work={w} />}</Wall></section>
     {fans.length > 0 && <section id="fan-range" className={pad}>
       <div className={head}><h2 className="big md">Fan favorites</h2><p className="lead md:max-w-[20em]">Anime, superheroes, cartoons and games. Twelve designs on every product.</p></div>
