@@ -24,24 +24,36 @@
 .home main > .land { position: relative; display: grid; min-height: 100svh; overflow: clip; background: #ffb8d9; color: #3a0d3f; --b: #3a0d3f; --c: #fff; font-size: clamp(18px, min(1.25vw, 2.5svh), 44px); }
 .land-text { position: relative; z-index: 3; display: grid; align-content: center; justify-items: start; gap: 1.6em; padding: 84px 5vw 24px; }
 .land .say { max-width: 27em; font-size: 1.25em; font-weight: 700; }
-.ways { display: flex; flex-wrap: wrap; gap: .8em; max-width: 31em; }
-.ways a { display: grid; place-items: center; min-height: 3em; padding: 0 1.4em; border: .22em solid #fff; border-radius: 99px; color: #3a0d3f; font-size: 1.2em; font-weight: 900; white-space: nowrap; text-decoration: none; box-shadow: 0 .2em 0 rgba(58, 13, 63, .18); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
-.ways a:hover { transform: translateY(-.2em) rotate(-2deg); }
-/* The cat, from the ears to the chest. Everything is measured from the head, so the parts keep together at any size. The room at the bottom is for the body. */
-.land-side { position: relative; align-self: end; justify-self: center; translate: -11%; --w: min(32vw, 70svh); width: var(--w); padding-bottom: calc(var(--w) * .26); }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: .9em 1.5em; }
+.go { display: grid; place-items: center; min-height: 2.7em; padding: 0 1.5em; border-radius: 99px; background: #3a0d3f; color: #fff; font-size: 1.45em; font-weight: 900; text-decoration: none; box-shadow: 0 .2em 0 rgba(58, 13, 63, .28); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.go:hover { transform: translateY(-.15em); }
+.see { padding: .5em 0; font-size: 1.15em; font-weight: 800; text-decoration: underline; text-decoration-thickness: .13em; text-underline-offset: .25em; }
+.cta p { flex-basis: 100%; margin: 0; max-width: 30em; font-weight: 700; line-height: 1.4; }
+.also { display: flex; flex-wrap: wrap; gap: .1em 1.1em; font-weight: 700; } .also > * { padding: .35em 0; } .also a { font-weight: 900; text-decoration: none; } .also a:hover { text-decoration: underline; }
+/* The proof: one product, dealt out into its whole listing set, with the cat waving over the top. */
+.proof { position: relative; align-self: center; justify-self: center; --d: min(40vw, 78svh); width: var(--d); padding-top: calc(var(--d) * .345); margin-top: 64px; }
+.deal { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6%; padding: 1.8%; border-radius: calc(var(--d) * .035); background: #fff; box-shadow: 0 .4em 0 rgba(58, 13, 63, .18); }
+.deal figure { position: relative; z-index: 2; grid-area: span 2 / span 2; margin: 0; border-radius: calc(var(--d) * .02); background: #fff; }
+.deal img { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: calc(var(--d) * .02); }
+.deal > img { animation: deal .6s cubic-bezier(.2, 1, .4, 1) backwards; }
+.deal figcaption { position: absolute; left: 4%; top: 4%; padding: .3em .8em; border-radius: 99px; background: #3a0d3f; color: #fff; font-weight: 900; }
+.deal > p { display: grid; place-items: center; border-radius: calc(var(--d) * .02); background: #bdf0d6; font-size: calc(var(--d) * .05); text-align: center; }
+@keyframes deal { from { transform: translate(var(--x), var(--y)) rotate(-8deg); opacity: 0; } }
+/* The cat, from the ears to the chest. Everything is measured from the head, so the parts keep together at any size. The board of pictures hides everything below the chest. */
+.land-side { position: absolute; z-index: 1; left: 30%; top: 0; --w: calc(var(--d) * .38); width: var(--w); }
 .land-side .cat { z-index: 2; width: 100%; height: auto; aspect-ratio: 1; pointer-events: none; }
 .chest { position: absolute; z-index: 1; left: -1.6%; top: calc(var(--w) * .684); width: 103.2%; height: auto; max-width: none; }
 /* The raised leg turns at the shoulder, and the shoulder is behind the chest. */
 .wave { position: absolute; z-index: 0; left: 56.2%; top: calc(var(--w) * .274); width: 34%; height: auto; max-width: none; transform-origin: 50% 88%; transform: rotate(33deg); animation: wave 1.3s ease-in-out infinite alternate; }
 @keyframes wave { from { transform: rotate(27deg); } to { transform: rotate(39deg); } }
-.out { font-size: clamp(40px, min(5.5vw, 11.5svh), 220px); paint-order: stroke; -webkit-text-stroke: clamp(12px, 1.4vw, 22px) #fff; filter: drop-shadow(0 5px 0 rgba(58, 13, 63, .18)); pointer-events: none; }
+.out { font-size: clamp(40px, min(4.8vw, 11.5svh), 220px); paint-order: stroke; -webkit-text-stroke: clamp(12px, 1.4vw, 22px) #fff; filter: drop-shadow(0 5px 0 rgba(58, 13, 63, .18)); pointer-events: none; }
 .stk { position: absolute; z-index: 2; width: clamp(96px, min(15vw, 26svh), 260px); rotate: var(--r); cursor: grab; touch-action: none; user-select: none; filter: drop-shadow(0 4px 3px rgba(58, 13, 63, .28)); transition: scale .2s, filter .2s; }
 .stk:active { scale: 1.1; z-index: 31; filter: drop-shadow(0 18px 12px rgba(58, 13, 63, .3)); }
 .stk img { width: 100%; animation: slap .5s cubic-bezier(.3, 1.6, .5, 1) backwards; }
 .stk:nth-child(2) img { animation-delay: .08s; } .stk:nth-child(3) img { animation-delay: .16s; } .stk:nth-child(4) img { animation-delay: .24s; } .stk:nth-child(5) img { animation-delay: .32s; } .stk:nth-child(6) img { animation-delay: .4s; } .stk:nth-child(7) img { animation-delay: .48s; } .stk:nth-child(8) img { animation-delay: .56s; }
 @keyframes slap { from { transform: scale(1.7) rotate(14deg); opacity: 0; } }
 @media (min-width: 900px) { .home main > .land { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } .land-text { padding-right: 0; } }
-@media (max-width: 899px) { .out br { display: none; } .out { font-size: clamp(40px, 11.6vw, 92px); } .home main > .land { grid-template-rows: 1fr auto; } .land-text { gap: 1.2em; } .land .say { font-size: 1.1em; } .home main > .land { font-size: clamp(17px, 2.6vw, 26px); } .ways { gap: .6em; } .ways a { font-size: 1.05em; padding: 0 1.05em; } .land-text { padding-top: 78px; } .land-side { --w: min(58vw, 31svh); } }
+@media (max-width: 899px) { .out { font-size: clamp(40px, 11.6vw, 92px); } .land .say { font-size: 1.1em; } .home main > .land { font-size: clamp(17px, 2.6vw, 26px); } .home main > .land { grid-template-rows: none; align-content: start; justify-items: start; gap: 1.1em; padding: 78px 5vw 32px; } .land-text { display: contents; } .proof { order: 1; --d: min(90vw, 620px); margin: 0; } .cta { order: 2; } .also { order: 3; } }
 @media (prefers-reduced-motion: reduce) { .kit *, .kit *::after { animation: none !important; } }
 
 /* Form and awning, used on the other pages */

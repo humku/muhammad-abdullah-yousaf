@@ -4,7 +4,7 @@ import { products as kinds } from "../themes/work";
 import { slug } from "../show/nav";
 import { whatsapp } from "./work";
 
-const jobs = ["Consistent characters and consulting", "Book art", "Book formatting", "Something else"];
+const jobs = ["Listing images", "Consistent characters and consulting", "Book art", "Book formatting", "Something else"];
 const products = [...kinds.map((k) => k.name!), "Other product", ...jobs];
 const label = "grid content-start gap-2 text-[17px] font-bold";
 const box = "min-h-[54px] w-full rounded-none border-0 bg-white px-4 py-2 text-[18px] font-normal text-[#101114] [color-scheme:light]";
