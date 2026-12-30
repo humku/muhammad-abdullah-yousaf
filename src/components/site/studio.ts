@@ -1,3 +1,5 @@
+import { upwork } from "./work";
+
 /** Brand facts and service copy. Pages, structured data, the sitemap and llms.txt all read from here. */
 export const site = {
   name: "Abdullah Graphics",
@@ -6,6 +8,8 @@ export const site = {
   summary:
     "Abdullah Graphics is a design studio for Amazon and e-commerce brands. It researches what buyers want, creates product designs in batches, and makes the print files and listing images each product needs. It was founded by Muhammad Abdullah Yousaf.",
 };
+
+export const linkedin = "https://www.linkedin.com/in/muhammadabdullahyousaf";
 
 export type Faq = { q: string; a: string };
 
@@ -88,3 +92,21 @@ export const services: Service[] = [
     ],
   },
 ];
+
+/** The studio and the person behind it, as search engines and AI assistants read them. */
+export const studio = {
+  "@type": "ProfessionalService", "@id": `${site.url}/#studio`, name: site.name, url: site.url,
+  description: site.summary, image: `${site.url}/share/cover.jpg`, logo: `${site.url}/icon.svg`, areaServed: "Worldwide",
+  address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
+  founder: { "@id": `${site.url}/#founder` }, sameAs: upwork,
+  knowsAbout: ["Amazon listing images", "Product design", "Print on demand design", "Product mockups", "AI image generation", "Consistent character design", "Children's book illustration", "Book formatting", "Midjourney"],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog", name: "Services",
+    itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", "@id": `${site.url}/services/${s.slug}#service`, name: s.name, url: `${site.url}/services/${s.slug}` } })),
+  },
+};
+export const founder = {
+  "@type": "Person", "@id": `${site.url}/#founder`, name: site.founder, alternateName: "Abdullah", jobTitle: "Graphic designer and AI artist", url: `${site.url}/about`,
+  address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" }, knowsLanguage: ["en", "ur"],
+  worksFor: { "@id": `${site.url}/#studio` }, sameAs: [linkedin, ...upwork],
+};

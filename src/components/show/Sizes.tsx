@@ -61,8 +61,8 @@ function Rugs() {
   return (
     <section id="rug-sizes" data-bar="#ffd9a8 #4a1f00" className="grid gap-[5vh] bg-[#ffd9a8] px-[4vw] pb-[8vh] pt-[calc(60px+6vh)] text-[#4a1f00]">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
-        <h2 className="big lg">Three rug sizes, <br />three layouts</h2>
-        <p className="lead md:max-w-[23em]">A long rug is not a squeezed big rug. The artwork is made again for each size, so nothing gets squashed. Shown to scale.</p>
+        <h2 className="big lg">Three rug sizes, <br />nothing squashed</h2>
+        <p className="lead md:max-w-[23em]">A long rug is not a squeezed big rug. The long size gets its own layout, and the widest one gets extra artwork at the sides. Shown to scale.</p>
       </div>
       <div className="mx-auto flex w-full max-w-[min(1180px,calc(46svh*1.82))] items-end gap-[3%]">{feet.map(([label, w], n) => (
         <figure key={label} className="m-0 grid min-w-0 gap-3" style={{ flex: `${w} 1 0` }}>

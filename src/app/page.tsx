@@ -1,20 +1,9 @@
 import Landing from "@/components/cat/CatPage";
-import { services, site } from "@/components/site/studio";
-import { upwork } from "@/components/site/work";
+import { founder, site, studio } from "@/components/site/studio";
 import { Frame } from "./frame";
 
 const data = [
-  {
-    "@type": "ProfessionalService", "@id": `${site.url}/#studio`, name: site.name, url: site.url,
-    description: site.summary, image: `${site.url}/share/cover.jpg`, logo: `${site.url}/icon.svg`, areaServed: "Worldwide",
-    founder: { "@id": `${site.url}/#founder` }, sameAs: upwork,
-    knowsAbout: ["Amazon listing images", "Product design", "Print on demand design", "Product mockups", "AI image generation", "Consistent character design", "Children's book illustration", "Book formatting", "Midjourney"],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog", name: "Services",
-      itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", "@id": `${site.url}/services/${s.slug}#service`, name: s.name, url: `${site.url}/services/${s.slug}` } })),
-    },
-  },
-  { "@type": "Person", "@id": `${site.url}/#founder`, name: site.founder, jobTitle: "Founder and designer", worksFor: { "@id": `${site.url}/#studio` }, sameAs: upwork },
+  studio, founder,
   { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url, publisher: { "@id": `${site.url}/#studio` } },
 ];
 

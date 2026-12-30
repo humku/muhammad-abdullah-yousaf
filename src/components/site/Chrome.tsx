@@ -1,5 +1,5 @@
 import Logo from "./Logo";
-import { services, site } from "./studio";
+import { linkedin, services, site } from "./studio";
 import { upwork, whatsapp } from "./work";
 import { menu } from "../show/nav";
 import Wordmark from "../show/Wordmark";
@@ -14,9 +14,9 @@ export const Footer = () => (
       <a href="/" className={`${link} gap-3 text-2xl font-extrabold tracking-tight`}><Logo className="h-8 w-8 shrink-0" />{site.name}</a>
       <p className="max-w-[26em] text-neutral-300">Product designs and listing images for Amazon brands.</p>
     </div>
-    <nav aria-label="Work" className="grid content-start justify-items-start">{menu.map(([label, href]) => <a key={href} href={href} className={link}>{label}</a>)}</nav>
+    <nav aria-label="Work" className="grid content-start justify-items-start">{menu.map(([label, href]) => <a key={href} href={href} className={link}>{label}</a>)}<a href="/guides" className={link}>Guides</a></nav>
     <nav aria-label="Services" className="grid content-start justify-items-start">{services.map((s) => <a key={s.slug} href={`/services/${s.slug}`} className={link}>{s.name}</a>)}</nav>
-    <nav aria-label="Contact" className="grid content-start justify-items-start"><a href="/start" className={link}>Send a brief</a><a href={whatsapp} className={link}>WhatsApp</a>{upwork.map((u, i) => <a key={u} href={u} className={link}>Upwork profile {i + 1}</a>)}</nav>
+    <nav aria-label="Contact" className="grid content-start justify-items-start"><a href="/about" className={link}>About Abdullah</a><a href="/start" className={link}>Send a brief</a><a href={whatsapp} className={link}>WhatsApp</a><a href={linkedin} rel="me" className={link}>LinkedIn</a>{upwork.map((u, i) => <a key={u} href={u} className={link}>Upwork profile {i + 1}</a>)}</nav>
     <div className="mt-[4vh] md:col-span-4"><Wordmark name={site.name} /></div>
   </footer>
 );

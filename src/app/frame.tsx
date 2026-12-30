@@ -12,7 +12,7 @@ const fat = Bagel_Fat_One({ weight: "400", subsets: ["latin"], display: "swap", 
 const round = Nunito({ subsets: ["latin"], display: "swap", variable: "--round" });
 
 /** The catalogue: one colour for each page, taken from the part of the landing page it belongs to. */
-const papers = { products: ["#bdf0d6", "#0c4434", "#ff7e9d"], listings: ["#cbb7ff", "#24124f", "#7b3fe4"], characters: ["#ffc2dc", "#3a0d3f", "#ff5fa2"], books: ["#ffd9a8", "#4a1f00", "#ff8a4c"], more: ["#a9d8ff", "#0a2748", "#2f7de0"], start: ["#fff3bf", "#3d2a00", "#ff7e9d"] };
+const papers = { products: ["#bdf0d6", "#0c4434", "#ff7e9d"], listings: ["#cbb7ff", "#24124f", "#7b3fe4"], characters: ["#ffc2dc", "#3a0d3f", "#ff5fa2"], books: ["#ffd9a8", "#4a1f00", "#ff8a4c"], more: ["#a9d8ff", "#0a2748", "#2f7de0"], start: ["#fff3bf", "#3d2a00", "#ff7e9d"], about: ["#d9f099", "#26350a", "#7b3fe4"] };
 
 /** What every page shares around its own content. */
 export const Frame = ({ data, paper, children }: { data?: object[]; paper?: keyof typeof papers; children: ReactNode }) => (

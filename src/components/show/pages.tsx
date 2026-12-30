@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import Cover from "../cat/Cover";
 import { Questions } from "../site/Chrome";
 import { faqs } from "../site/studio";
@@ -33,7 +34,9 @@ const pad = "px-[4vw] pb-[10vh] pt-[calc(60px+7vh)]";
 export const Products = () => (
   <Shell>{() => <>
     <Cover say="Pick a product, hooman." title={<>{products.length} products, <br />{products.reduce((n, w) => n + w.shots.length, 0)} designs</>} line="Thirty-two designs in each, and a full listing set for one of them. Open any product to see them all."
-      menu={[["All products", "#range", products.length], ...(fans.length ? [["Fan favorites", "#fan-range", fans.length] as [string, string, number]] : []), ["Signs, both ways up", "#sizes", 10], ["Rugs in three sizes", "#rug-sizes", 6]]} />
+      menu={[["All products", "#range", products.length], ...(fans.length ? [["Fan favorites", "#fan-range", fans.length] as [string, string, number]] : []), ["Signs, both ways up", "#sizes", 10], ["Rugs in three sizes", "#rug-sizes", 6]]}>
+      <Link href="/guides/resize-design-without-stretching" className="text justify-self-start">Guide: resize without stretching</Link>
+    </Cover>
     <section id="range" className={pad}><h2 className="big md mb-[4vh]">All products</h2><Wall works={products} at={[[0, 2], [768, 3], [1280, 4]]}>{(w) => <Tile work={w} />}</Wall></section>
     {fans.length > 0 && <section id="fan-range" className={pad}>
       <div className={head}><h2 className="big md">Fan favorites</h2><p className="lead md:max-w-[20em]">Anime, superheroes, cartoons and games. Twelve designs on every product.</p></div>
@@ -47,7 +50,9 @@ export const Products = () => (
 export const Listings = () => (
   <Shell>{(open) => <>
     <Cover say="One artwork, ten pictures." title="Listing images" line="Every picture an Amazon listing needs, made from one artwork: the main picture, sizes, uses, close-ups and real rooms."
-      menu={[["One artwork, ten images", "#listing", 10], ["A set for every product", "#sets", products.length + fans.length], ["4K for screen and print", "#4k", 4]]} />
+      menu={[["One artwork, ten images", "#listing", 10], ["A set for every product", "#sets", products.length + fans.length], ["4K for screen and print", "#4k", 4]]}>
+      <Link href="/guides/amazon-listing-images" className="text justify-self-start">Guide: which images you need</Link>
+    </Cover>
     <Listing />
     <Sets open={open} />
     <FourK />
@@ -58,7 +63,9 @@ export const Listings = () => (
 export const Characters = () => (
   <Shell>{(open) => <>
     <Cover say="Yes, I pose too." title="Characters" line="One face, the same in every picture. For books, brands and games."
-      menu={[["Consistent characters", "#girl", count("girl")], ["Heroes", "#people-range", people.length], ["Horror and fantasy", "#cards", count("dark")]]} />
+      menu={[["Consistent characters", "#girl", count("girl")], ["Heroes", "#people-range", people.length], ["Horror and fantasy", "#cards", count("dark")]]}>
+      <Link href="/guides/consistent-ai-character" className="text justify-self-start">Guide: keep a character the same</Link>
+    </Cover>
     <Girl open={open} />
     <section id="people-range" data-bar="#bdf0d6 #0c4434" className={`bg-[#bdf0d6] text-[#0c4434] ${pad}`}>
       <h2 className="big lg mb-[6vh]">Heroes for books, <br />brands and games</h2>

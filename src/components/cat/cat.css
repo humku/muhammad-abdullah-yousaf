@@ -91,6 +91,13 @@
 .board-menu a, .price { display: flex; align-items: baseline; gap: 10px; } .board-menu a { min-height: 44px; align-items: center; font-size: 19px; font-weight: 800; text-decoration: none; } .board-menu a:hover span { text-decoration: underline; text-underline-offset: 5px; }
 .board-menu i, .price i { flex: 1; min-width: 12px; border-bottom: 3px dotted currentColor; opacity: .4; } .price { margin-top: 10px; font-size: clamp(16px, 1.35vw, 20px); font-weight: 800; line-height: 1.2; } .price small, .board-menu small { font-size: .85em; }
 .sheet-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 40px; margin-bottom: 4vh; } .sheet-top > span { max-width: 26em; font-size: 18px; font-weight: 700; }
+/* A guide: one picture and what it is for, side by side. */
+.jobs { display: grid; gap: clamp(44px, 7vh, 84px); margin: 0; padding: 0; list-style: none; } .jobs > li { display: grid; gap: 20px 5vw; align-items: center; } .pics { display: flex; gap: 14px; align-items: flex-end; width: 100%; } .pics img { display: block; min-width: 0; width: 100%; object-fit: contain; }
+.jobs h3 { margin: 0; font-size: clamp(26px, 2.5vw, 44px); font-weight: 400; line-height: 1.05; } .jobs p, .plain li { margin: 14px 0 0; max-width: 34em; font-size: clamp(18px, 1.3vw, 21px); font-weight: 600; line-height: 1.45; }
+@media (min-width: 760px) { .jobs > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } .jobs > li:nth-child(even) > .pics { order: 1; } .pics { max-width: 620px; justify-self: center; justify-content: center; } .pics img:only-child { max-height: 620px; width: auto; max-width: 100%; } }
+.plain { margin: 0; padding-left: 1.2em; list-style: disc; } .plain li:first-child { margin-top: 0; }
+.specs { display: grid; margin: 28px 0 0; } .specs > div { display: grid; gap: 2px 24px; padding: 14px 0; border-top: 3px dotted color-mix(in srgb, currentColor 40%, transparent); font-size: 18px; } .specs dt { font-weight: 800; } .specs dd { margin: 0; font-weight: 600; }
+@media (min-width: 600px) { .specs > div { grid-template-columns: 9em 1fr; } }
 .turns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: min(95vw, 1760px); margin: 0 auto; }
 .turn-to { display: flex; align-items: center; gap: clamp(12px, 2vw, 30px); padding: clamp(12px, 1.6vw, 24px); border-radius: 34px; background: #fff; text-decoration: none; } .turn-to.next { flex-direction: row-reverse; text-align: right; }
 .turn-to img { width: clamp(64px, 12vw, 190px); max-height: 190px; object-fit: contain; border-radius: 18px; transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); } .turn-to.prev:hover img { transform: rotate(-6deg); } .turn-to.next:hover img { transform: rotate(6deg); }

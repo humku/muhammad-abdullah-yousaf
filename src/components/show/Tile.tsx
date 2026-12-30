@@ -18,7 +18,7 @@ export default function Tile({ work: w, open, note, className = "" }: { work: Wo
   const look = `group block w-full cursor-pointer break-inside-avoid border-0 bg-transparent p-0 text-left text-current no-underline ${className}`;
   const inside = <>
     <span className="soft relative block overflow-hidden" style={{ aspectRatio: String(ratio), background: s.bg ?? w.wall }}>
-      <img src={small(w, s)} alt="" loading="lazy" className={`absolute inset-0 h-full w-full max-w-none object-contain ${s.fit || s.spin ? "p-[5%]" : ""}`} />
+      <img src={small(w, s)} alt={s.alt} loading="lazy" className={`absolute inset-0 h-full w-full max-w-none object-contain ${s.fit || s.spin ? "p-[5%]" : ""}`} />
       {live && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 flex h-[6px] gap-[2px] bg-black/60">{shots.map((x, i) => <span key={x.k} className="h-full flex-1" style={{ background: i === on ? "#fff" : "transparent" }} />)}</span>}
     </span>
     <span className="price"><span className="decoration-2 underline-offset-4 group-hover:underline">{w.name ?? w.title}</span><i aria-hidden="true" /><small>{shots.length}</small></span>

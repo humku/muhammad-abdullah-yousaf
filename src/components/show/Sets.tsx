@@ -91,7 +91,7 @@ export default function Sets({ open }: { open: (id: string, el?: HTMLElement, vi
         </div>
       </div>
       <div className="min-h-0 px-[4vw]"><div ref={wall} className="relative h-full">
-        {near && w.pics.map((s, i) => <button key={s.k} type="button" onClick={(e) => { setPlay(false); open(w.id, e.currentTarget, "set"); }} aria-label={`${s.alt}, see the full set`} className="soft absolute cursor-pointer overflow-hidden border-0 bg-white p-0" style={{ zIndex: 20 - i }}><img src={file(s.k)} alt="" className="block h-full w-full max-w-none object-contain" /></button>)}
+        {near && w.pics.map((s, i) => <button key={s.k} type="button" onClick={(e) => { setPlay(false); open(w.id, e.currentTarget, "set"); }} aria-label={`${s.alt}, see the full set`} className="soft absolute cursor-pointer overflow-hidden border-0 bg-white p-0" style={{ zIndex: 20 - i }}><img src={file(s.k)} alt={s.alt} className="block h-full w-full max-w-none object-contain" /></button>)}
       </div></div>
       <div ref={names} role="group" aria-label="Choose a product" className="names relative flex gap-7 overflow-x-auto pl-[4vw] pr-[max(4vw,108px)]">{all.map((x, i) => <button key={x.id} type="button" aria-pressed={i === on} onClick={() => pick(i)} className={`min-h-[44px] shrink-0 cursor-pointer whitespace-nowrap border-0 bg-transparent p-0 text-[17px] font-bold text-current decoration-[3px] underline-offset-[7px] hover:underline md:text-[19px] ${i === on ? "underline" : ""}`}>{x.name}</button>)}</div>
     </section>

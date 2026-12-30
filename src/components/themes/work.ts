@@ -1,3 +1,5 @@
+import { roles } from "./sets";
+
 export type Shot = { k: string; alt: string; ratio?: string; pos?: string; before?: string; fit?: boolean; bg?: string; video?: string; spin?: string; ink?: string; clip?: string };
 /** face: the picture that stands for the category. whole: never crop it. pairs: always stack pictures two by two. set: every listing image made for one of the designs. about: what that set shows, when the usual line would be wrong. cast: several characters under one offer. */
 export type Work = { id: string; name?: string; face?: number; whole?: boolean; title: string; line: string; wall: string; ink: string; track?: string; links?: [label: string, url: string][]; pairs?: boolean; set?: Shot[]; about?: string; cast?: { name: string; wall: string; ink: string; shots: Shot[] }[]; shots: Shot[] };
@@ -6,8 +8,9 @@ const white = { fit: true, bg: "#fff" };
 const sun = { fit: true, bg: "#ffc845" };
 const night = { fit: true, bg: "#0c0b10" };
 
+const told = (what: string, role: string) => (/^[A-Z]/.test(role) ? role : `${what}${/^(in|on|at|by|with|over|above|beside|next|outside|outdoors|across) /.test(role) ? " " : ", "}${role}`);
 /** Every listing image made for one design, in order. Square unless a shape is given for that picture. */
-const listing = (id: string, what: string, count: number, shapes: Record<number, string> = {}): Shot[] => Array.from({ length: count }, (_, i) => ({ k: `set-${id}-${i + 1}`, alt: `${what}, listing image ${i + 1} of ${count}`, ratio: shapes[i + 1] ?? "1" }));
+const listing = (id: string, what: string, count: number, shapes: Record<number, string> = {}): Shot[] => Array.from({ length: count }, (_, i) => ({ k: `set-${id}-${i + 1}`, alt: told(what, roles[id][i]), ratio: shapes[i + 1] ?? "1" }));
 
 /** Product categories. Each one has thirty-two designs. */
 export const products: Work[] = [
