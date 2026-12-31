@@ -10,7 +10,7 @@ const night = { fit: true, bg: "#0c0b10" };
 
 const told = (what: string, role: string) => (/^[A-Z]/.test(role) ? role : `${what}${/^(in|on|at|by|with|over|above|beside|next|outside|outdoors|across) /.test(role) ? " " : ", "}${role}`);
 /** Every listing image made for one design, in order. Square unless a shape is given for that picture. */
-const listing = (id: string, what: string, count: number, shapes: Record<number, string> = {}): Shot[] => Array.from({ length: count }, (_, i) => ({ k: `set-${id}-${i + 1}`, alt: told(what, roles[id][i]), ratio: shapes[i + 1] ?? "1" }));
+const listing = (id: string, what: string, count: number, shapes: Record<number, string> = {}, key = id): Shot[] => Array.from({ length: count }, (_, i) => ({ k: `set-${key}-${i + 1}`, alt: told(what, roles[id][i]), ratio: shapes[i + 1] ?? "1" }));
 
 /** Product categories. Each one has thirty-two designs. */
 export const products: Work[] = [
@@ -1041,8 +1041,8 @@ export const fans: Work[] = !showFans ? [] : [
     { k: "crug-10", alt: "Airbender rug in a living room", ratio: "1100/924" },
     { k: "crug-11", alt: "Invincible rug in a living room", ratio: "1100/924" },
   ] },
-  { id: "hblan", face: 0, name: "Hero and game blankets", title: "Hero and game blankets", line: "Heroes, villains and game worlds across a full bed.", wall: "#1b1b22", ink: "#ff9f6b", set: listing("hblan", "Spider-Man blanket", 10), shots: [
-    { k: "hblan-00", alt: "Spider-Man blanket on a bed", ratio: "1100/803" },
+  { id: "hblan", face: 0, name: "Hero and game blankets", title: "Hero and game blankets", line: "Heroes, villains and game worlds across a full bed.", wall: "#1b1b22", ink: "#ff9f6b", set: listing("hblan", "Iron Man blanket", 10, {}, "ironman"), shots: [
+    { k: "hblan-12", alt: "Iron Man blanket on a bed", ratio: "1100/803" },
     { k: "hblan-01", alt: "Wolverine blanket on a bed", ratio: "1100/803" },
     { k: "hblan-02", alt: "Harley Quinn blanket on a bed", ratio: "1100/803" },
     { k: "hblan-03", alt: "Venom blanket on a bed", ratio: "1100/803" },
@@ -1055,8 +1055,8 @@ export const fans: Work[] = !showFans ? [] : [
     { k: "hblan-10", alt: "Call of Duty blanket on a bed", ratio: "1100/803" },
     { k: "hblan-11", alt: "Invincible blanket on a bed", ratio: "1100/803" },
   ] },
-  { id: "cblan", face: 0, name: "Cartoon blankets", title: "Cartoon blankets", line: "Family favorites, as one big picture or a repeating pattern.", wall: "#ffd95a", ink: "#4a2100", set: listing("cblan", "Stitch blanket", 10), shots: [
-    { k: "cblan-00", alt: "Stitch blanket on a bed", ratio: "1100/803" },
+  { id: "cblan", face: 0, name: "Cartoon blankets", title: "Cartoon blankets", line: "Family favorites, as one big picture or a repeating pattern.", wall: "#ffd95a", ink: "#4a2100", set: listing("cblan", "Lion King blanket", 10, {}, "lionking"), shots: [
+    { k: "cblan-12", alt: "Lion King blanket on a bed", ratio: "1100/803" },
     { k: "cblan-01", alt: "Pikachu blanket on a bed", ratio: "1100/803" },
     { k: "cblan-02", alt: "Kung Fu Panda blanket on a bed", ratio: "1100/803" },
     { k: "cblan-03", alt: "Super Mario blanket on a bed", ratio: "1100/803" },
