@@ -11,7 +11,7 @@ export const facts: Record<string, Facts> = {
     intro: "We design wall tapestries for Amazon and online shops, from botanical and celestial art to nursery and holiday themes. Each artwork fills the whole cloth, and we check that the fine detail still looks sharp when it is printed large.",
     faqs: [
       { q: "Can one tapestry design work both wide and tall?", a: "Yes. We lay the artwork out again for the other direction instead of cropping it. The mountain lake set on this page shows the same design both ways." },
-      { q: "Which tapestry themes can you design?", a: "Botanical, celestial, psychedelic, boho, nursery, fitness, music and seasonal themes are all on this page. You can also send your own theme or a list of keywords." },
+      { q: "Which tapestry themes can you design?", a: "Botanical, celestial, psychedelic and boho art. We also do nursery, fitness, music and holiday themes. You can also send your own theme or a list of keywords." },
       { q: "What does a tapestry listing need to show?", a: "The whole tapestry on white, a room for scale, a close-up of the print, the stitched edges and other ways to use it. The set on this page covers all five in nine images." },
     ],
   },
@@ -54,7 +54,7 @@ export const facts: Record<string, Facts> = {
   },
   canvas: {
     one: "Wall canvas", size: "Set to the canvas size you sell",
-    intro: "We design single canvas prints for homes, offices and nurseries. The collection covers wildlife, cities, space, travel posters and quotes, and every picture is prepared to stay sharp at wall size.",
+    intro: "We design single canvas prints for homes, offices and nurseries. You will find animals, cities, space, travel posters and quotes. Every picture stays sharp at wall size.",
     faqs: [
       { q: "What subjects sell as wall canvas?", a: "We can research that for you before designing. This page shows wildlife, cities, space, travel, florals and quotes, so you can see the range." },
       { q: "Can one picture be sold in several canvas sizes?", a: "Yes. We make a file for each shape you sell, so the picture is not stretched or cropped by the printer." },
@@ -76,7 +76,7 @@ export const facts: Record<string, Facts> = {
     faqs: [
       { q: "Can names and dates be changed on a backdrop?", a: "Yes. We can make a design with space for a name, age or date, or finish each customer's order for you." },
       { q: "Which arch sizes can you design for?", a: "The set on this page lists five sizes from 3.9 x 1.6 to 7.2 x 3.9 feet. Send the template if your frame is different." },
-      { q: "Which occasions do you design for?", a: "Birthdays, bridal and baby showers, weddings, anniversaries, baptisms, graduations, retirements and holidays are all on this page." },
+      { q: "Which occasions do you design for?", a: "This page has designs for birthdays, weddings, baby showers, graduations, holidays and more." },
     ],
   },
   love: {
@@ -225,7 +225,7 @@ export const facts: Record<string, Facts> = {
   },
   asign: {
     one: "Anime sign", size: "Tall and wide metal signs",
-    intro: "These anime signs show how we handle a well-known character on metal: a clear pose, strong colour and a finish that suits a bedroom or gaming room.",
+    intro: "These anime signs show how we put a known character on metal. We use a clear pose, strong colour and a finish that suits a bedroom or gaming room.",
     faqs: [famous, { q: "Can you draw original anime characters?", a: "Yes. We can create a new character in an anime style and keep the same face on every product you sell." }, { q: "Can the same art go on rugs and blankets?", a: "Yes. The artwork is laid out again for each product, with a separate file for each shape." }],
   },
   hsign: {

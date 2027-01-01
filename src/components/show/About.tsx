@@ -39,7 +39,7 @@ export default function About() {
       <section id="who" className="grid gap-x-[5vw] gap-y-10 lg:grid-cols-2">
         <div className="grid content-start gap-5">
           <h2 className="big md">Who I am</h2>
-          <p className="lead">{site.name} is the design studio of {site.founder}, a graphic designer and AI artist in Lahore, Pakistan.</p>
+          <p className="lead">I&apos;m {site.founder}, a graphic designer and AI artist in Lahore, Pakistan. {site.name} is my studio.</p>
           <p className="lead">I take a product from the first idea to artwork that is ready to print, and then make the pictures that sell it. Authors come to me for covers, page layout and characters that look the same on every page.</p>
         </div>
         <dl className="specs !mt-0">{about.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
